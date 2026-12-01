@@ -91,6 +91,52 @@ jobs:
   # ── 运行时内核检测（专用 job：schedule/dispatch，不阻塞 PR）──
   # G0 结论：方法 C（预构建 OCCT V8.0.1 缓存）+ 专用 job。禁用 apt 安装 OCCT（7.6.3 版本漂移）；仅安装 X11 开发头文件。
   # 承载 H3 WP-5 的 B2/B3/B5（欧拉公式/B-Rep 闭合/ACL 内核升级兼容）运行时检测底座。
+  # ── WP-11 跨环境复现（OS × Python，schedule/dispatch，不阻塞 PR）──
+  cross-env:
+    name: Cross Env (${{ matrix.os }}, py${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+      - name: Cross-env probe
+        run: python scripts/cross_env_probe.py tests/mutation/projects/good_multiphysics --out cross-env-${{ matrix.os }}-${{ matrix.python-version }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cross-env-${{ matrix.os }}-${{ matrix.python-version }}
+          path: cross-env-${{ matrix.os }}-${{ matrix.python-version }}.json
+
+  cross-env-summary:
+    name: Cross Env Summary
+    needs: cross-env
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: cross-env-*
+          merge-multiple: false
+      - name: Compare environments
+        run: python scripts/cross_env_summary.py --artifacts artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cross-env-report
+          path: |
+            docs/zh/计划/H3-WP11-cross-env.json
+            docs/zh/计划/H3-WP11-cross-env.md
+
   runtime-kernel:
     name: Runtime Kernel (OCCT V8.0.1)
     runs-on: ubuntu-latest
