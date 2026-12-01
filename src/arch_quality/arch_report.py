@@ -552,6 +552,14 @@ def main():
     for key in ["structural", "design", "documentation", "evolution"]:
         d = data["dimensions"].get(key, {})
         history_entry[key] = d.get("score", 0)
+    # WP-10: keep all dimension scores + profile provenance for trend dashboard.
+    for key, d in data.get("dimensions", {}).items():
+        if key not in history_entry and isinstance(d, dict) and isinstance(d.get("score"), (int, float)):
+            history_entry[key] = d["score"]
+    profile_meta = data.get("profile") or {}
+    history_entry["profile"] = profile_meta.get("profile")
+    history_entry["profile_active"] = profile_meta.get("active", False)
+    history_entry["subset_scoring"] = profile_meta.get("subset_scoring", False)
     save_history(args.root, history_entry, mode=args.report_mode, project_name=args.project_name)
 
     out_dir = ensure_output_dir(args.root, mode=args.report_mode, project_name=args.project_name)
