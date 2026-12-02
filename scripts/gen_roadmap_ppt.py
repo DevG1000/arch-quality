@@ -1,4 +1,4 @@
-"""生成《工业软件架构质量评估体系 Roadmap》PPT。
+﻿"""生成《工业软件架构质量评估体系 Roadmap》PPT。
 
 参照 scripts/gen_harness_ppt.py 的视觉风格（浅色主题 + Blank 版式 + 自绘形状），
 16:9。20 页。每页含页眉图标（左上角圆角方块 + Unicode 符号）+ 主题小图形。
@@ -31,7 +31,7 @@ SLIDE_W = Inches(13.333)
 SLIDE_H = Inches(7.5)
 
 OUT_PATH = os.path.join(os.path.dirname(__file__), "..", "docs", "ppt",
-                        "工业软件架构质量评估体系Roadmap.pptx")
+                        "工业软件架构质量评估体系Roadmap-2026-12.pptx")
 
 
 def _set_text(tf, text, size, color, bold=False, align=PP_ALIGN.LEFT,
@@ -238,19 +238,19 @@ def s01_cover(prs):
                 ["能力层 · 开发能力", "产品层 · AI agent 评估系统",
                  "内容层 · 标准体系"],
                 [GREEN, ACCENT, NAVY], h=0.55, gap=0.16, font=13)
-    add_footer(slide, 1, "基于 arch-quality 项目 · 2026-08")
+    add_footer(slide, 1, "基于 arch-quality 项目 · 2026-12")
 
 
 def s02_toc(prs):
     slide = s = prs.slides.add_slide(prs.slide_layouts[6])
     add_title(slide, "CONTENTS", "目录",
-              "背景与现状 → 远景与演进 → 回顾 P0–P4 → 前瞻 H1–H4 → 验证与能力 → 指标与治理")
+              "背景与现状 → 远景与演进 → 回顾 P0–P4 → 阶段 H1–H4 → 验证与能力 → 指标与治理")
     chapters = [
-        ("01", "背景与现状", "八项工业维度 · 四维已落地", NAVY),
+        ("01", "背景与现状", "八项工业维度 · 8/8 已落地", NAVY),
         ("02", "远景与演进", "三层架构 · 从 P0 到 H4 的完整时间轴", ACCENT),
         ("03", "回顾 P0–P4", "历史开发阶段：奠基→深化→验证→评审→智能体", GREEN),
-        ("04", "前瞻 H1–H4", "可信化→扩展化→全维化→生态化", GOLD),
-        ("05", "验证与能力", "双交叉验证 · 三方一致性 · 能力体系", PENDING),
+        ("04", "阶段 H1–H4", "H1–H3 已完成 · H4 生态化", GOLD),
+        ("05", "验证与能力", "9 折 LOOCV · 跨环境 · 三方一致性", PENDING),
         ("06", "指标与治理", "KPI · 风险 · 季度评审与知识沉淀", TEAL),
     ]
     y = 1.75
@@ -286,11 +286,11 @@ def s03_background(prs):
         ("1", "多语言混合架构的跨语言依赖", NAVY),
         ("2", "模板元编程与编译时依赖膨胀", NAVY),
         ("3", "数值算法正确性与精度保障", NAVY),
-        ("4", "几何内核与科学数据结构一致性", NAVY, "待完备性证明"),
+        ("4", "几何内核与科学数据结构一致性", NAVY),
         ("5", "求解器与物理场模块化架构模式识别", NAVY),
-        ("6", "并行/异构计算架构（HPC/GPU）", NAVY, "待完备性证明"),
-        ("7", "超长生命周期中的“化石代码”与技术债", NAVY, "待完备性证明"),
-        ("8", "外部科学内核与几何内核的封装与防腐层", NAVY, "待完备性证明"),
+        ("6", "并行/异构计算架构（HPC/GPU）", NAVY),
+        ("7", "超长生命周期中的“化石代码”与技术债", NAVY),
+        ("8", "外部科学内核与几何内核的封装与防腐层", NAVY),
     ]
     draw_grid(slide, items, 0.85, 4.8, 11.7, 1.85, 4, font=10)
     add_footer(s, 3)
@@ -439,8 +439,8 @@ def s05_p_cards(prs):
 
 def s06_h_cards(prs):
     slide = s = prs.slides.add_slide(prs.slide_layouts[6])
-    add_title(slide, "04 前瞻 H1–H4", "演进前瞻：H1–H4 阶段卡片",
-              "时间轴按 H1→H4 顺序排列，卡片上下交错：H1 H3 在上、H2 H4 在下")
+    add_title(slide, "04 阶段 H1–H4", "H1–H3 已完成，H4 进入生态化",
+              "H1 可信化 → H2 扩展化 → H3 全维化 → H4 生态化")
     LINE_Y = 4.0
     COL = [2.6, 5.5, 8.4, 11.3]
     add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 1.0, LINE_Y - 0.02, 11.3,
@@ -449,34 +449,34 @@ def s06_h_cards(prs):
         _add_node(slide, cx, LINE_Y, GREEN)
     cards = {
         0: ("H1 可信化", "2026 Q3", [
-            ("规划：", "存量能力完整可信可发布"),
-            ("系统层：", "引擎 (AI skill)：覆盖度升级 / 回归 / 性能 / CI / 试点"),
-            ("能力层：", "一致性入 CI + 标准元模型 v1.0 草案")]),
-        1: ("H2 扩展化", "26 Q4–27 Q1", [
-            ("规划：", "标准覆盖 6/8（几何内核、防腐层）"),
-            ("系统层：", "引擎 (AI skill)：两维落地 + 语义分析 + 标注"),
-            ("能力层：", "新维度流程 v1 + 交叉验证扩展")]),
-        2: ("H3 全维化", "2027", [
-            ("规划：", "标准全集 8/8（HPC、化石代码）+ 智能体深化"),
-            ("系统层：", "引擎 (AI skill)：权重归一化 + 协同 + 看板"),
-            ("能力层：", "ISO 映射公开 + 流程固化")]),
-        3: ("H4 生态化", "2028", [
+            ("已完成：", "存量 4 维可信 + 回归 / CI / 试点"),
+            ("系统层：", "验证体系 / 性能 / 报告矩阵"),
+            ("能力层：", "一致性入 CI + 元模型 v1.x")], GREEN),
+        1: ("H2 扩展化", "2026 Q4", [
+            ("已完成：", "GCS + ACL"),
+            ("系统层：", "7 引擎 / 84 规则"),
+            ("能力层：", "6/8 维度 + 交叉验证扩展")], GREEN),
+        2: ("H3 全维化", "2026-12", [
+            ("已完成：", "HPC + 化石代码 → 8/8"),
+            ("系统层：", "9 引擎 / 12 维度 / 108 规则"),
+            ("能力层：", "9 折 / 跨环境 / SOP")], GREEN),
+        3: ("H4 生态化", "2027", [
             ("规划：", "标准发布 + 产品化 + 能力输出"),
-            ("系统层：", "引擎 (AI skill)：企业级 CI 门禁 + 社区"),
-            ("能力层：", "白皮书 + 开发能力对外输出")]),
+            ("系统层：", "企业级 CI 门禁 + 社区"),
+            ("能力层：", "白皮书 + 开发能力对外输出")], GOLD),
     }
     for idx in (0, 2):
-        phase, date, lines = cards[idx]
+        phase, date, lines, color = cards[idx]
         cx = COL[idx]
-        _add_alt_card(slide, cx, 2.25, 2.5, 1.6, phase, date, GOLD, lines)
+        _add_alt_card(slide, cx, 2.25, 2.5, 1.6, phase, date, color, lines)
         _add_connector(slide, cx, 3.87, 3.95)
     for idx in (1, 3):
-        phase, date, lines = cards[idx]
+        phase, date, lines, color = cards[idx]
         cx = COL[idx]
-        _add_alt_card(slide, cx, 4.3, 2.5, 1.75, phase, date, GOLD, lines)
+        _add_alt_card(slide, cx, 4.3, 2.5, 1.75, phase, date, color, lines)
         _add_connector(slide, cx, 4.05, 4.3)
     add_textbox(slide, 1.0, 6.2, 11.3, 0.5,
-                "H1–H4 四阶段规划 → 达成远景：标准体系 · AI agent 评估系统 · 开发能力",
+                "H1–H3 已完成，H4 进入生态化：标准发布 · 企业 CI · 社区 · 能力输出",
                 size=14, color=ACCENT, bold=True, align=PP_ALIGN.CENTER)
     add_footer(s, 6)
 
@@ -550,36 +550,35 @@ def s09_p4(prs):
 
 def s10_gaps(prs):
     slide = s = prs.slides.add_slide(prs.slide_layouts[6])
-    add_title(slide, "04 现状基线", "评估能力现状：4 项已落地 / 4 项待补",
-              "回顾 P0-P4 之后的基线盘点，构成 H1-H4 的输入")
-    # 状态条
+    add_title(slide, "04 现状基线", "评估能力现状：8/8 已落地",
+              "H3 收口后的基线盘点，构成 H4 的输入")
     done = add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 0.85, 2.3, 5.75, 1.2,
                      fill=GREEN)
-    shape_text(done, "已落地 4 项（指南 + Skill + 案例库 + 回归基线）：\n"
-                     "多语言混合架构的跨语言依赖 · 模板元编程与编译时依赖膨胀\n"
-                     "数值算法正确性与精度保障 · 求解器与物理场模块化架构模式识别",
+    shape_text(done, "已落地 8 项（9 引擎 / 12 维度 / 108 规则）：\n"
+                     "结构 / 设计 / 文档 / 演进\n"
+                     "多语言 / 模板 / 数值 / 物理场 / GCS / ACL / HPC / 化石代码",
                size=10.5)
-    pend = add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 6.75, 2.3, 5.75, 1.2,
-                     fill=PENDING)
-    shape_text(pend, "待补 4 项：\n"
-                     "几何内核与科学数据结构一致性 · 外部科学内核与几何内核的封装与防腐层\n"
-                     "并行/异构计算架构（HPC/GPU） · 超长生命周期中的“化石代码”与技术债",
+    evidence = add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 6.75, 2.3, 5.75, 1.2,
+                         fill=GOLD)
+    shape_text(evidence, "H3 完成证据：\n"
+                         "108/108 覆盖 · 7 引擎 9 折 PASS\n"
+                         "9/9 跨环境一致 · multilang 80.7s",
                size=10.5)
-    add_textbox(slide, 0.85, 3.65, 11.7, 0.35, "三层缺口：", size=14,
+    add_textbox(slide, 0.85, 3.65, 11.7, 0.35, "H4 前的残余", size=14,
                 bold=True, color=NAVY)
     cols = [
         ("内容层 · 标准体系", NAVY, [
-            "4 个维度待补（见上）",
-            "标准元模型未建立（统一 维度×规则×权重×豁免 schema）",
+            "E2 安全/合规/可观测/可移植：预留未激活",
+            "ISO/CK/SQALE 正式映射归 H4",
         ]),
         ("产品层 · AI agent 评估系统", ACCENT, [
-            "测试覆盖度升级（P0）未实施",
-            "3 条多语言规则缺项目级回归覆盖",
-            "性能优化（缓存/增量扫描）与报告矩阵待办",
+            "CI unit/perf 环境依赖待修复",
+            "B5 跨版本 API：SKIPPED",
+            "FreeCAD 全量 P90 未复测",
         ]),
         ("能力层 · 开发能力", GREEN, [
-            "动态-静态交叉验证有框架、无真实运行输出",
-            "一致性检查未纳入 CI",
+            "趋势看板尚未接入 UI/报告索引",
+            "动态-静态交叉验证仍为框架",
         ]),
     ]
     x = 0.8
@@ -588,9 +587,10 @@ def s10_gaps(prs):
                  item_size=12)
         x += 4.05
     add_footer(s, 11)
+
 def s11_h1(prs):
     slide = s = prs.slides.add_slide(prs.slide_layouts[6])
-    add_title(s, "04 前瞻 H1–H4", "H1 可信化（2026 Q3）",
+    add_title(s, "04 阶段 H1–H4", "H1 可信化（2026 Q3）· 已完成",
               "主目标：存量能力完整、可信、可发布")
     # 主题图形：盾形 + ✓
     shield = add_shape(slide, MSO_SHAPE.PENTAGON, 0.95, 2.6, 1.3, 1.3,
@@ -600,10 +600,10 @@ def s11_h1(prs):
                 color=GREEN, align=PP_ALIGN.CENTER)
     add_table(s, 2.7, 2.3, 9.9, [
         ["层", "交付要点", "验收 KPI"],
-        ["产品层", "测试覆盖度 5 层升级（目录/语言/文件比/绑定层）\n"
-                   "规则回归补全 + 性能（缓存/增量扫描）+ 报告 MLR 矩阵\n"
-                   "CI 模板 + 试点 1–2 个核心项目", "全部规则有项目级回归\nFreeCAD 全量评估 < 10 分钟"],
-        ["内容层", "标准元模型 v1.0 草案（统一 维度×规则×权重×豁免 schema）", "元模型草案发布"],
+        ["产品层", "测试覆盖度 5 层升级已完成（目录/语言/文件比/绑定层）\n"
+                   "规则回归补全 + 性能优化 + 报告矩阵\n"
+                   "CI 模板 + FreeCAD/HPC 试点", "108/108 覆盖\nFreeCAD multilang 80.7s"],
+        ["内容层", "元模型 registry v1.5（统一 维度×规则×权重×豁免 schema）", "v1.5 已落地"],
         ["能力层", "一致性检查纳入 CI", "CI 自动化通过"],
     ], col_widths=[1.5, 5.4, 3.0], font=12, row_h=0.78, col_h=0.42)
     add_footer(s, 12)
@@ -611,7 +611,7 @@ def s11_h1(prs):
 
 def s12_h2(prs):
     slide = s = prs.slides.add_slide(prs.slide_layouts[6])
-    add_title(s, "04 前瞻 H1–H4", "H2 扩展化（2026 Q4 – 2027 Q1）",
+    add_title(s, "04 阶段 H1–H4", "H2 扩展化（2026 Q4）· 已完成",
               "主目标：标准体系覆盖 6/8")
     # 主题图形：十字扩展箭头 + 2 个新块
     cx, cy = 1.5, 4.1
@@ -630,7 +630,7 @@ def s12_h2(prs):
         ["内容层", "新增维度① 几何内核与科学数据结构一致性\n"
                    "新增维度② 外部科学内核与几何内核的封装与防腐层\n"
                    "每维四件套：指南 + Skill + 案例库 + 设计依据",
-         "6/8 维度覆盖"],
+         "6/8 已完成（H3 补至 8/8）"],
         ["产品层", "两维引擎 (AI skill)落地\n语义分析：实例化意图推断（假阳性降 50%+）\n"
                    "报告自动标注 [third-party] / [test]",
          "新维度通过 k 折与动态-静态交叉验证"],
@@ -641,7 +641,7 @@ def s12_h2(prs):
 
 def s13_h3(prs):
     slide = s = prs.slides.add_slide(prs.slide_layouts[6])
-    add_title(s, "04 前瞻 H1–H4", "H3 全维化（2027）",
+    add_title(s, "04 阶段 H1–H4", "H3 全维化（2026-12）· 已完成",
               "主目标：标准全集 8/8 + AI agent 智能体深化")
     items = [
         ("1", "多语言混合架构的跨语言依赖", GREEN),
@@ -670,7 +670,7 @@ def s13_h3(prs):
 
 def s14_h4(prs):
     slide = s = prs.slides.add_slide(prs.slide_layouts[6])
-    add_title(s, "04 前瞻 H1–H4", "H4 生态化（2028）",
+    add_title(s, "04 阶段 H1–H4", "H4 生态化（2027）· 下一阶段",
               "主目标：标准发布 + 产品化 + 能力输出")
     # 主题图形：大圆环 + 生态节点
     add_shape(slide, MSO_SHAPE.OVAL, 4.7, 2.2, 3.2, 3.2, fill=None,
@@ -695,7 +695,7 @@ def s14_h4(prs):
 
 def s15_matrix(prs):
     slide = s = prs.slides.add_slide(prs.slide_layouts[6])
-    add_title(s, "04 前瞻 H1–H4", "三支柱 × 阶段全景矩阵",
+    add_title(s, "04 阶段 H1–H4", "三支柱 × 阶段全景矩阵",
               "● 主攻 / ◐ 配套 / ○ 未涉及")
     phases = ["P0", "P1", "P2", "P3", "P4", "H1", "H2", "H3", "H4"]
     rows = {
@@ -730,18 +730,18 @@ def s15_matrix(prs):
 
 def s16_verification(prs):
     slide = s = prs.slides.add_slide(prs.slide_layouts[6])
-    add_title(s, "05 验证与能力", "开发能力：两条交叉验证，各司其职",
-              "一个验证“稳不稳”（泛化），一个验证“对不对”（正确性）")
+    add_title(s, "05 验证与能力", "开发能力：全维交叉验证 + 跨环境",
+              "一个验证“稳不稳”（泛化），一个验证“一致不一致”（可复现）")
     panels = [
-        ("k 折交叉验证", GREEN, [
-            "方法：验证案例集切 K 折，重复评测评分",
+        ("LOOCV 交叉验证", GREEN, [
+            "方法：9 个项目留一验证，重复评测评分",
             "回答：评分泛化能力（“稳不稳”）",
-            "状态：数值精度、求解器物理场维度已实施",
+            "状态：7 引擎 9 折全部 PASS；108/108 覆盖",
         ]),
-        ("动态-静态交叉验证", ACCENT, [
-            "方法：Valgrind/Verrou/CADNA 实际运行输出\n与静态工具结果比对（一致/误报/漏报）",
-            "回答：判定正确性（“对不对”）",
-            "状态：框架就绪，待真实可运行项目输出",
+        ("跨环境一致性", ACCENT, [
+            "方法：Ubuntu/macOS/Windows × Python 3.10/3.11/3.12\n同一项目全量评估，比较 overall/维度",
+            "回答：结果可复现性（“一致不一致”）",
+            "状态：9/9 PASS；overall 71.19，Δ=0",
         ]),
     ]
     x = 0.9
@@ -750,10 +750,9 @@ def s16_verification(prs):
                  item_size=13)
         x += 5.95
     add_textbox(s, 0.9, 6.3, 11.5, 0.6,
-                "能力层 = 验证体系（回归快照 / 变异测试 / 双交叉验证 / 三方一致性）+ 治理机制（季度评审 / 版本化 / 知识库）",
+                "能力层 = 回归快照 / 变异测试 / 9 折 LOOCV / 跨环境 + 治理机制（季度评审 / 版本化 / 知识库）",
                 size=14, color=DARK, bold=True)
     add_footer(s, 17)
-
 
 def s17_kpi(prs):
     slide = s = prs.slides.add_slide(prs.slide_layouts[6])
@@ -762,8 +761,8 @@ def s17_kpi(prs):
     add_table(s, 0.9, 2.4, 11.5, [
         ["层", "主线指标", "演进方向", "目标"],
         ["内容层", "工业维度覆盖数", "4 → 6 → 8 → 标准发布", "8/8 + ISO 映射公开"],
-        ["产品层", "规则回归 / 验证通过率", "补全 → 全通过 → 外部采用", "全规则回归 + 外部采用"],
-        ["能力层", "新维度交付周期", "P2–P4 → H1 → H2–H3", "每阶段递减（能力成长）"],
+        ["产品层", "规则回归 / 验证通过率", "补全 → 全通过 → 外部采用", "108/108 + 7/7 + 9/9"],
+        ["能力层", "新维度交付周期", "P2–P4 → H1 → H2–H3", "SOP 已固化；H4 生态化"],
     ], col_widths=[1.6, 3.2, 3.8, 2.9], font=12, row_h=0.6, col_h=0.42)
     # 上升折线小图
     pts = [(2.4, 5.1), (4.6, 4.6), (6.8, 3.9), (9.0, 3.0)]
@@ -779,27 +778,27 @@ def s17_kpi(prs):
         add_textbox(slide, x - 0.7, y - 0.55, 1.4, 0.35,
                     ["P4", "H1", "H2", "H3–H4"][i], size=11, bold=True,
                     color=GRAY, align=PP_ALIGN.CENTER)
-    add_textbox(slide, 9.6, 4.7, 2.6, 0.9, "持续上升：\n可信度与覆盖度双增长",
+    add_textbox(slide, 9.6, 4.7, 2.6, 0.9, "H3 已收口：\n覆盖度、可信度、可复现性",
                 size=13, color=ACCENT, bold=True)
     add_footer(s, 18)
 
 
 def s18_risks(prs):
     slide = s = prs.slides.add_slide(prs.slide_layouts[6])
-    add_title(s, "06 指标与治理", "风险与缓解",
-              "识别先行，缓解措施随阶段落地")
+    add_title(s, "06 指标与治理", "H4 前的残余风险",
+              "从“维度缺失”转为“工程化残余”")
     risks = [
-        ("动态交叉验证依赖真实运行项目", [
-            "现状：框架就绪、无实际运行输出",
-            "缓解：选取可编译项目做端到端实验\n（H1 试点项目内完成）",
+        ("CI 环境门禁", [
+            "现状：unit/perf 受 pyyaml/flask/.opencode 影响",
+            "缓解：补 CI 依赖安装，恢复全绿门禁",
         ]),
-        ("语义分析投入大、收益需验证", [
-            "现状：假阳性是主要用户负担",
-            "缓解：优先高收益规则（实例化意图推断）\n量化前后假阳性对比（H2）",
+        ("E2 维度未激活", [
+            "现状：安全/合规/可观测/可移植为预留",
+            "缓解：12 规则 + 9 样本 + 回归基线后激活",
         ]),
-        ("标准推广需外部资源", [
-            "现状：仅内部验证",
-            "缓解：先内部 1–2 项目试点，产出数据\n再推广（H1 试点 → H4 生态）",
+        ("B5 跨版本 API", [
+            "现状：api_compat=SKIPPED",
+            "缓解：建立双 OCCT 版本矩阵后启用",
         ]),
     ]
     x = 0.9
@@ -808,7 +807,6 @@ def s18_risks(prs):
                  item_size=12.5)
         x += 3.95
     add_footer(s, 19)
-
 
 def s19_governance(prs):
     slide = s = prs.slides.add_slide(prs.slide_layouts[6])
@@ -870,7 +868,7 @@ def s21_appendix_meta(prs):
     slide = s = prs.slides.add_slide(prs.slide_layouts[6])
     _appendix_layout(
         slide, "附录 A · 术语说明",
-        "标准元模型 v1.0 草案：标准的“标准”",
+        "元模型 registry v1.5：标准的“标准”",
         "统一 维度/规则/权重/豁免/验证资产 的 schema，新维度按模板填空",
         "现状 v1.x（各自为政）", [
             "规则编码不一：多语言 MLR / 数值 NVR / 物理场 MPR",
@@ -885,7 +883,7 @@ def s21_appendix_meta(prs):
             "豁免：统一注解语法 + 必填字段 + 跨规则协调",
             "验证资产：四件套标准模板（指南/技能/案例库/回归基线）",
         ],
-        "价值：新增维度按模板填空 · 引擎/报告/一致性检查只认一套 schema · 可机器校验、可对外发布\n落地：H1 草案 → H2/H3 新维度套用 → H4 团体标准/事实标准",
+        "价值：新增维度按模板填空 · 引擎/报告/一致性检查只认一套 schema · 可机器校验、可对外发布\n落地：H1 草案 → H2/H3 新维度套用 → H4 团体标准/事实标准（已完成前两步）",
         22)
 
 
@@ -907,7 +905,7 @@ def s22_appendix_weights(prs):
             "升级：统一权重模型 + 双向归一化（缩放+补足）+ 新维度自动纳入",
             "经 k 折 / 案例库验证跨项目分数可比性",
         ],
-        "目标：任意增强组合下 基础+增强权重和 恒等于 100%，总分可比\n落地：H3",
+        "目标：任意增强组合下 基础+增强权重和 恒等于 100%，总分可比\n落地：H3 已完成",
         23)
 
 
@@ -921,12 +919,12 @@ def s23_appendix_orchestration(prs):
             "ComprehensiveReport 固定顺序调用 5 引擎：标准 / 多语言 / 模板 / 数值 / 物理场",
             "模块启停、评估顺序、权重分配全部写死",
         ],
-        "编排三步（H3 目标）", [
+        "编排三步（H3 已完成）", [
             "① 先识别：项目类型 → 决定启用哪些模块",
             "② 再排程：评估顺序、模块间数据传递、跨模块权重归一化",
             "③ 后解释：跨模块冲突处理、综合评估结论",
         ],
-        "引擎负责“算得对”，编排负责“流程跑得顺、工具选得对”\n落地：H3（智能体深化）",
+        "引擎负责“算得对”，编排负责“流程跑得顺、工具选得对”\n落地：H3 已完成（智能体深化）",
         24)
 
 
@@ -950,7 +948,7 @@ def s24_appendix_completeness(prs):
             "⑦×演进质量：⑦ 管形态检测，演进质量仅管趋势",
             "生成文件/构建产物/third_party：统一过滤不计分",
         ],
-        "落地：H1 WP-2 固化为正式四栏表 · WP-7 固化进元模型与注册表（含数据交换族占位）",
+        "落地：H1/H2 已完成四栏表与元模型注册；H3 已裁决并固化",
         25)
 
 def build():
