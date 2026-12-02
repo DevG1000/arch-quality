@@ -266,21 +266,21 @@ notes(s, "开场问题：代码能跑、测试过了，为什么客户现场升�
 
 # 2 why
 s = slide()
-header(s, "能跑，不等于可维护", "工业软件的架构风险，往往不在单元测试里", 2)
+header(s, "能跑，不等于可开发、可验证、可演进", "架构评估贯穿设计、开发、集成与维护，不是维护阶段专属", 2)
 text(s, 0.6, 1.45, 12.1, 0.45, "为什么“能编译、能跑”还不够？", 17, True, TEXT)
 cols = [
-    ("能跑", "功能路径通过\n单元测试通过\nDemo 演示正常", GREEN, SOFT_GREEN),
-    ("但会出问题", "几何内核升级后 wrapper 穿透\n多语言接口悄悄失配\nHPC 只在单机正确\n技术债越积越厚", ORANGE, SOFT_ORANGE),
-    ("架构视角", "模块边界\n依赖方向\n可替换性\n证据与趋势", BLUE, SOFT_BLUE),
+    ("能跑 / V&V 通过", "功能路径通过\n集成测试通过\n端到端流程正常", GREEN, SOFT_GREEN),
+    ("开发期就会付出代价", "边界不清 → 集成返工\n接口不稳 → 并行开发冲突\n依赖内核 → 升级影响面大\n缺证据 → 测试难以定位", ORANGE, SOFT_ORANGE),
+    ("架构评估的作用", "设计期风险前置\n模块边界 / 接口契约\n可测试 / 可验证\n可演进 / 可替换", BLUE, SOFT_BLUE),
 ]
 for i, (title, body, color, fillc) in enumerate(cols):
     x = 0.6 + i * 4.1
     rect(s, x, 2.1, 3.75, 3.55, CARD, LINE)
     rect(s, x, 2.1, 3.75, 0.08, color, line=None, radius=False)
-    text(s, x + 0.2, 2.35, 3.35, 0.35, title, 17, True, color)
-    text(s, x + 0.2, 2.9, 3.35, 2.4, body, 13, False, TEXT, spacing=1.25)
-text(s, 0.6, 6.1, 12.1, 0.55, "评估智能体把“看不见的架构风险”变成可追溯的证据、维度和趋势。", 13, True, BLUE)
-notes(s, "强调工业软件的特殊性：内核、绑定、并行、数值、技术债。不要只讲普通代码质量。")
+    text(s, x + 0.2, 2.35, 3.35, 0.35, title, 15, True, color)
+    text(s, x + 0.2, 2.9, 3.35, 2.4, body, 12.5, False, TEXT, spacing=1.25)
+text(s, 0.6, 6.1, 12.1, 0.55, "V&V 保障当前行为正确；架构评估保障设计决策与后续变更可控，两者互补、不能互相替代。", 12.5, True, BLUE)
+notes(s, "纠正上一版过窄表述：架构评估不仅服务维护，也服务开发期的设计决策、并行开发、集成与验证。V&V 保障行为正确，架构评估保障变更可控。")
 
 # 3 use cases
 s = slide()
