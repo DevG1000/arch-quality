@@ -18,6 +18,12 @@ import unittest
 PLUGIN_PATH = os.path.join(os.path.dirname(__file__), "..", ".opencode", "plugins", "agent-assert.js")
 
 
+def setUpModule() -> None:
+    if not os.path.exists(PLUGIN_PATH):
+        raise unittest.SkipTest(
+            ".opencode/plugins/agent-assert.js not present (gitignored in CI)")
+
+
 def _plugin_src() -> str:
     with open(PLUGIN_PATH, encoding="utf-8") as f:
         return f.read()

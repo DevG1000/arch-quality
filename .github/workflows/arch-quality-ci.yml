@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: '0 3 * * 1'
   workflow_dispatch:
+    inputs:
+      dual_occt:
+        description: "Run dual OCCT (7.6.3 + 8.0.1) API compat matrix"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -58,6 +63,23 @@ jobs:
           python -m pytest tests/regression/test_standard_regression.py::TestArchQuality -q
 
   # ── 性能基线对比（定时/手动）──
+  # 新增：核心 unit 不依赖 UI/配置扩展；此处安装 extras 覆盖 UI 与 yaml 测试
+  extras:
+    name: UI / Config Extras
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install extras
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[ui,config]" pytest
+      - name: Run UI and config tests
+        run: |
+          python -m pytest tests/test_ui.py tests/test_cross_env.py -q --disable-warnings
+
   perf:
     name: Performance Baseline
     runs-on: ubuntu-latest
@@ -158,3 +180,56 @@ jobs:
         run: bash scripts/ci/build_occt.sh
       - name: Kernel smoke probe
         run: bash scripts/ci/run_kernel_smoke.sh
+
+  runtime-kernel-matrix:
+    name: Runtime Kernel Matrix (${{ matrix.occt.label }})
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && inputs.dual_occt
+    strategy:
+      fail-fast: false
+      matrix:
+        occt:
+          - label: v7.6.3
+            ref: V7_6_3
+          - label: v8.0.1
+            ref: b8f597c677811d1f9f4d8a97f5ae2825c0353a42
+    env:
+      OCCT_REF: ${{ matrix.occt.ref }}
+      OCCT_LABEL: ${{ matrix.occt.label }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache OCCT ${{ matrix.occt.label }}
+        id: occt-cache
+        uses: actions/cache@v4
+        with:
+          path: .occt-cache/${{ matrix.occt.label }}/install
+          key: occt-${{ matrix.occt.label }}-${{ runner.os }}-${{ hashFiles('scripts/ci/build_occt.sh') }}
+      - name: Install X11 development headers
+        run: sudo apt-get update && sudo apt-get install -y libx11-dev libxext-dev
+      - name: Build OCCT ${{ matrix.occt.label }}
+        if: steps.occt-cache.outputs.cache-hit != 'true'
+        run: bash scripts/ci/build_occt.sh
+      - name: Kernel smoke probe
+        run: bash scripts/ci/run_kernel_smoke.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtime-checks-${{ matrix.occt.label }}
+          path: .occt-cache/runtime_checks.${{ matrix.occt.label }}.json
+
+  runtime-kernel-matrix-summary:
+    name: Runtime Kernel Matrix Summary
+    needs: runtime-kernel-matrix
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && inputs.dual_occt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: runtime-checks-*
+          merge-multiple: true
+      - name: Compare dual OCCT
+        run: |
+          shopt -s nullglob
+          files=(artifacts/runtime_checks.*.json)
+          python scripts/aggregate_runtime_checks.py "${files[@]}"

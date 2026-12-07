@@ -17,6 +17,12 @@ from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
+try:
+    import flask  # noqa: F401
+    _HAVE_FLASK = True
+except ImportError:
+    _HAVE_FLASK = False
+
 from arch_quality.ui import commands_meta
 from arch_quality.ui.commands_meta import (
     COMMANDS, COMMAND_ORDER, get_command, check_mutex, build_argv,
@@ -119,6 +125,7 @@ class TestBuildArgv(unittest.TestCase):
         self.assertIn("--metrics", s)
 
 
+@unittest.skipUnless(_HAVE_FLASK, "flask not installed (pip install .[ui])")
 class TestServer(unittest.TestCase):
     """Flask 路由验证（test_client）。"""
 

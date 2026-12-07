@@ -233,6 +233,7 @@ projects:
     desc: Gmsh 网格生成器（GCS mesh_tool / ACL 数据交换样本）
     fetch:
       repo: https://gitlab.onelab.info/gmsh/gmsh.git
+      ref: 17884029dc685d47b126372ab1b49dca865854b0
       method: shallow
       dir: ""
     eval:
@@ -380,6 +381,7 @@ projects:
 checksums:
   generated_by: scripts/fetch_project.py (H2 WP-0.5)
   format: "git_ref:<repo>:<commit_sha>"
+  git_ref:https://gitlab.onelab.info/gmsh/gmsh.git: 17884029dc685d47b126372ab1b49dca865854b0
   git_ref:https://github.com/Open-Cascade-SAS/OCCT.git: b8f597c677811d1f9f4d8a97f5ae2825c0353a42
   git_ref:https://github.com/SalomePlatform/geom.git: 3f85d2e295e5d5415a0b1fe5f5e128a84d244996
   git_ref:https://github.com/OpenFOAM/OpenFOAM-dev.git: cca9f00f88d44e75a9f4ab49b422eed0eb7f5270

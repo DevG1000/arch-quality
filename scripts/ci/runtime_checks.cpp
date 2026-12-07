@@ -36,8 +36,11 @@ int main() {
             << ",\"euler\":" << euler << ",\"expected\":2},"
             << "{\"check\":\"closure\",\"status\":\"" << closure_status << "\","
             << "\"valid\":" << (valid ? "true" : "false") << ",\"faces\":" << f << "},"
-            << "{\"check\":\"api_compat\",\"status\":\"SKIPPED\","
-            << "\"reason\":\"cross-version build comparison requires two OCCT installs\"}"
+            << "{\"check\":\"api_compat\",\"status\":\"KNOWN_HOLE\","
+            << "\"reason\":\"dual OCCT build comparison not run in this job\","
+            << "\"owner\":\"arch-quality\",\"target\":\"H4 WP-0 / H5\","
+            << "\"requires\":\"OCCT 7.6.3 + 8.0.1 dual build (opt-in runtime-kernel-matrix)\","
+            << "\"occt_version\":\"" << OCC_VERSION_COMPLETE << "\"}"
             << "]}" << std::endl;
   return 0;
 }

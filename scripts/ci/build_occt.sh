@@ -13,9 +13,15 @@ set -euo pipefail
 OCCT_REPO="${OCCT_REPO:-https://github.com/Open-Cascade-SAS/OCCT.git}"
 OCCT_REF="${OCCT_REF:-b8f597c677811d1f9f4d8a97f5ae2825c0353a42}"
 OCCT_CACHE="${OCCT_CACHE:-$PWD/.occt-cache}"
-SRC="$OCCT_CACHE/src"
-BUILD="$OCCT_CACHE/build"
-PREFIX="$OCCT_CACHE/install"
+OCCT_LABEL="${OCCT_LABEL:-}"
+if [ -n "$OCCT_LABEL" ]; then
+  BASE="$OCCT_CACHE/$OCCT_LABEL"
+else
+  BASE="$OCCT_CACHE"
+fi
+SRC="$BASE/src"
+BUILD="$BASE/build"
+PREFIX="$BASE/install"
 
 if [ -f "$PREFIX/lib/libTKernel.so" ] || [ -f "$PREFIX/lib/libTKernel.dylib" ]; then
   echo "[build_occt] already installed at $PREFIX"

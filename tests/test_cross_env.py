@@ -8,6 +8,12 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import cross_env_summary as summary
 
+try:
+    import yaml  # noqa: F401
+    _HAVE_YAML = True
+except ImportError:
+    _HAVE_YAML = False
+
 
 def probe(os_name, py, overall=70.42, **dims):
     return {"os": os_name, "python": py, "overall": overall,
@@ -36,6 +42,7 @@ class TestCrossEnvSummary(unittest.TestCase):
         self.assertIn("PASS", md)
 
 
+@unittest.skipUnless(_HAVE_YAML, "pyyaml not installed (pip install .[config])")
 class TestWorkflowMatrix(unittest.TestCase):
     def test_cross_env_jobs_declared(self):
         import yaml

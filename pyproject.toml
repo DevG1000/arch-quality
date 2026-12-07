@@ -40,3 +40,5 @@ arch_quality = ["skills/*.md"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0"]
+ui = ["flask>=2.0"]
+config = ["pyyaml>=6.0"]

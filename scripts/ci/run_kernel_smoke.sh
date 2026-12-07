@@ -2,7 +2,16 @@
 # run_kernel_smoke.sh - Compile & run the OCCT kernel smoke probe (G0 substrate check).
 set -euo pipefail
 OCCT_CACHE="${OCCT_CACHE:-$PWD/.occt-cache}"
-PREFIX="$OCCT_CACHE/install"
+OCCT_LABEL="${OCCT_LABEL:-}"
+if [ -n "$OCCT_LABEL" ]; then
+  DEFAULT_PREFIX="$OCCT_CACHE/$OCCT_LABEL/install"
+  DEFAULT_OUT="$OCCT_CACHE/runtime_checks.$OCCT_LABEL.json"
+else
+  DEFAULT_PREFIX="$OCCT_CACHE/install"
+  DEFAULT_OUT="$OCCT_CACHE/runtime_checks.json"
+fi
+PREFIX="${OCCT_PREFIX:-$DEFAULT_PREFIX}"
+OUT="${OCCT_OUT:-$DEFAULT_OUT}"
 CXX="${CXX:-g++}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -24,5 +33,5 @@ LD_LIBRARY_PATH="$PREFIX/lib:${LD_LIBRARY_PATH:-}" "$OCCT_CACHE/kernel_smoke"
   -o "$OCCT_CACHE/runtime_checks"
 
 LD_LIBRARY_PATH="$PREFIX/lib:${LD_LIBRARY_PATH:-}" "$OCCT_CACHE/runtime_checks" \
-  > "$OCCT_CACHE/runtime_checks.json"
-python scripts/aggregate_runtime_checks.py "$OCCT_CACHE/runtime_checks.json"
+  > "$OUT"
+python scripts/aggregate_runtime_checks.py "$OUT"
