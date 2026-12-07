@@ -7,7 +7,14 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import fetch_project
 
+try:
+    import yaml  # noqa: F401
+    _HAVE_YAML = True
+except ImportError:
+    _HAVE_YAML = False
 
+
+@unittest.skipUnless(_HAVE_YAML, "pyyaml not installed (pip install .[config])")
 class TestH1RefGate(unittest.TestCase):
     def test_all_h1_projects_have_ref_and_checksum(self):
         projects, checksums = fetch_project.load_projects()

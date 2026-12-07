@@ -78,7 +78,7 @@ jobs:
           pip install -e ".[ui,config]" pytest
       - name: Run UI and config tests
         run: |
-          python -m pytest tests/test_ui.py tests/test_cross_env.py -q --disable-warnings
+          python -m pytest tests/test_ui.py tests/test_cross_env.py tests/test_fetch_project.py tests/test_profile.py tests/test_doc_lint.py -q --disable-warnings
 
   perf:
     name: Performance Baseline

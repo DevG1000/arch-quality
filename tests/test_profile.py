@@ -66,6 +66,14 @@ def _make_plain_project():
     return tmp
 
 
+try:
+    import yaml  # noqa: F401
+    _HAVE_YAML = True
+except ImportError:
+    _HAVE_YAML = False
+
+
+@unittest.skipUnless(_HAVE_YAML, "pyyaml not installed (pip install .[config])")
 class TestConfigParsing(unittest.TestCase):
     """配置解析与 schema 校验"""
 
@@ -317,6 +325,7 @@ class TestEngineSkipExecution(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+@unittest.skipUnless(_HAVE_YAML, "pyyaml not installed (pip install .[config])")
 class TestProfileCLI(unittest.TestCase):
     """CLI --profile 与配置文件自动加载"""
 

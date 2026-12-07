@@ -7,6 +7,21 @@ import unittest
 
 HARNESS = os.path.join(os.path.dirname(__file__), "..", "opencode-harness")
 PROJ = os.path.join(os.path.dirname(__file__), "..", "tests", "mutation", "projects")
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+
+def _proj_dir(p: str) -> str:
+    if os.path.isdir(p):
+        return p
+    q = p.replace("\\", "/")
+    marker = "tests/mutation/projects/"
+    if marker in q:
+        return os.path.join(ROOT, marker + q.split(marker, 1)[1])
+    if not os.path.isabs(q):
+        cand = os.path.join(ROOT, q)
+        if os.path.isdir(cand):
+            return cand
+    return p
 sys.path.insert(0, HARNESS)
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
@@ -26,7 +41,8 @@ class TestACLCases(unittest.TestCase):
 
     def test_case_project_dirs_exist(self):
         for cid in ["case-13-acl-good", "case-14-acl-flawed", "case-15-acl-non"]:
-            self.assertTrue(os.path.isdir(load_case(cid)["project_dir"]))
+            p = _proj_dir(load_case(cid)["project_dir"])
+            self.assertTrue(os.path.isdir(p), p)
 
     def test_acl_expect_fields(self):
         good = load_case("case-13-acl-good")
