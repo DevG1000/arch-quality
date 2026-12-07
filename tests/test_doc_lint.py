@@ -269,6 +269,16 @@ class TestReviewContract(unittest.TestCase):
             self.assertIn("R-approve-with-p0", codes(rep))
 
 
+try:
+    import yaml  # noqa: F401
+    _HAVE_YAML = True
+except ImportError:
+    _HAVE_YAML = False
+
+_OPENCODE_GCS = ROOT / ".opencode" / "skills" / "geometry-consistency" / "SKILL.md"
+
+
+@unittest.skipUnless(_HAVE_YAML, "pyyaml not installed (pip install .[config])")
 class TestPrContract(unittest.TestCase):
     PR = """---
 pr_type: guide
@@ -302,6 +312,7 @@ review:
             self.assertIn("PR-approve-with-p0", codes(doc_lint.lint_pr_file(p)))
 
 
+@unittest.skipUnless(_OPENCODE_GCS.exists(), ".opencode skills not present (gitignored)")
 class TestRealRepo(unittest.TestCase):
     def test_gcs_dimension_has_no_error(self):
         rep = doc_lint.lint_dimension("gcs")

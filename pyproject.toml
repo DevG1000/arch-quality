@@ -29,6 +29,7 @@ arch-quality = "arch_quality.arch_report:main"
 arch-quality-standard = "arch_quality.arch_metrics_standard:main"
 arch-quality-multilang = "arch_quality.arch_metrics_multilang:main"
 arch-quality-template = "arch_quality.arch_metrics_template:main"
+arch-quality-fossil = "arch_quality.arch_metrics_fossil_code:main"
 arch-quality-ui = "arch_quality.ui.server:main"
 
 [tool.setuptools.packages.find]
@@ -39,3 +40,5 @@ arch_quality = ["skills/*.md"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0"]
+ui = ["flask>=2.0"]
+config = ["pyyaml>=6.0"]

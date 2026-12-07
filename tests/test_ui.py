@@ -1,4 +1,4 @@
-"""
+﻿"""
 test_ui.py — arch-quality Web 操作界面（Flask）单元测试
 
 覆盖：
@@ -17,6 +17,12 @@ from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
+try:
+    import flask  # noqa: F401
+    _HAVE_FLASK = True
+except ImportError:
+    _HAVE_FLASK = False
+
 from arch_quality.ui import commands_meta
 from arch_quality.ui.commands_meta import (
     COMMANDS, COMMAND_ORDER, get_command, check_mutex, build_argv,
@@ -29,7 +35,7 @@ class TestCommandsMeta(unittest.TestCase):
 
     def test_all_entries_present(self):
         expected = {"comprehensive", "standard", "multilang", "template",
-                    "numerical", "solver", "geometry", "anti_corruption"}
+                    "numerical", "solver", "geometry", "anti_corruption", "fossil"}
         self.assertEqual(set(COMMANDS.keys()), expected)
 
     def test_all_entries_in_order(self):
@@ -119,6 +125,7 @@ class TestBuildArgv(unittest.TestCase):
         self.assertIn("--metrics", s)
 
 
+@unittest.skipUnless(_HAVE_FLASK, "flask not installed (pip install .[ui])")
 class TestServer(unittest.TestCase):
     """Flask 路由验证（test_client）。"""
 

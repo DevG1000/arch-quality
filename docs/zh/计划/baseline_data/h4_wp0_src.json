@@ -1,0 +1,49 @@
+{
+  "slug": "src",
+  "root": "D:\\OPENSOURCE\\FreeCAD\\src",
+  "tag": "h4_wp0",
+  "runs": [
+    {
+      "init_s": 157.51,
+      "generate_s": 486.37,
+      "total_s": 643.87,
+      "file_count": 7519,
+      "overall": 49.4,
+      "wall_s": 644.13
+    },
+    {
+      "init_s": 116.0,
+      "generate_s": 475.88,
+      "total_s": 591.88,
+      "file_count": 7519,
+      "overall": 49.4,
+      "wall_s": 592.15
+    },
+    {
+      "init_s": 125.07,
+      "generate_s": 477.63,
+      "total_s": 602.71,
+      "file_count": 7519,
+      "overall": 49.4,
+      "wall_s": 602.97
+    }
+  ],
+  "p50_total_s": 602.71,
+  "p90_total_s": 635.64,
+  "min_total_s": 591.88,
+  "max_total_s": 643.87,
+  "mean_total_s": 612.82,
+  "machine": {
+    "platform": "Windows-10-10.0.18363-SP0",
+    "python": "3.14.3",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "machine": "AMD64",
+    "node": "LAPTOP-3E0A702H",
+    "cpu_physical": 2,
+    "cpu_logical": 4,
+    "mem_gb": 11.8,
+    "mem_available_gb": 3.2,
+    "cpu_freq_mhz": 2201.0
+  },
+  "measured_at": "2026-12-04T14:55:56"
+}
