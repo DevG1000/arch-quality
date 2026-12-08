@@ -7,7 +7,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SNAP_DIR = os.path.join(ROOT, "tests", "regression", "snapshots")
 OUT_JSON = os.path.join(ROOT, "docs", "zh", "cross_validation_multilang.json")
-OUT_MD = os.path.join(ROOT, "docs", "zh", "多语言混合依赖交叉验证报告.md")
+OUT_MD = os.path.join(ROOT, "docs", "zh", "多语言混合依赖评估", "多语言混合依赖交叉验证报告.md")
 
 PROJECTS = {
     "brl-cad": "brl_cad",

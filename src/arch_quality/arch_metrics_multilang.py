@@ -1,7 +1,7 @@
 ﻿"""
 arch_metrics_multilang.py — 多语言混合依赖评估指标
 
-实现 多语言混合依赖评估指南.md 中的 6 个评估维度和 12 条 MLR 规则。
+实现 多语言混合依赖评估/多语言混合依赖评估指南.md 中的 6 个评估维度和 12 条 MLR 规则。
 权重从 skills/multilang-dependency.md 动态解析。
 """
 

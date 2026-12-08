@@ -1,0 +1,1229 @@
+{
+  "release": "ARCHQ-2027.1",
+  "generated": "2026-12-07",
+  "target_per_dimension": 9,
+  "packages": {
+    "standard": {
+      "target": 9,
+      "samples": [
+        {
+          "id": "standard/arch-quality",
+          "kind": "local",
+          "project": "arch-quality",
+          "repo": "local",
+          "ref": null,
+          "checksum": null,
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/standard_arch_quality.json",
+          "expected": {
+            "overall": 54.78
+          }
+        },
+        {
+          "id": "standard/openfoam",
+          "kind": "real",
+          "project": "openfoam",
+          "repo": "https://github.com/OpenFOAM/OpenFOAM-dev.git",
+          "ref": "cca9f00f88d44e75a9f4ab49b422eed0eb7f5270",
+          "checksum": "cca9f00f88d44e75a9f4ab49b422eed0eb7f5270",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/standard_openfoam_apps.json",
+          "expected": {
+            "overall": 41.55
+          }
+        },
+        {
+          "id": "standard/brl-cad",
+          "kind": "real",
+          "project": "brl-cad",
+          "repo": "https://github.com/BRL-CAD/brlcad.git",
+          "ref": "ee1e2a33bccbb06dd27e7a65d7f503ac3494f6dc",
+          "checksum": "ee1e2a33bccbb06dd27e7a65d7f503ac3494f6dc",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/standard_brl_cad.json",
+          "expected": {
+            "overall": 37.5
+          }
+        },
+        {
+          "id": "standard/freecad",
+          "kind": "real",
+          "project": "freecad",
+          "repo": "https://github.com/FreeCAD/FreeCAD.git",
+          "ref": "148aa8cb574f2762cb760cbfe4f294b4003facbc",
+          "checksum": "148aa8cb574f2762cb760cbfe4f294b4003facbc",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/standard_freecad_cam.json",
+          "expected": {
+            "overall": 34.96
+          }
+        },
+        {
+          "id": "standard/elmerfem",
+          "kind": "real",
+          "project": "elmerfem",
+          "repo": "https://github.com/ElmerCSC/elmerfem.git",
+          "ref": "42a449395153ba2fdd09959559574466deae4541",
+          "checksum": "42a449395153ba2fdd09959559574466deae4541",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/standard_elmerfem.json",
+          "expected": {
+            "overall": 38.61
+          }
+        },
+        {
+          "id": "standard/kratos",
+          "kind": "real",
+          "project": "kratos",
+          "repo": "https://github.com/KratosMultiphysics/Kratos.git",
+          "ref": "6bccdabd7f1f280eaefed8b9eb2571c67ab1b5a1",
+          "checksum": "6bccdabd7f1f280eaefed8b9eb2571c67ab1b5a1",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/standard_kratos.json",
+          "expected": {
+            "overall": 45.53
+          }
+        },
+        {
+          "id": "standard/mfem",
+          "kind": "real",
+          "project": "mfem",
+          "repo": "https://github.com/mfem/mfem.git",
+          "ref": "951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5",
+          "checksum": "951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/standard_mfem.json",
+          "expected": {
+            "overall": 38.74
+          }
+        },
+        {
+          "id": "standard/precice",
+          "kind": "real",
+          "project": "precice",
+          "repo": "https://github.com/precice/precice.git",
+          "ref": "79bc1d43f9375031b853b6445a90366b3834d5c4",
+          "checksum": "79bc1d43f9375031b853b6445a90366b3834d5c4",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/standard_precice.json",
+          "expected": {
+            "overall": 51.66
+          }
+        },
+        {
+          "id": "standard/su2",
+          "kind": "real",
+          "project": "su2",
+          "repo": "https://github.com/su2code/SU2.git",
+          "ref": "8e8ea59fe6225c8ec4e94d0e0a4b6690ea4294e5",
+          "checksum": "8e8ea59fe6225c8ec4e94d0e0a4b6690ea4294e5",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/standard_su2.json",
+          "expected": {
+            "overall": 39.97
+          }
+        }
+      ],
+      "count": 9
+    },
+    "multilang": {
+      "target": 9,
+      "samples": [
+        {
+          "id": "multilang/brl-cad",
+          "kind": "real",
+          "project": "brl-cad",
+          "repo": "https://github.com/BRL-CAD/brlcad.git",
+          "ref": "ee1e2a33bccbb06dd27e7a65d7f503ac3494f6dc",
+          "checksum": "ee1e2a33bccbb06dd27e7a65d7f503ac3494f6dc",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/brl_cad.json",
+          "expected": {
+            "overall": 82.2,
+            "is_single_language": false
+          }
+        },
+        {
+          "id": "multilang/elmerfem",
+          "kind": "real",
+          "project": "elmerfem",
+          "repo": "https://github.com/ElmerCSC/elmerfem.git",
+          "ref": "42a449395153ba2fdd09959559574466deae4541",
+          "checksum": "42a449395153ba2fdd09959559574466deae4541",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/elmerfem.json",
+          "expected": {
+            "overall": 67.5,
+            "is_single_language": false
+          }
+        },
+        {
+          "id": "multilang/freecad-cam",
+          "kind": "real",
+          "project": "freecad",
+          "repo": "https://github.com/FreeCAD/FreeCAD.git",
+          "ref": "148aa8cb574f2762cb760cbfe4f294b4003facbc",
+          "checksum": "148aa8cb574f2762cb760cbfe4f294b4003facbc",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/freecad_cam.json",
+          "expected": {
+            "overall": 65.34,
+            "is_single_language": false
+          }
+        },
+        {
+          "id": "multilang/freecad-fem",
+          "kind": "real",
+          "project": "freecad",
+          "repo": "https://github.com/FreeCAD/FreeCAD.git",
+          "ref": "148aa8cb574f2762cb760cbfe4f294b4003facbc",
+          "checksum": "148aa8cb574f2762cb760cbfe4f294b4003facbc",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/freecad_fem.json",
+          "expected": {
+            "overall": 62.13,
+            "is_single_language": false
+          }
+        },
+        {
+          "id": "multilang/kratos",
+          "kind": "real",
+          "project": "kratos",
+          "repo": "https://github.com/KratosMultiphysics/Kratos.git",
+          "ref": "6bccdabd7f1f280eaefed8b9eb2571c67ab1b5a1",
+          "checksum": "6bccdabd7f1f280eaefed8b9eb2571c67ab1b5a1",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/kratos.json",
+          "expected": {
+            "overall": 61.84,
+            "is_single_language": false
+          }
+        },
+        {
+          "id": "multilang/mfem",
+          "kind": "real",
+          "project": "mfem",
+          "repo": "https://github.com/mfem/mfem.git",
+          "ref": "951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5",
+          "checksum": "951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/mfem.json",
+          "expected": {
+            "overall": 82.5,
+            "is_single_language": false
+          }
+        },
+        {
+          "id": "multilang/openfoam",
+          "kind": "real",
+          "project": "openfoam",
+          "repo": "https://github.com/OpenFOAM/OpenFOAM-dev.git",
+          "ref": "cca9f00f88d44e75a9f4ab49b422eed0eb7f5270",
+          "checksum": "cca9f00f88d44e75a9f4ab49b422eed0eb7f5270",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/openfoam_v2512.json",
+          "expected": {
+            "overall": 79.5,
+            "is_single_language": false
+          }
+        },
+        {
+          "id": "multilang/precice",
+          "kind": "real",
+          "project": "precice",
+          "repo": "https://github.com/precice/precice.git",
+          "ref": "79bc1d43f9375031b853b6445a90366b3834d5c4",
+          "checksum": "79bc1d43f9375031b853b6445a90366b3834d5c4",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/precice.json",
+          "expected": {
+            "overall": 72.5,
+            "is_single_language": false
+          }
+        },
+        {
+          "id": "multilang/su2",
+          "kind": "real",
+          "project": "su2",
+          "repo": "https://github.com/su2code/SU2.git",
+          "ref": "8e8ea59fe6225c8ec4e94d0e0a4b6690ea4294e5",
+          "checksum": "8e8ea59fe6225c8ec4e94d0e0a4b6690ea4294e5",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/su2.json",
+          "expected": {
+            "overall": 65.36,
+            "is_single_language": false
+          }
+        }
+      ],
+      "count": 9
+    },
+    "template": {
+      "target": 9,
+      "samples": [
+        {
+          "id": "template/abseil",
+          "kind": "real",
+          "project": "abseil",
+          "repo": "https://github.com/abseil/abseil-cpp.git",
+          "ref": "7768e5d7dc26cda185a037c75fc6f242273e7bce",
+          "checksum": "7768e5d7dc26cda185a037c75fc6f242273e7bce",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/tpl_abseil.json",
+          "expected": {
+            "overall": 31.48,
+            "is_cpp_project": true
+          }
+        },
+        {
+          "id": "template/boost-gil",
+          "kind": "real",
+          "project": "boost",
+          "repo": "https://github.com/boostorg/boost.git",
+          "ref": "a01fcaf87b34000c43350c9a42faa81fa9237967",
+          "checksum": "a01fcaf87b34000c43350c9a42faa81fa9237967",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/tpl_boost_gil.json",
+          "expected": {
+            "overall": 25.2,
+            "is_cpp_project": true
+          }
+        },
+        {
+          "id": "template/boost-mpl",
+          "kind": "real",
+          "project": "boost",
+          "repo": "https://github.com/boostorg/boost.git",
+          "ref": "a01fcaf87b34000c43350c9a42faa81fa9237967",
+          "checksum": "a01fcaf87b34000c43350c9a42faa81fa9237967",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/tpl_boost_mpl.json",
+          "expected": {
+            "overall": 40.18,
+            "is_cpp_project": true
+          }
+        },
+        {
+          "id": "template/boost-hana",
+          "kind": "real",
+          "project": "boost",
+          "repo": "https://github.com/boostorg/boost.git",
+          "ref": "a01fcaf87b34000c43350c9a42faa81fa9237967",
+          "checksum": "a01fcaf87b34000c43350c9a42faa81fa9237967",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/tpl_hana.json",
+          "expected": {
+            "overall": 23.72,
+            "is_cpp_project": true
+          }
+        },
+        {
+          "id": "template/brl-cad",
+          "kind": "real",
+          "project": "brl-cad",
+          "repo": "https://github.com/BRL-CAD/brlcad.git",
+          "ref": "ee1e2a33bccbb06dd27e7a65d7f503ac3494f6dc",
+          "checksum": "ee1e2a33bccbb06dd27e7a65d7f503ac3494f6dc",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/tpl_brl_cad.json",
+          "expected": {
+            "overall": 40.03,
+            "is_cpp_project": true
+          }
+        },
+        {
+          "id": "template/dealii",
+          "kind": "real",
+          "project": "dealii",
+          "repo": "https://github.com/dealii/dealii.git",
+          "ref": "cd748a2c7a170acf863620453572ae2a90040ef9",
+          "checksum": "cd748a2c7a170acf863620453572ae2a90040ef9",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/tpl_dealii.json",
+          "expected": {
+            "overall": 29.35,
+            "is_cpp_project": true
+          }
+        },
+        {
+          "id": "template/eigen",
+          "kind": "real",
+          "project": "eigen",
+          "repo": "https://gitlab.com/libeigen/eigen.git",
+          "ref": "5b3089dd7b11cfc08560b1638f09d6849bf67e5e",
+          "checksum": "5b3089dd7b11cfc08560b1638f09d6849bf67e5e",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/tpl_eigen.json",
+          "expected": {
+            "overall": 18.06,
+            "is_cpp_project": true
+          }
+        },
+        {
+          "id": "template/elmerfem",
+          "kind": "real",
+          "project": "elmerfem",
+          "repo": "https://github.com/ElmerCSC/elmerfem.git",
+          "ref": "42a449395153ba2fdd09959559574466deae4541",
+          "checksum": "42a449395153ba2fdd09959559574466deae4541",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/tpl_elmerfem.json",
+          "expected": {
+            "overall": 50.02,
+            "is_cpp_project": true
+          }
+        },
+        {
+          "id": "template/folly",
+          "kind": "real",
+          "project": "folly",
+          "repo": "https://github.com/facebook/folly.git",
+          "ref": "202a3810775a5bb8e176855be509d5dcc24b448e",
+          "checksum": "202a3810775a5bb8e176855be509d5dcc24b448e",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/tpl_folly.json",
+          "expected": {
+            "overall": 30.82,
+            "is_cpp_project": true
+          }
+        },
+        {
+          "id": "template/freecad",
+          "kind": "real",
+          "project": "freecad",
+          "repo": "https://github.com/FreeCAD/FreeCAD.git",
+          "ref": "148aa8cb574f2762cb760cbfe4f294b4003facbc",
+          "checksum": "148aa8cb574f2762cb760cbfe4f294b4003facbc",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/tpl_freecad.json",
+          "expected": {
+            "overall": 39.42,
+            "is_cpp_project": true
+          }
+        },
+        {
+          "id": "template/openfoam",
+          "kind": "real",
+          "project": "openfoam",
+          "repo": "https://github.com/OpenFOAM/OpenFOAM-dev.git",
+          "ref": "cca9f00f88d44e75a9f4ab49b422eed0eb7f5270",
+          "checksum": "cca9f00f88d44e75a9f4ab49b422eed0eb7f5270",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/tpl_openfoam_v2512.json",
+          "expected": {
+            "overall": 42.23,
+            "is_cpp_project": true
+          }
+        },
+        {
+          "id": "template/range-v3",
+          "kind": "real",
+          "project": "range-v3",
+          "repo": "https://github.com/ericniebler/range-v3.git",
+          "ref": "108f93c279c8f9cec175dac361084983d0176e99",
+          "checksum": "108f93c279c8f9cec175dac361084983d0176e99",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/tpl_range_v3.json",
+          "expected": {
+            "overall": 23.52,
+            "is_cpp_project": true
+          }
+        }
+      ],
+      "count": 12
+    },
+    "numerical": {
+      "target": 9,
+      "samples": [
+        {
+          "id": "numerical/MOOSE",
+          "kind": "real",
+          "project": "moose",
+          "repo": "https://github.com/idaholab/moose.git",
+          "ref": "91b626f22634313924cce73e85dc6259d1ab2880",
+          "checksum": "91b626f22634313924cce73e85dc6259d1ab2880",
+          "dir": null,
+          "snapshot": "docs/zh/cross_validation_numerical.json",
+          "cv_fold": "MOOSE",
+          "expected": {
+            "overall": 96.0
+          }
+        },
+        {
+          "id": "numerical/dealII",
+          "kind": "real",
+          "project": "dealii",
+          "repo": "https://github.com/dealii/dealii.git",
+          "ref": "cd748a2c7a170acf863620453572ae2a90040ef9",
+          "checksum": "cd748a2c7a170acf863620453572ae2a90040ef9",
+          "dir": null,
+          "snapshot": "docs/zh/cross_validation_numerical.json",
+          "cv_fold": "deal.II",
+          "expected": {
+            "overall": 96.0
+          }
+        },
+        {
+          "id": "numerical/FreeFEM",
+          "kind": "real",
+          "project": "freefem",
+          "repo": "https://github.com/FreeFem/FreeFem-sources.git",
+          "ref": "754dae8ae8f858784ad46b2f46dfd7862829cb5a",
+          "checksum": "754dae8ae8f858784ad46b2f46dfd7862829cb5a",
+          "dir": null,
+          "snapshot": "docs/zh/cross_validation_numerical.json",
+          "cv_fold": "FreeFEM",
+          "expected": {
+            "overall": 96.0
+          }
+        },
+        {
+          "id": "numerical/MFEM",
+          "kind": "real",
+          "project": "mfem",
+          "repo": "https://github.com/mfem/mfem.git",
+          "ref": "951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5",
+          "checksum": "951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5",
+          "dir": null,
+          "snapshot": "docs/zh/cross_validation_numerical.json",
+          "cv_fold": "MFEM",
+          "expected": {
+            "overall": 96.0
+          }
+        },
+        {
+          "id": "numerical/FEniCSx",
+          "kind": "real",
+          "project": "fenicsx",
+          "repo": "https://github.com/FEniCS/dolfinx.git",
+          "ref": "a5e52202e8abfb429144555c0ab857121fcc813a",
+          "checksum": "a5e52202e8abfb429144555c0ab857121fcc813a",
+          "dir": null,
+          "snapshot": "docs/zh/cross_validation_numerical.json",
+          "cv_fold": "FEniCSx",
+          "expected": {
+            "overall": 46.33
+          }
+        },
+        {
+          "id": "numerical/Code_Aster",
+          "kind": "real",
+          "project": "code_aster",
+          "repo": "https://gitlab.com/codeaster/src.git",
+          "ref": "7cb48262af47548277f4824ea47f1cc90848f057",
+          "checksum": "7cb48262af47548277f4824ea47f1cc90848f057",
+          "dir": null,
+          "snapshot": "docs/zh/cross_validation_numerical.json",
+          "cv_fold": "Code_Aster",
+          "expected": {
+            "overall": 91.0
+          }
+        },
+        {
+          "id": "numerical/ElmerFEM",
+          "kind": "real",
+          "project": "elmerfem",
+          "repo": "https://github.com/ElmerCSC/elmerfem.git",
+          "ref": "42a449395153ba2fdd09959559574466deae4541",
+          "checksum": "42a449395153ba2fdd09959559574466deae4541",
+          "dir": null,
+          "snapshot": "docs/zh/cross_validation_numerical.json",
+          "cv_fold": "ElmerFEM",
+          "expected": {
+            "overall": 91.0
+          }
+        },
+        {
+          "id": "numerical/Kratos",
+          "kind": "real",
+          "project": "kratos",
+          "repo": "https://github.com/KratosMultiphysics/Kratos.git",
+          "ref": "6bccdabd7f1f280eaefed8b9eb2571c67ab1b5a1",
+          "checksum": "6bccdabd7f1f280eaefed8b9eb2571c67ab1b5a1",
+          "dir": null,
+          "snapshot": "docs/zh/cross_validation_numerical.json",
+          "cv_fold": "Kratos",
+          "expected": {
+            "overall": 91.0
+          }
+        },
+        {
+          "id": "numerical/SU2",
+          "kind": "real",
+          "project": "su2",
+          "repo": "https://github.com/su2code/SU2.git",
+          "ref": "8e8ea59fe6225c8ec4e94d0e0a4b6690ea4294e5",
+          "checksum": "8e8ea59fe6225c8ec4e94d0e0a4b6690ea4294e5",
+          "dir": null,
+          "snapshot": "docs/zh/cross_validation_numerical.json",
+          "cv_fold": "SU2",
+          "expected": {
+            "overall": 91.5
+          }
+        }
+      ],
+      "count": 9
+    },
+    "solver_physics": {
+      "target": 9,
+      "samples": [
+        {
+          "id": "solver_physics/dealii",
+          "kind": "real",
+          "project": "dealii",
+          "repo": "https://github.com/dealii/dealii.git",
+          "ref": "cd748a2c7a170acf863620453572ae2a90040ef9",
+          "checksum": "cd748a2c7a170acf863620453572ae2a90040ef9",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/sp_dealii.json",
+          "expected": {
+            "overall": 54.0,
+            "is_multiphysics": true
+          }
+        },
+        {
+          "id": "solver_physics/elmerfem",
+          "kind": "real",
+          "project": "elmerfem",
+          "repo": "https://github.com/ElmerCSC/elmerfem.git",
+          "ref": "42a449395153ba2fdd09959559574466deae4541",
+          "checksum": "42a449395153ba2fdd09959559574466deae4541",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/sp_elmerfem.json",
+          "expected": {
+            "overall": 56.0,
+            "is_multiphysics": true
+          }
+        },
+        {
+          "id": "solver_physics/freefem",
+          "kind": "real",
+          "project": "freefem",
+          "repo": "https://github.com/FreeFem/FreeFem-sources.git",
+          "ref": "754dae8ae8f858784ad46b2f46dfd7862829cb5a",
+          "checksum": "754dae8ae8f858784ad46b2f46dfd7862829cb5a",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/sp_freefem.json",
+          "expected": {
+            "overall": 58.75,
+            "is_multiphysics": true
+          }
+        },
+        {
+          "id": "solver_physics/kratos",
+          "kind": "real",
+          "project": "kratos",
+          "repo": "https://github.com/KratosMultiphysics/Kratos.git",
+          "ref": "6bccdabd7f1f280eaefed8b9eb2571c67ab1b5a1",
+          "checksum": "6bccdabd7f1f280eaefed8b9eb2571c67ab1b5a1",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/sp_kratos.json",
+          "expected": {
+            "overall": 69.25,
+            "is_multiphysics": true
+          }
+        },
+        {
+          "id": "solver_physics/mfem",
+          "kind": "real",
+          "project": "mfem",
+          "repo": "https://github.com/mfem/mfem.git",
+          "ref": "951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5",
+          "checksum": "951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/sp_mfem.json",
+          "expected": {
+            "overall": 57.0,
+            "is_multiphysics": true
+          }
+        },
+        {
+          "id": "solver_physics/moose",
+          "kind": "real",
+          "project": "moose",
+          "repo": "https://github.com/idaholab/moose.git",
+          "ref": "91b626f22634313924cce73e85dc6259d1ab2880",
+          "checksum": "91b626f22634313924cce73e85dc6259d1ab2880",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/sp_moose.json",
+          "expected": {
+            "overall": 70.5,
+            "is_multiphysics": true
+          }
+        },
+        {
+          "id": "solver_physics/openfoam",
+          "kind": "real",
+          "project": "openfoam",
+          "repo": "https://github.com/OpenFOAM/OpenFOAM-dev.git",
+          "ref": "cca9f00f88d44e75a9f4ab49b422eed0eb7f5270",
+          "checksum": "cca9f00f88d44e75a9f4ab49b422eed0eb7f5270",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/sp_openfoam.json",
+          "expected": {
+            "overall": 41.0,
+            "is_multiphysics": true
+          }
+        },
+        {
+          "id": "solver_physics/precice",
+          "kind": "real",
+          "project": "precice",
+          "repo": "https://github.com/precice/precice.git",
+          "ref": "79bc1d43f9375031b853b6445a90366b3834d5c4",
+          "checksum": "79bc1d43f9375031b853b6445a90366b3834d5c4",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/sp_precice.json",
+          "expected": {
+            "overall": 50.75,
+            "is_multiphysics": true
+          }
+        },
+        {
+          "id": "solver_physics/su2",
+          "kind": "real",
+          "project": "su2",
+          "repo": "https://github.com/su2code/SU2.git",
+          "ref": "8e8ea59fe6225c8ec4e94d0e0a4b6690ea4294e5",
+          "checksum": "8e8ea59fe6225c8ec4e94d0e0a4b6690ea4294e5",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/sp_su2.json",
+          "expected": {
+            "overall": 64.0,
+            "is_multiphysics": true
+          }
+        }
+      ],
+      "count": 9
+    },
+    "geometry_consistency": {
+      "target": 9,
+      "samples": [
+        {
+          "id": "geometry_consistency/code_aster",
+          "kind": "real",
+          "project": "code_aster",
+          "repo": "https://gitlab.com/codeaster/src.git",
+          "ref": "7cb48262af47548277f4824ea47f1cc90848f057",
+          "checksum": "7cb48262af47548277f4824ea47f1cc90848f057",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/gcs_code_aster.json",
+          "expected": {
+            "overall": 72.25,
+            "is_geometry": true
+          }
+        },
+        {
+          "id": "geometry_consistency/elmerfem",
+          "kind": "real",
+          "project": "elmerfem",
+          "repo": "https://github.com/ElmerCSC/elmerfem.git",
+          "ref": "42a449395153ba2fdd09959559574466deae4541",
+          "checksum": "42a449395153ba2fdd09959559574466deae4541",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/gcs_elmerfem.json",
+          "expected": {
+            "overall": 72.25,
+            "is_geometry": true
+          }
+        },
+        {
+          "id": "geometry_consistency/freecad",
+          "kind": "real",
+          "project": "freecad",
+          "repo": "https://github.com/FreeCAD/FreeCAD.git",
+          "ref": "148aa8cb574f2762cb760cbfe4f294b4003facbc",
+          "checksum": "148aa8cb574f2762cb760cbfe4f294b4003facbc",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/gcs_freecad.json",
+          "expected": {
+            "overall": 84.0,
+            "is_geometry": true
+          }
+        },
+        {
+          "id": "geometry_consistency/gmsh",
+          "kind": "real",
+          "project": "gmsh",
+          "repo": "https://gitlab.onelab.info/gmsh/gmsh.git",
+          "ref": "17884029dc685d47b126372ab1b49dca865854b0",
+          "checksum": "17884029dc685d47b126372ab1b49dca865854b0",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/gcs_gmsh.json",
+          "expected": {
+            "overall": 65.25,
+            "is_geometry": true
+          }
+        },
+        {
+          "id": "geometry_consistency/kratos",
+          "kind": "real",
+          "project": "kratos",
+          "repo": "https://github.com/KratosMultiphysics/Kratos.git",
+          "ref": "6bccdabd7f1f280eaefed8b9eb2571c67ab1b5a1",
+          "checksum": "6bccdabd7f1f280eaefed8b9eb2571c67ab1b5a1",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/gcs_kratos.json",
+          "expected": {
+            "overall": 72.25,
+            "is_geometry": true
+          }
+        },
+        {
+          "id": "geometry_consistency/mfem",
+          "kind": "real",
+          "project": "mfem",
+          "repo": "https://github.com/mfem/mfem.git",
+          "ref": "951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5",
+          "checksum": "951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/gcs_mfem.json",
+          "expected": {
+            "overall": 81.0,
+            "is_geometry": true
+          }
+        },
+        {
+          "id": "geometry_consistency/occt",
+          "kind": "real",
+          "project": "occt",
+          "repo": "https://github.com/Open-Cascade-SAS/OCCT.git",
+          "ref": "refs/tags/V8.0.1",
+          "checksum": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/gcs_occt.json",
+          "expected": {
+            "overall": 64.0,
+            "is_geometry": true
+          }
+        },
+        {
+          "id": "geometry_consistency/salome-geom",
+          "kind": "real",
+          "project": "salome-geom",
+          "repo": "https://github.com/SalomePlatform/geom.git",
+          "ref": "3f85d2e295e5d5415a0b1fe5f5e128a84d244996",
+          "checksum": "3f85d2e295e5d5415a0b1fe5f5e128a84d244996",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/gcs_salome_geom.json",
+          "expected": {
+            "overall": 84.0,
+            "is_geometry": true
+          }
+        },
+        {
+          "id": "geometry_consistency/synth_unhealthy",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/wp7_corpus/gcs_synth_unhealthy",
+          "snapshot": "tests/regression/snapshots/gcs_synth_unhealthy.json",
+          "expected": {
+            "overall": 63.5,
+            "is_geometry": true
+          }
+        }
+      ],
+      "count": 9
+    },
+    "anti_corruption": {
+      "target": 9,
+      "samples": [
+        {
+          "id": "anti_corruption/elmerfem",
+          "kind": "real",
+          "project": "elmerfem",
+          "repo": "https://github.com/ElmerCSC/elmerfem.git",
+          "ref": "42a449395153ba2fdd09959559574466deae4541",
+          "checksum": "42a449395153ba2fdd09959559574466deae4541",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/acl_elmerfem.json",
+          "expected": {
+            "overall": 39.5,
+            "is_acl": true
+          }
+        },
+        {
+          "id": "anti_corruption/freecad",
+          "kind": "real",
+          "project": "freecad",
+          "repo": "https://github.com/FreeCAD/FreeCAD.git",
+          "ref": "148aa8cb574f2762cb760cbfe4f294b4003facbc",
+          "checksum": "148aa8cb574f2762cb760cbfe4f294b4003facbc",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/acl_freecad.json",
+          "expected": {
+            "overall": 38.0,
+            "is_acl": true
+          }
+        },
+        {
+          "id": "anti_corruption/gmsh",
+          "kind": "real",
+          "project": "gmsh",
+          "repo": "https://gitlab.onelab.info/gmsh/gmsh.git",
+          "ref": "17884029dc685d47b126372ab1b49dca865854b0",
+          "checksum": "17884029dc685d47b126372ab1b49dca865854b0",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/acl_gmsh.json",
+          "expected": {
+            "overall": 24.0,
+            "is_acl": true
+          }
+        },
+        {
+          "id": "anti_corruption/kicad",
+          "kind": "real",
+          "project": "kicad",
+          "repo": "https://gitlab.com/kicad/code/kicad.git",
+          "ref": "3b5ff541a1f8685c1bdf6558d2b5dc98a877c967",
+          "checksum": "3b5ff541a1f8685c1bdf6558d2b5dc98a877c967",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/acl_kicad.json",
+          "expected": {
+            "overall": 47.0,
+            "is_acl": true
+          }
+        },
+        {
+          "id": "anti_corruption/occt",
+          "kind": "real",
+          "project": "occt",
+          "repo": "https://github.com/Open-Cascade-SAS/OCCT.git",
+          "ref": "refs/tags/V8.0.1",
+          "checksum": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/acl_occt.json",
+          "expected": {
+            "overall": 36.5,
+            "is_acl": true
+          }
+        },
+        {
+          "id": "anti_corruption/salome-geom",
+          "kind": "real",
+          "project": "salome-geom",
+          "repo": "https://github.com/SalomePlatform/geom.git",
+          "ref": "3f85d2e295e5d5415a0b1fe5f5e128a84d244996",
+          "checksum": "3f85d2e295e5d5415a0b1fe5f5e128a84d244996",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/acl_salome_geom.json",
+          "expected": {
+            "overall": 47.5,
+            "is_acl": true
+          }
+        },
+        {
+          "id": "anti_corruption/synth_direct",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/wp7_corpus/acl_synth_direct",
+          "snapshot": "tests/regression/snapshots/acl_synth_direct.json",
+          "expected": {
+            "overall": 35.0,
+            "is_acl": true
+          }
+        },
+        {
+          "id": "anti_corruption/synth_healthy",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/wp7_corpus/acl_synth_healthy",
+          "snapshot": "tests/regression/snapshots/acl_synth_healthy.json",
+          "expected": {
+            "overall": 87.5,
+            "is_acl": true
+          }
+        },
+        {
+          "id": "anti_corruption/synth_scatter",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/wp7_corpus/acl_synth_scatter",
+          "snapshot": "tests/regression/snapshots/acl_synth_scatter.json",
+          "expected": {
+            "overall": 35.0,
+            "is_acl": true
+          }
+        }
+      ],
+      "count": 9
+    },
+    "hpc": {
+      "target": 9,
+      "samples": [
+        {
+          "id": "hpc/dealii",
+          "kind": "real",
+          "project": "dealii",
+          "repo": "https://github.com/dealii/dealii.git",
+          "ref": "cd748a2c7a170acf863620453572ae2a90040ef9",
+          "checksum": "cd748a2c7a170acf863620453572ae2a90040ef9",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/hpc_cv/hpc_cv_healthy_dealii.json",
+          "expected": {
+            "overall": 100.0,
+            "is_hpc": true
+          }
+        },
+        {
+          "id": "hpc/good_project",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/mutation/projects/good_project_hpc",
+          "snapshot": "tests/regression/snapshots/hpc_cv/hpc_cv_healthy_good_project.json",
+          "expected": {
+            "overall": 100.0,
+            "is_hpc": true
+          }
+        },
+        {
+          "id": "hpc/mfem",
+          "kind": "real",
+          "project": "mfem",
+          "repo": "https://github.com/mfem/mfem.git",
+          "ref": "951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5",
+          "checksum": "951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/hpc_cv/hpc_cv_healthy_mfem.json",
+          "expected": {
+            "overall": 86.5,
+            "is_hpc": true
+          }
+        },
+        {
+          "id": "hpc/openfoam",
+          "kind": "local",
+          "project": "openfoam_v2512_hpc",
+          "repo": null,
+          "ref": "v2512",
+          "checksum": null,
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/hpc_cv/hpc_cv_healthy_openfoam.json",
+          "expected": {
+            "overall": 100.0,
+            "is_hpc": true
+          }
+        },
+        {
+          "id": "hpc/su2",
+          "kind": "real",
+          "project": "su2",
+          "repo": "https://github.com/su2code/SU2.git",
+          "ref": "8e8ea59fe6225c8ec4e94d0e0a4b6690ea4294e5",
+          "checksum": "8e8ea59fe6225c8ec4e94d0e0a4b6690ea4294e5",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/hpc_cv/hpc_cv_healthy_su2.json",
+          "expected": {
+            "overall": 100.0,
+            "is_hpc": true
+          }
+        },
+        {
+          "id": "hpc/bad_project",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/mutation/projects/bad_project_hpc",
+          "snapshot": "tests/regression/snapshots/hpc_cv/hpc_cv_unhealthy_bad_project.json",
+          "expected": {
+            "overall": 58.5,
+            "is_hpc": true
+          }
+        },
+        {
+          "id": "hpc/bad_halo",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/mutation/projects/bad_hpc_halo",
+          "snapshot": "tests/regression/snapshots/hpc_cv/hpc_cv_unhealthy_halo.json",
+          "expected": {
+            "overall": 67.0,
+            "is_hpc": true
+          }
+        },
+        {
+          "id": "hpc/bad_load",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/mutation/projects/bad_hpc_load",
+          "snapshot": "tests/regression/snapshots/hpc_cv/hpc_cv_unhealthy_load.json",
+          "expected": {
+            "overall": 62.0,
+            "is_hpc": true
+          }
+        },
+        {
+          "id": "hpc/bad_nested",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/mutation/projects/bad_hpc_nested",
+          "snapshot": "tests/regression/snapshots/hpc_cv/hpc_cv_unhealthy_nested.json",
+          "expected": {
+            "overall": 75.0,
+            "is_hpc": true
+          }
+        }
+      ],
+      "count": 9
+    },
+    "fossil": {
+      "target": 9,
+      "samples": [
+        {
+          "id": "fossil/brl_cad",
+          "kind": "real",
+          "project": "brl-cad",
+          "repo": "https://github.com/BRL-CAD/brlcad.git",
+          "ref": "ee1e2a33bccbb06dd27e7a65d7f503ac3494f6dc",
+          "checksum": "ee1e2a33bccbb06dd27e7a65d7f503ac3494f6dc",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/fossil_brl_cad.json",
+          "expected": {
+            "overall": 30.0,
+            "is_fossil": true
+          }
+        },
+        {
+          "id": "fossil/code_aster",
+          "kind": "real",
+          "project": "code_aster",
+          "repo": "https://gitlab.com/codeaster/src.git",
+          "ref": "7cb48262af47548277f4824ea47f1cc90848f057",
+          "checksum": "7cb48262af47548277f4824ea47f1cc90848f057",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/fossil_code_aster.json",
+          "expected": {
+            "overall": 60.5,
+            "is_fossil": true
+          }
+        },
+        {
+          "id": "fossil/openfoam",
+          "kind": "real",
+          "project": "openfoam",
+          "repo": "https://github.com/OpenFOAM/OpenFOAM-dev.git",
+          "ref": "cca9f00f88d44e75a9f4ab49b422eed0eb7f5270",
+          "checksum": "cca9f00f88d44e75a9f4ab49b422eed0eb7f5270",
+          "dir": null,
+          "snapshot": "tests/regression/snapshots/fossil_openfoam.json",
+          "expected": {
+            "overall": 54.0,
+            "is_fossil": true
+          }
+        },
+        {
+          "id": "fossil/clone_fossil",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/mutation/projects/clone_fossil",
+          "snapshot": "tests/regression/snapshots/fossil_clone_fossil.json",
+          "expected": {
+            "overall": 74.0,
+            "is_fossil": true
+          }
+        },
+        {
+          "id": "fossil/debt_fossil",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/mutation/projects/debt_fossil",
+          "snapshot": "tests/regression/snapshots/fossil_debt_fossil.json",
+          "expected": {
+            "overall": 73.0,
+            "is_fossil": true
+          }
+        },
+        {
+          "id": "fossil/good_project_fossil",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/mutation/projects/good_project_fossil",
+          "snapshot": "tests/regression/snapshots/fossil_good_project_fossil.json",
+          "expected": {
+            "overall": null,
+            "is_fossil": false
+          }
+        },
+        {
+          "id": "fossil/legacy_cpp_fossil",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/mutation/projects/legacy_cpp_fossil",
+          "snapshot": "tests/regression/snapshots/fossil_legacy_cpp_fossil.json",
+          "expected": {
+            "overall": 78.0,
+            "is_fossil": true
+          }
+        },
+        {
+          "id": "fossil/legacy_fortran_fossil",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/mutation/projects/legacy_fortran_fossil",
+          "snapshot": "tests/regression/snapshots/fossil_legacy_fortran_fossil.json",
+          "expected": {
+            "overall": 88.0,
+            "is_fossil": true
+          }
+        },
+        {
+          "id": "fossil/good_project_standard",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/mutation/projects/good_project_standard",
+          "snapshot": "tests/regression/snapshots/fossil_good_project_standard.json",
+          "expected": {
+            "overall": null,
+            "is_fossil": false
+          }
+        }
+      ],
+      "count": 9
+    }
+  },
+  "gaps": {}
+}

@@ -109,7 +109,7 @@ if 模板参数全为 class/typename（无非类型参数 int N，无默认值�
 | 文档 | 变更 |
 |:-----|:-----|
 | `src/arch_quality/skills/template-metaprogramming.md` | §6 MLR-018 补"实例化意图推断"（关键字过滤 + 窄定义） + 版本历史 4.1 |
-| `docs/zh/模板元编程与编译时依赖膨胀评估指南.md` | §2.6 补 WP-5 说明 + 版本历史 2.1（GBK→UTF-8 化）|
+| `docs/zh/模板元编程与编译时依赖膨胀评估/archive/模板元编程与编译时依赖膨胀评估指南.md` | §2.6 补 WP-5 说明 + 版本历史 2.1（GBK→UTF-8 化）|
 
 ---
 

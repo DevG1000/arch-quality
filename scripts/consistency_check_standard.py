@@ -40,8 +40,10 @@ def check_versions(g, s, t):
     if "2.3 版" not in s and "2.3" not in s.split("技能版本")[0]:
         print("  WARN: Skill 未绑定指南 2.3")
         ok = False
-    # 指南标题含 2.3
-    if "2.3版" not in g.splitlines()[0] and "2.3" not in g.splitlines()[0]:
+    # 指南标题含 2.3（跳过 YAML front-matter，取首个标题行）
+    _lines = g.splitlines()
+    _title = next((ln for ln in _lines if ln.strip().startswith("#")), _lines[0] if _lines else "")
+    if "2.3" not in _title:
         print("  WARN: 指南标题不含 2.3")
         ok = False
     if ok:

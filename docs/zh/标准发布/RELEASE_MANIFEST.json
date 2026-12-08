@@ -1,0 +1,216 @@
+{
+  "release": "ARCHQ-2027.1",
+  "standard_version": "1.0",
+  "status": "draft",
+  "date": "2026-12-07",
+  "registry_schema": "1.5",
+  "counts": {
+    "dimensions": 12,
+    "engines": 9,
+    "rules": 108
+  },
+  "packages": {
+    "standard": {
+      "dims": [
+        "dim.structural",
+        "dim.design",
+        "dim.documentation",
+        "dim.evolution"
+      ],
+      "guide": {
+        "path": "docs/zh/架构质量标准/软件架构质量评估指南（2.3版）.md",
+        "version": "2.3"
+      },
+      "design": {
+        "path": "docs/zh/架构质量标准/软件架构质量评估设计依据.md",
+        "version": "v1.0"
+      },
+      "cases": {
+        "path": "docs/zh/架构质量标准/软件架构质量评估验证案例集（1.3).md",
+        "version": "1.3"
+      },
+      "skill": {
+        "path": "src/arch_quality/skills/arch-quality.md",
+        "version": "2.3"
+      }
+    },
+    "multilang": {
+      "dims": [
+        "dim.multilang"
+      ],
+      "guide": {
+        "path": "docs/zh/多语言混合依赖评估/多语言混合依赖评估指南.md",
+        "version": "1.8"
+      },
+      "design": {
+        "path": "docs/zh/多语言混合依赖评估/多语言混合依赖评估设计依据.md",
+        "version": "v1.0"
+      },
+      "cases": {
+        "path": "docs/zh/多语言混合依赖评估/多语言混合依赖验证案例库.md",
+        "version": "1.0"
+      },
+      "skill": {
+        "path": "src/arch_quality/skills/multilang-dependency.md",
+        "version": "1.8"
+      }
+    },
+    "template": {
+      "dims": [
+        "dim.template"
+      ],
+      "guide": {
+        "path": "docs/zh/模板元编程与编译时依赖膨胀评估/模板元编程与编译时依赖膨胀评估指南（4.0版）.md",
+        "version": "4.0"
+      },
+      "design": {
+        "path": "docs/zh/模板元编程与编译时依赖膨胀评估/模板元编程与编译时依赖膨胀评估设计依据.md",
+        "version": "v1.0"
+      },
+      "cases": {
+        "path": "docs/zh/模板元编程与编译时依赖膨胀评估/模板元编程与编译时依赖膨胀验证案例库(4.1版）.md",
+        "version": "4.1"
+      },
+      "skill": {
+        "path": "src/arch_quality/skills/template-metaprogramming.md",
+        "version": "4.0（对齐《模板元编程与编译时依赖膨胀评估指南(4.0)版》）"
+      }
+    },
+    "numerical": {
+      "dims": [
+        "dim.numerical"
+      ],
+      "guide": {
+        "path": "docs/zh/数值算法正确性与精度保障评估/数值算法正确性与精度保障评估指南.md",
+        "version": "1.8"
+      },
+      "design": {
+        "path": "docs/zh/数值算法正确性与精度保障评估/数值算法正确性与精度保障评估设计依据.md",
+        "version": "v1.0"
+      },
+      "cases": {
+        "path": "docs/zh/数值算法正确性与精度保障评估/数值算法正确性与精度保障评估验证案例集.md",
+        "version": "1.1"
+      },
+      "skill": {
+        "path": "src/arch_quality/skills/numerical-accuracy.md",
+        "version": "1.8"
+      }
+    },
+    "solver_physics": {
+      "dims": [
+        "dim.solver_physics"
+      ],
+      "guide": {
+        "path": "docs/zh/求解器和物理场模块化架构模式识别评估/求解器与物理场模块化架构模式识别评估指南.md",
+        "version": "1.3"
+      },
+      "design": {
+        "path": "docs/zh/求解器和物理场模块化架构模式识别评估/求解器与物理场模块化架构模式识别评估的设计依据.md",
+        "version": "1.4"
+      },
+      "cases": {
+        "path": "docs/zh/求解器和物理场模块化架构模式识别评估/求解器与物理场模块化架构模式识别评估验证案例集.md",
+        "version": "1.4"
+      },
+      "skill": {
+        "path": "src/arch_quality/skills/solver-physics-architecture.md",
+        "version": "1.3"
+      }
+    },
+    "geometry_consistency": {
+      "dims": [
+        "dim.geometry_consistency"
+      ],
+      "guide": {
+        "path": "docs/zh/几何内核与科学数据结构一致性评估/几何内核与科学数据结构一致性评估指南.md",
+        "version": "1.8（H3 G1 路径判定实现（H2-002 闭环）；G2 GCS-003 检测方法表述与实现对齐（IsDone/try-catch））"
+      },
+      "design": {
+        "path": "docs/zh/几何内核与科学数据结构一致性评估/几何内核与科学数据结构一致性评估的设计依据.md",
+        "version": "1.2（勘误：GCS-003 级别表述对齐指南）"
+      },
+      "cases": {
+        "path": "docs/zh/几何内核与科学数据结构一致性评估/几何内核与科学数据结构一致性评估验证案例集.md",
+        "version": "1.2（案例集专家校对 5 项修订）"
+      },
+      "skill": {
+        "path": "src/arch_quality/skills/geometry-consistency.md",
+        "version": "1.8"
+      }
+    },
+    "anti_corruption": {
+      "dims": [
+        "dim.anti_corruption"
+      ],
+      "guide": {
+        "path": "docs/zh/外部科学内核与几何内核的封装与防腐层评估/外部科学内核与几何内核的封装与防腐层评估指南.md",
+        "version": "1.3（专家校对 3 项 P1 修订后）"
+      },
+      "design": {
+        "path": "docs/zh/外部科学内核与几何内核的封装与防腐层评估/外部科学内核与几何内核的封装与防腐层评估的设计依据.md",
+        "version": "1.2（§2.1 补当前版本作用域声明）"
+      },
+      "cases": {
+        "path": "docs/zh/外部科学内核与几何内核的封装与防腐层评估/外部科学内核与几何内核的封装与防腐层评估验证案例集.md",
+        "version": "1.0"
+      },
+      "skill": {
+        "path": "src/arch_quality/skills/anti-corruption.md",
+        "version": "1.3"
+      }
+    },
+    "hpc": {
+      "dims": [
+        "dim.hpc"
+      ],
+      "guide": {
+        "path": "docs/zh/并行异构计算架构评估/并行异构计算架构评估指南.md",
+        "version": "0.8（阶段 3；补 Kokkos GPU 信号，事实更正 deal.II GPU-capable）"
+      },
+      "design": {
+        "path": "docs/zh/并行异构计算架构评估/并行异构计算架构评估设计依据.md",
+        "version": "0.5（第三轮校对：deal.II omp 口径订正）"
+      },
+      "cases": {
+        "path": "docs/zh/并行异构计算架构评估/并行异构计算架构评估验证案例集.md",
+        "version": "0.4（第三轮专家校对：标题版本、A-2 信号口径、A-3 MPI 适用性、P2 订正）"
+      },
+      "skill": {
+        "path": "src/arch_quality/skills/hpc-architecture.md",
+        "version": "v0.8"
+      }
+    },
+    "fossil": {
+      "dims": [
+        "dim.fossil"
+      ],
+      "guide": {
+        "path": "docs/zh/化石代码与技术债评估/化石代码与技术债评估指南.md",
+        "version": "0.3（阶段 C 校准修订；基于设计依据 v0.3）"
+      },
+      "design": {
+        "path": "docs/zh/化石代码与技术债评估/化石代码与技术债评估设计依据.md",
+        "version": "0.3（阶段 A 定向确认修订版）"
+      },
+      "cases": {
+        "path": "docs/zh/化石代码与技术债评估/化石代码与技术债评估验证案例集.md",
+        "version": "0.3（阶段 C 校准同步）"
+      },
+      "skill": {
+        "path": "src/arch_quality/skills/fossil-code-debt.md",
+        "version": "v0.3"
+      }
+    }
+  },
+  "documents": {
+    "positioning": "docs/zh/标准发布/00-定位与范围.md",
+    "glossary": "docs/zh/标准发布/01-术语表.md",
+    "reference_dataset": "docs/zh/标准发布/02-参考数据集.md",
+    "iso_mapping": "docs/zh/标准发布/03-ISO25010-CK-SQALE映射-v1.0.md",
+    "completeness": "docs/zh/标准发布/04-维度完备性证明与边界裁决-v1.0.md",
+    "measurement": "docs/zh/标准发布/05-测量规程白皮书.md",
+    "reference_dataset_json": "docs/zh/标准发布/reference_dataset.json",
+    "standards_reference": "docs/zh/标准发布/附录A-相关标准参考.md"
+  }
+}

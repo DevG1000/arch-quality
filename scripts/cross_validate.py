@@ -263,7 +263,7 @@ def main():
     json_path = os.path.join(REPORT_DIR, 'cross_validation_numerical.json')
     with open(json_path, 'w', encoding='utf-8') as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
-    report_path = os.path.join(PROJECT_ROOT, 'docs', 'zh', '交叉验证报告.md')
+    report_path = os.path.join(PROJECT_ROOT, 'docs', 'zh', '数值算法正确性与精度保障评估', '交叉验证报告.md')
     with open(report_path, 'w', encoding='utf-8') as f:
         f.write(generate_report_markdown(report))
     print(f'\n详细报告: {report_path}')

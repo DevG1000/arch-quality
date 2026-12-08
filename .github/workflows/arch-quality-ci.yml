@@ -58,6 +58,8 @@ jobs:
         run: python scripts/consistency_check_standard.py
       - name: Rule coverage matrix check
         run: python scripts/gen_rule_coverage_matrix.py --check
+      - name: Standard release manifest check (non-strict until W1.5)
+        run: python scripts/validate_standard_release.py
       - name: Snapshot validation (self-bootstrap regression)
         run: |
           python -m pytest tests/regression/test_standard_regression.py::TestArchQuality -q

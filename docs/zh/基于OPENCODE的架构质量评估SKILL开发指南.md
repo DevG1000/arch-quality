@@ -1970,11 +1970,11 @@ LLM 行为不稳定（同 prompt 不同工具序列），需重试 + 断言兜�
 | OpenCode 文档 | `https://opencode.ai/docs` |
 | 数值精度 Skill | `src/arch_quality/skills/numerical-accuracy.md` |
 | 数值精度工具 | `src/arch_quality/arch_metrics_numerical_accuracy.py` |
-| 数值精度指南 | `docs/zh/数值算法正确性与精度保障评估指南.md` |
+| 数值精度指南 | `docs/zh/数值算法正确性与精度保障评估/数值算法正确性与精度保障评估指南.md` |
 | 三方一致性脚本 | `scripts/consistency_check.py` |
-| 数值精度验证报告 | `docs/zh/数值算法验证总结报告.md` |
-| 交叉验证报告 | `docs/zh/交叉验证报告.md` |
-| 动态工具交叉验证方案 | `docs/zh/动态工具交叉验证方案.md` |
+| 数值精度验证报告 | `docs/zh/数值算法正确性与精度保障评估/数值算法验证总结报告.md` |
+| 交叉验证报告 | `docs/zh/数值算法正确性与精度保障评估/交叉验证报告.md` |
+| 动态工具交叉验证方案 | `docs/zh/数值算法正确性与精度保障评估/验证报告/动态验证/动态工具交叉验证方案.md` |
 
 ---
 

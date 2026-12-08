@@ -1,0 +1,39 @@
+{
+  "overall": null,
+  "is_fossil": false,
+  "applicability_set": [],
+  "score_scope": "none",
+  "dimensions": {
+    "legacy": {
+      "score": null,
+      "applicable": false,
+      "detail": {}
+    },
+    "dead": {
+      "score": null,
+      "applicable": false,
+      "detail": {}
+    },
+    "clone": {
+      "score": null,
+      "applicable": false,
+      "detail": {}
+    },
+    "debt": {
+      "score": null,
+      "applicable": false,
+      "detail": {}
+    }
+  },
+  "fossil_violations": [],
+  "legacy_untested_modules": [],
+  "gate_status": "PASS",
+  "confirmed_max_severity": null,
+  "waiver_audit": {},
+  "version_info": {
+    "guide_version": "0.3",
+    "skill_version": "1.0"
+  },
+  "project": "good_project_standard",
+  "snapshot_date": "2026-12-07"
+}

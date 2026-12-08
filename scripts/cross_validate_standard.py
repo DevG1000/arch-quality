@@ -7,7 +7,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SNAP_DIR = os.path.join(ROOT, "tests", "regression", "snapshots")
 OUT_JSON = os.path.join(ROOT, "docs", "zh", "cross_validation_standard.json")
-OUT_MD = os.path.join(ROOT, "docs", "zh", "标准架构质量评估交叉验证报告.md")
+OUT_MD = os.path.join(ROOT, "docs", "zh", "架构质量标准", "标准架构质量评估交叉验证报告.md")
 
 PROJECTS = {
     "arch-quality": "standard_arch_quality",

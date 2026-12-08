@@ -276,7 +276,7 @@ else:                                    score = 10
 
 **最终决定**：保留 0.3，补充注释标注为工程经验值，并支持环境变量覆盖。
 
-详见：`docs/zh/数值稳定性阈值评审意见书.md`
+详见：`docs/zh/数值算法正确性与精度保障评估/数值稳定性阈值评审意见书.md`
 
 ---
 
@@ -419,12 +419,12 @@ python -m arch_quality.arch_metrics_numerical_accuracy <project>
 
 | 文档 | 路径 | 说明 |
 |:-----|:------|:------|
-| 评估指南（1.5版） | `docs/zh/数值算法正确性与精度保障评估指南.md` | 6 维度定义、12 条 NVR 规则 |
-| 验证案例集（1.1版） | `docs/zh/数值算法正确性与精度保障评估验证案例集.md` | 22 个阴阳性案例 |
+| 评估指南（1.5版） | `docs/zh/数值算法正确性与精度保障评估/数值算法正确性与精度保障评估指南.md` | 6 维度定义、12 条 NVR 规则 |
+| 验证案例集（1.1版） | `docs/zh/数值算法正确性与精度保障评估/数值算法正确性与精度保障评估验证案例集.md` | 22 个阴阳性案例 |
 | Skill 定义 | `src/arch_quality/skills/numerical-accuracy.md` | 评分算法、豁免注解、校准方法 |
 | MMS 科普 | `docs/zh/mms/MMS 科普.md` | MMS 验证方法论 |
 | MMS Skill | `.opencode/skills/mms-testing/SKILL.md` | MMS 执行工作流 |
-| 阈值评审 | `docs/zh/数值稳定性阈值评审意见书.md` | 三位专家对 0.3 阈值的评审 |
+| 阈值评审 | `docs/zh/数值算法正确性与精度保障评估/数值稳定性阈值评审意见书.md` | 三位专家对 0.3 阈值的评审 |
 | 固体 MMS 报告 | `docs/zh/mms/solidDisplacementFoam_MMS验证报告.md` | 线弹性 MMS 验证障碍分析 |
 | 实现代码 | `src/arch_quality/arch_metrics_numerical_accuracy.py` | 6 维度评分 + NVR 规则检测 |
 | CLI 入口 | `python -m arch_quality.arch_metrics_numerical_accuracy` | 命令行评估工具 |

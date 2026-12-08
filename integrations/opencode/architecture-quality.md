@@ -182,13 +182,13 @@ python -m arch_quality.arch_report <项目路径> [--json] [--md] [--build-dir <
 - **标准架构评估**
   - 技能定义：`src/arch_quality/skills/arch-quality.md`
   - 评分算法：`src/arch_quality/arch_metrics_standard.py`
-  - 指南：`docs/zh/架构质量标准指南.md`
+  - 指南：`docs/zh/架构质量标准/架构质量标准指南.md`
 
 - **多语言混合依赖评估**
   - 技能定义：`src/arch_quality/skills/multilang-dependency.md`
   - 评分算法：`src/arch_quality/arch_metrics_multilang.py`
-  - 验证案例库：`docs/zh/多语言混合依赖验证案例库.md`
-  - 指南：`docs/zh/多语言混合依赖评估指南.md`
+  - 验证案例库：`docs/zh/多语言混合依赖评估/多语言混合依赖验证案例库.md`
+  - 指南：`docs/zh/多语言混合依赖评估/多语言混合依赖评估指南.md`
   - 回归测试：`tests/regression/test_regression.py`（5 个项目基线）
   - 回归快照：`tests/regression/snapshots/`（brl_cad.json、openfoam_v2512.json、freecad_cam.json、freecad_fem.json、elmerfem.json）
 
@@ -196,8 +196,8 @@ python -m arch_quality.arch_report <项目路径> [--json] [--md] [--build-dir <
   - 技能定义：`src/arch_quality/skills/numerical-accuracy.md`
   - opencode 入口：`.opencode/skills/numerical-accuracy/SKILL.md`
   - 评分算法：`src/arch_quality/arch_metrics_numerical_accuracy.py`
-  - 评估指南（1.5版）：`docs/zh/数值算法正确性与精度保障评估指南.md`
-  - 验证案例集（1.1版）：`docs/zh/数值算法正确性与精度保障评估验证案例集.md`
+  - 评估指南（1.5版）：`docs/zh/数值算法正确性与精度保障评估/数值算法正确性与精度保障评估指南.md`
+  - 验证案例集（1.1版）：`docs/zh/数值算法正确性与精度保障评估/数值算法正确性与精度保障评估验证案例集.md`
   - MMS 测试关联：`.opencode/skills/mms-testing/SKILL.md`
   - 单元测试：`tests/test_numerical_accuracy.py`（17 个测试）
   - 回归测试：`tests/regression/test_numerical_regression.py`
@@ -216,10 +216,10 @@ python -m arch_quality.arch_report <项目路径> [--json] [--md] [--build-dir <
   - 技能定义：`src/arch_quality/skills/template-metaprogramming.md`
   - 评分算法：`src/arch_quality/arch_metrics_template.py`
   - 验证案例库（4.1 版）：`docs/zh/模板元编程与编译时依赖膨胀验证案例库（4.1版）.md`
-  - 验证报告：`docs/zh/模板元编程验证报告.md`
+  - 验证报告：`docs/zh/模板元编程与编译时依赖膨胀评估/模板元编程验证报告.md`
   - 测试用例：`tests/test_template_metrics.py`（36 个单元测试）
   - 回归快照：`tests/regression/snapshots/`（11 个项目基线）
-  - 评估指南（4.0 版）：`docs/zh/模板元编程与编译时依赖膨胀评估指南（4.0版）.md`
+  - 评估指南（4.0 版）：`docs/zh/模板元编程与编译时依赖膨胀评估/模板元编程与编译时依赖膨胀评估指南（4.0版）.md`
 
 - **求解器物理场模块化架构评估**
   - 技能定义：`src/arch_quality/skills/solver-physics-architecture.md`

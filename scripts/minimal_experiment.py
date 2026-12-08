@@ -242,7 +242,7 @@ def run_cross_validation(static_result, dynamic_report):
     print(report_md)
 
     # 保存报告
-    report_md_path = os.path.join(SCRIPT_DIR, '..', 'docs', 'zh', 'FEniCSx_动态交叉验证实验报告.md')
+    report_md_path = os.path.join(SCRIPT_DIR, '..', 'docs', 'zh', '数值算法正确性与精度保障评估', '验证报告', '动态验证', 'FEniCSx_动态交叉验证实验报告.md')
     with open(report_md_path, 'w', encoding='utf-8') as f:
         f.write(report_md)
     print(f'\n交叉验证报告已保存: {report_md_path}')
@@ -282,7 +282,7 @@ def main():
     for rule, comp in sorted(comparison.items()):
         print(f'    {rule} ({comp["rule_name"]}): {comp["consistency"]}')
     print()
-    print(f'详细报告: docs/zh/FEniCSx_动态交叉验证实验报告.md')
+    print(f'详细报告: docs/zh/数值算法正确性与精度保障评估/验证报告/动态验证/FEniCSx_动态交叉验证实验报告.md')
 
 
 if __name__ == '__main__':
