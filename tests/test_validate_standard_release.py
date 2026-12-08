@@ -25,10 +25,10 @@ class TestValidateStandardRelease(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("PASS", r.stdout)
 
-    def test_strict_fails_draft(self):
+    def test_strict_passes_release(self):
         r = run("--strict")
-        self.assertEqual(r.returncode, 1)
-        self.assertIn("FAIL", r.stdout)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("PASS", r.stdout)
 
     def test_missing_package_fails(self):
         with open(MANIFEST, encoding="utf-8-sig") as f:

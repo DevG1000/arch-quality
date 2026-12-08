@@ -3,6 +3,20 @@
 > 发布号：ARCHQ-2027.1
 > 维护：arch-quality
 
+## [0.2] - 2026-12-07
+
+### Added
+- `04-维度完备性证明与边界裁决-v1.0.md`
+- `05-测量规程白皮书.md`
+
+### Changed
+- CI gate 切换 `validate_standard_release.py --strict`（0 error / 0 warning）
+- 原始设计依据归档：multilang .docx → Markdown；numerical GBK → UTF-8
+
+### Pending
+- H5 E2 激活（SEC/CMP/OBS/PRT）
+- template / fossil 纳入统一 LOOCV
+
 ## [0.1] - 2026-12-07（草案）
 
 ### Added
