@@ -1,37 +1,36 @@
-# -*- coding: utf-8 -*-
-"""WP-3.7 打包与 Docker 结构测试。"""
+﻿# -*- coding: utf-8 -*-
+"""WP-3.7 打包与 Docker 结构测试（兼容 Python 3.10）。"""
 
 import os
-import tomllib
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-class TestPackaging(unittest.TestCase):
-    def setUp(self):
-        with open(os.path.join(ROOT, "pyproject.toml"), "rb") as f:
-            self.p = tomllib.load(f)
+def _read(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8-sig") as f:
+        return f.read()
 
+
+class TestPackaging(unittest.TestCase):
     def test_project_metadata(self):
-        p = self.p["project"]
-        self.assertEqual(p["name"], "arch-quality")
-        self.assertTrue(p["version"])
-        self.assertIn("arch-quality", p["scripts"])
-        self.assertTrue(any(d.startswith("build") for d in p["optional-dependencies"]["dev"]))
+        text = _read("pyproject.toml")
+        self.assertIn('name = "arch-quality"', text)
+        self.assertIn("version = ", text)
+        self.assertIn('arch-quality = "arch_quality.arch_report:main"', text)
+        self.assertIn("build>=1.0", text)
 
     def test_package_data_skills(self):
-        data = self.p["tool"]["setuptools"]["package-data"]["arch_quality"]
-        self.assertIn("skills/*.md", data)
+        self.assertIn("skills/*.md", _read("pyproject.toml"))
 
     def test_dockerfile(self):
-        text = open(os.path.join(ROOT, "Dockerfile"), encoding="utf-8").read()
+        text = _read("Dockerfile")
         self.assertIn("FROM python:", text)
         self.assertIn("ENTRYPOINT", text)
         self.assertIn("arch-quality", text)
 
     def test_dockerignore(self):
-        text = open(os.path.join(ROOT, ".dockerignore"), encoding="utf-8").read()
+        text = _read(".dockerignore")
         for k in (".git", "tests", "dist"):
             self.assertIn(k, text)
 
