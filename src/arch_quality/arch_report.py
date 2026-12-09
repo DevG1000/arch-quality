@@ -186,7 +186,7 @@ class ComprehensiveReport:
 
         # ── 激活子集全局归一化（H3 WP-1）：registry 单一事实源 ──
         active_keys = [k for k, _, _ in enh]
-        norm = calc_activate_subset(active_keys, weights=self.weight_overrides)          # {dim_id: w'}，Σ=1
+        norm = calc_activate_subset(active_keys, weights=getattr(self, "weight_overrides", None))          # {dim_id: w'}，Σ=1
 
         ml_weight_applied = norm.get("dim.multilang", 0.0)
         tpl_weight_applied = norm.get("dim.template", 0.0)
