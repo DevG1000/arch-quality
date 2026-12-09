@@ -1,0 +1,13 @@
+.git
+.github
+.opencode
+opencode-harness
+docs
+tests
+daily report
+dist
+build
+*.egg-info
+__pycache__
+*.pyc
+.venv

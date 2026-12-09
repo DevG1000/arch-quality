@@ -82,6 +82,47 @@ jobs:
         run: |
           python -m pytest tests/test_ui.py tests/test_cross_env.py tests/test_fetch_project.py tests/test_profile.py tests/test_doc_lint.py tests/test_config.py tests/test_findings.py tests/test_sarif.py tests/test_ci_templates.py tests/test_waivers.py -q --disable-warnings
 
+  package:
+    name: Package Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build
+        run: |
+          python -m pip install --upgrade pip
+          pip install build
+      - name: Build sdist/wheel
+        run: python -m build
+      - name: Install wheel and smoke
+        run: |
+          python -m venv /tmp/aq-venv
+          /tmp/aq-venv/bin/pip install dist/*.whl
+          /tmp/aq-venv/bin/arch-quality --help
+          /tmp/aq-venv/bin/python -c "import arch_quality, os, sys; p=os.path.join(os.path.dirname(arch_quality.__file__),'skills','arch-quality.md'); print('skills ok:', os.path.exists(p)); sys.exit(0 if os.path.exists(p) else 1)"
+
+  opencode-package:
+    name: OpenCode Package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install engine + package
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest
+          pip install -e packages/arch-quality-opencode --no-deps
+      - name: Test installer
+        run: python -m pytest packages/arch-quality-opencode/tests -q
+      - name: Build package
+        run: |
+          pip install build
+          python -m build packages/arch-quality-opencode --outdir /tmp/opencode-dist
+
   perf:
     name: Performance Baseline
     runs-on: ubuntu-latest
