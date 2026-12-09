@@ -1,0 +1,20 @@
+pipeline {
+  agent any
+  stages {
+    stage('Architecture Review (non-blocking)') {
+      steps {
+        catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+          sh 'python -m pip install --upgrade pip && python -m pip install arch-quality'
+          sh 'arch-quality . --sarif --output-dir .archquality-reports'
+        }
+        archiveArtifacts artifacts: '.archquality-reports/**', allowEmptyArchive: true
+      }
+    }
+    stage('Architecture Gate (blocking)') {
+      steps {
+        sh 'python -m pip install --upgrade pip && python -m pip install arch-quality'
+        sh 'arch-quality .'
+      }
+    }
+  }
+}

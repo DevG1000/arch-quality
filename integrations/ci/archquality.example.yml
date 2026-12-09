@@ -1,0 +1,15 @@
+# arch-quality 示例配置（复制为项目根 .archquality.yml）
+profile: [standard, multilang, numerical]
+engines: { enable: [], disable: [] }
+ignore:
+  paths: ["third_party/**", "build/**", "dist/**"]
+  rules: []
+thresholds:
+  fail_on:
+    - { level: error }
+output:
+  format: [sarif, json]
+  dir: .archquality-reports
+incremental:
+  enabled: false
+  diff: origin/main

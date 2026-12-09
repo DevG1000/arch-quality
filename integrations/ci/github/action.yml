@@ -1,0 +1,36 @@
+name: arch-quality
+description: Run arch-quality architecture assessment and produce SARIF
+inputs:
+  path:
+    description: 项目路径
+    default: "."
+  output-dir:
+    description: 报告输出目录
+    default: ".archquality-reports"
+  config:
+    description: .archquality.yml 路径（可空）
+    default: ""
+  install:
+    description: pip 安装目标（包名或 -e 路径）
+    default: "arch-quality"
+  python-version:
+    default: "3.12"
+outputs:
+  sarif:
+    description: SARIF 文件路径
+    value: ${{ inputs.output-dir }}/comprehensive-report.sarif
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install ${{ inputs.install }}
+    - shell: bash
+      run: |
+        CFG=""
+        if [ -n "${{ inputs.config }}" ] && [ -f "${{ inputs.config }}" ]; then CFG="--config ${{ inputs.config }}"; fi
+        arch-quality "${{ inputs.path }}" --sarif --output-dir "${{ inputs.output-dir }}" $CFG

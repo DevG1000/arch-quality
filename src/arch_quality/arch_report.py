@@ -24,6 +24,10 @@ from arch_quality.arch_core import (
     calc_activate_subset, ENH_KEY_TO_DIM,
 )
 
+from arch_quality.findings import attach_findings
+from arch_quality.config import (load_archquality_config, filter_report_ignores, evaluate_fail_on, merge_weight_overrides)
+from arch_quality.waivers import load_waivers, apply_waivers
+
 from arch_quality.arch_metrics_standard import StandardMetrics
 from arch_quality.arch_metrics_multilang import MultilangMetrics
 from arch_quality.arch_metrics_template import TemplateMetaprogrammingMetrics
@@ -84,12 +88,13 @@ class ComprehensiveReport:
     """综合报告数据生成器"""
 
     def __init__(self, root: str, build_dir: str = "", test_dirs: list = None,
-                 profile: dict = None):
+                 profile: dict = None, weight_overrides: dict = None):
         self.root = root
         self.build_dir = build_dir
         self.test_dirs = test_dirs or []
         # profile: load_profile_config 返回的配置 dict（含 enabled_engines）或 None
         self.profile = profile
+        self.weight_overrides = merge_weight_overrides(weight_overrides)
         self.quality_weights = load_weights_from_skill(SKILL_QUALITY)
         self.multilang_weights = load_weights_from_skill(SKILL_MULTILANG)
         self.template_weights = load_weights_from_skill(SKILL_TEMPLATE)
@@ -181,7 +186,7 @@ class ComprehensiveReport:
 
         # ── 激活子集全局归一化（H3 WP-1）：registry 单一事实源 ──
         active_keys = [k for k, _, _ in enh]
-        norm = calc_activate_subset(active_keys)          # {dim_id: w'}，Σ=1
+        norm = calc_activate_subset(active_keys, weights=self.weight_overrides)          # {dim_id: w'}，Σ=1
 
         ml_weight_applied = norm.get("dim.multilang", 0.0)
         tpl_weight_applied = norm.get("dim.template", 0.0)
@@ -481,7 +486,7 @@ class ComprehensiveReport:
         for v in sar_violations:
             result["mlr_violations"].append(v)
 
-        return result
+        return attach_findings(result)
 
 
 def main():
@@ -499,15 +504,25 @@ def main():
                         help="out-of-tree 测试根目录（相对于项目根，如 tutorials tests-external）")
     parser.add_argument("--json", action="store_true", help="输出 JSON 格式报告")
     parser.add_argument("--md", action="store_true", help="输出 Markdown 格式报告")
+    parser.add_argument("--sarif", action="store_true", help="输出 SARIF 2.1.0（代码扫描）")
     parser.add_argument("--report-mode", choices=["local", "central"], default="central",
                         help="报告存储模式: local=项目内 .opencode/, central=用户配置目录集中存储")
     parser.add_argument("--project-name", default=None,
                         help="集中模式下的项目名 (默认从根目录推断)")
+    parser.add_argument("--config", default=None, help=".archquality.yml 路径（默认自动探测）")
+    parser.add_argument("--output-dir", default=None, help="报告输出目录（覆盖 config/report-mode）")
+    parser.add_argument("--waivers", default=None, help="豁免文件路径（默认取 config.waivers）")
     parser.add_argument("--profile", default=None, action="append",
                         choices=list(PROFILE_ENGINE_MAP.keys()),
                         help="显式 profile（可重复指定多个，引擎集取并集；覆盖配置文件 arch-quality.yaml 的 profile 字段）")
 
     args = parser.parse_args()
+
+    try:
+        acfg = load_archquality_config(args.root, args.config)
+    except ValueError as e:
+        print(f"错误: {e}", file=sys.stderr)
+        return 1
 
     # 显式 profile 配置：配置文件优先，CLI --profile 覆盖 profile 字段，CLI --test-dirs 覆盖 test_dirs
     try:
@@ -525,16 +540,35 @@ def main():
         else:
             cfg["config_source"] = "<CLI --profile>"
             cfg["config_source_kind"] = "cli"
+    cfg = dict(cfg)
+    if acfg.get("profile") and not args.profile:
+        cfg["profile"] = acfg["profile"]
+    if acfg["engines"]["enable"] or acfg["engines"]["disable"]:
+        cfg["enable_engines"] = list(cfg.get("enable_engines") or []) + list(acfg["engines"]["enable"])
+        cfg["skip_engines"] = list(cfg.get("skip_engines") or []) + list(acfg["engines"]["disable"])
+    if acfg.get("enable_engines") or acfg.get("skip_engines"):
+        cfg["enable_engines"] = list(cfg.get("enable_engines") or []) + list(acfg.get("enable_engines") or [])
+        cfg["skip_engines"] = list(cfg.get("skip_engines") or []) + list(acfg.get("skip_engines") or [])
+    if acfg.get("test_dirs"):
+        cfg["test_dirs"] = list(cfg.get("test_dirs") or []) + list(acfg["test_dirs"])
     if args.profile or cfg:
-        cfg = dict(cfg)
         cfg["enabled_engines"] = resolve_enabled_engines(
             cfg.get("profile"), cfg.get("enable_engines"), cfg.get("skip_engines"))
 
     test_dirs = list(args.test_dirs) if args.test_dirs else list(cfg.get("test_dirs", []))
     profile = cfg if (args.profile or cfg) else None
     reporter = ComprehensiveReport(args.root, build_dir=args.build_dir, test_dirs=test_dirs,
-                                   profile=profile)
+                                   profile=profile, weight_overrides=acfg.get("weights") or None)
     data = reporter.generate()
+    data = filter_report_ignores(data, acfg.get("ignore") or {})
+    waiver_path = args.waivers or acfg.get("waivers")
+    if waiver_path:
+        try:
+            waivers, _ = load_waivers(args.root, waiver_path)
+        except ValueError as e:
+            print(f"错误: {e}", file=sys.stderr)
+            return 1
+        data = apply_waivers(data, waivers)
 
     # 加载历史
     history = load_history(args.root, mode=args.report_mode, project_name=args.project_name)
@@ -563,21 +597,49 @@ def main():
     save_history(args.root, history_entry, mode=args.report_mode, project_name=args.project_name)
 
     out_dir = ensure_output_dir(args.root, mode=args.report_mode, project_name=args.project_name)
+    cfg_out = (acfg.get("output") or {}).get("dir")
+    if cfg_out:
+        out_dir = cfg_out if os.path.isabs(cfg_out) else os.path.join(args.root, cfg_out)
+        os.makedirs(out_dir, exist_ok=True)
+    if args.output_dir:
+        out_dir = args.output_dir if os.path.isabs(args.output_dir) else os.path.join(args.root, args.output_dir)
+        os.makedirs(out_dir, exist_ok=True)
     base = get_report_base(args.root, mode=args.report_mode, project_name=args.project_name)
 
-    output_json = args.json or not args.md
-    output_md = args.md or not args.json
+    if args.json or args.md or args.sarif:
+        fmts = set()
+        if args.json:
+            fmts.add("json")
+        if args.md:
+            fmts.add("md")
+        if args.sarif:
+            fmts.add("sarif")
+    else:
+        fmts = set((acfg.get("output") or {}).get("format") or ["json", "md"])
 
-    if output_json:
+    if "sarif" in fmts:
+        from arch_quality.sarif import build_sarif
+        sarif = build_sarif(data)
+        sarif_path = os.path.join(out_dir, "comprehensive-report.sarif")
+        with open(sarif_path, "w", encoding="utf-8") as f:
+            json.dump(sarif, f, ensure_ascii=False, indent=2)
+        print(json.dumps(sarif, ensure_ascii=False, indent=2))
+        print(f"\nSARIF report: {sarif_path}")
+
+    if "json" in fmts:
         json_path = write_report(out_dir, "comprehensive-report.json", data)
         print(json.dumps(data, ensure_ascii=False, indent=2))
         print(f"\nJSON report: {json_path}")
         print(f"Storage mode: {args.report_mode}, base: {base}")
 
-    if output_md:
+    if "md" in fmts:
         md_path = write_markdown(out_dir, "comprehensive-report.md", markdown)
         print(f"Markdown report: {md_path}")
 
+    fail = evaluate_fail_on(data.get("findings", []),
+                            (acfg.get("thresholds") or {}).get("fail_on") or [])
+    return 1 if fail else 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
