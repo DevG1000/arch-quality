@@ -139,7 +139,21 @@ permission:
 
 **12 条 HPC 规则**：HPC-001 至 HPC-012；仅 HPC-002 为 confirmed（高置信），其余为 candidate；HPC-010 首期为 WARNING（severity 仍 HIGH）。
 
-**命令**：`python -m arch_quality.arch_metrics_hpc <路径> --json`（单引擎）；`python -m arch_quality <路径> --json --md`（综合）。
+**命令**：`python -m arch_quality.arch_metrics_hpc <路径> --json`（HPC 单引擎）；综合报告 `python -m arch_quality <路径> --md --json --sarif`。
+
+### 化石代码与技术债评估
+
+衡量超长生命周期工业软件中的历史遗留 API/语言方言、死代码、重复代码与技术债密度。
+
+**4 个维度**（权重 30/20/20/30）：
+- 历史遗留 API 与语言方言（30%）— F77/COMMON/IMPLICIT、废弃 C++ API、K&R C
+- 死代码与不可达逻辑（20%）— 未引用函数/变量、不可达分支、成块注释代码
+- 重复代码与重复实现（20%）— 函数/文件克隆、跨文件重复常量、同一算法多份实现
+- 技术债密度与可维护性（30%）— 债务标记、SQALE 修复成本、遗留模块无测试
+
+**12 条 FOS 规则**：FOS-001 至 FOS-012；`gate_status` 独立呈现（PASS/WARN/BLOCK），confirmed 违规参与门禁。
+
+**命令**：`python -m arch_quality.arch_metrics_fossil_code <路径> --full --md --json --sarif`（默认三格式；`--fossil-only` 仅 FOS 规则）。
 
 ## WP-10 多模块协同编排
 
@@ -149,6 +163,12 @@ permission:
 - **边界调用**：运行时检测走 `runtime-kernel`，静态检测走本地引擎；
 - **趋势**：历史结果用 `scripts/score_trend_dashboard.py` 生成看板。
 
+## 插件扩展（Plugin SDK）
+
+- 第三方维度/规则：`python -m arch_quality.plugin_sdk --plugin-dir examples/plugins <项目路径> --md --json --sarif`；
+- 插件不修改核心代码、不改变既有评分；输出独立 `plugin-report.*`，不自动进入综合 CI 门禁；
+- 插件 API、校验与限制见 `docs/zh/能力输出/03-插件SDK指南.md`。
+
 ## Process
 
 评估一个项目时按以下步骤执行：
@@ -157,7 +177,7 @@ permission:
 2. **建图**：构建文件依赖图（include/import/use 关系）
 3. **评分**：依次计算标准结构质量、多语言依赖、模板元编程各维度评分
 4. **规则检查**：执行全部 MLR 规则检测
-5. **报告**：生成 JSON + Markdown 格式的综合评估报告
+5. **报告**：生成 JSON + Markdown + SARIF 格式的综合评估报告（单引擎统一支持 `--scan`、`--full`、`--*-only`、`--md/--json/--sarif`）
 6. **对比**（可选）：与验证案例库对比，输出偏差分析
 
 ## Rules
@@ -183,7 +203,7 @@ permission:
 
 **输入**：
 ```
-python -m arch_quality.arch_report <项目路径> [--json] [--md] [--build-dir <路径>]
+python -m arch_quality.arch_report <项目路径> [--json] [--md] [--sarif] [--build-dir <路径>]
 ```
 
 **输出 JSON 结构**：

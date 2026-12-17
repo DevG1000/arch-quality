@@ -24,12 +24,14 @@
 |------|------|-----:|
 | Workshop 1 | 快速入门：运行评估、读报告、用面板、看 SARIF | 2 小时 |
 | Workshop 2 | 扩展开发：插件 SDK、自定义维度/规则、测试 | 2 小时 |
+| Workshop 3 | 智能体评估：安装 agent、解读报告、harness 验证（可选） | 1.5–2 小时 |
 | 认证草案 | 能力分级、考核方式、复评与伦理 | 自学/考核 |
 
 ## 4. 材料
 
 - [workshop-01-快速入门.md](workshop-01-快速入门.md)
 - [workshop-02-插件开发.md](workshop-02-插件开发.md)
+- [workshop-03-智能体评估.md](workshop-03-智能体评估.md)
 - [认证草案.md](认证草案.md)
 - [facilitator-guide.md](facilitator-guide.md)
 - 公开文档：`docs/zh/能力输出/02-Skill开发指南-v2.md`、`03-插件SDK指南.md`

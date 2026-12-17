@@ -58,5 +58,7 @@ python scripts/validate_standard_release.py --strict
 
 - 执行方案：`docs/zh/计划/H4-WP1标准发布执行方案.md`
 - 元模型：`docs/zh/标准体系元模型v1.0草案.md`、`meta_model_registry.json`
+- 能力输出（Skill v2 / 插件 SDK / 智能体 / 培训 / 治理）：`docs/zh/能力输出/README.md`
+  > 标准发布保持 agent-agnostic；智能体是标准消费方，不改变测量规程。
 - 维度完备性：`04-维度完备性证明与边界裁决-v1.0.md`（草案：`docs/zh/计划/维度完备性证明与边界裁决.md`）
 - ISO 技术对照：`03-ISO25010-CK-SQALE映射-v1.0.md`（上游：`docs/zh/计划/H3-WP10-ISO25010-CK-SQALE映射.md`）
