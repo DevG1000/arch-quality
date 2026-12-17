@@ -207,7 +207,12 @@ arch-quality/
 | [并行/异构计算架构评估用户提示词模板](docs/zh/并行异构计算架构评估/并行异构计算架构评估用户交互提示词模板.md) | 交互模板 |
 | [并行/异构计算架构评估报告模板](docs/zh/并行异构计算架构评估/并行异构计算架构评估报告模板.md) | 报告模板 |
 | [OpenCode 智能体开发指南](docs/zh/OpenCode 智能体开发指南.md) | 智能体集成 |
-| [基于 OPENCODE 的架构质量评估 SKILL 开发指南](docs/zh/基于OPENCODE的架构质量评估SKILL开发指南.md) | Skill 开发流程（A/B/C 三阶段 + 部署同步 C1.5）|
+| [基于 OPENCODE 的架构质量评估 SKILL 开发指南 v1.4](docs/zh/基于OPENCODE的架构质量评估SKILL开发指南.md) | 历史版 Skill 开发流程（完整背景与评审记录）|
+| [Skill 开发指南 v2](docs/zh/能力输出/02-Skill开发指南-v2.md) | 从 0 到新维度的外部可复现流程 |
+| [插件 SDK 指南](docs/zh/能力输出/03-插件SDK指南.md) | 第三方自定义维度/规则，不改核心；示例 `examples/plugins/` |
+| [能力输出总览](docs/zh/能力输出/README.md) | H4 WP-4：白皮书 / 指南 / 插件 SDK / 培训 / 社区 |
+| [培训包](docs/zh/能力输出/04-培训包/README.md) | Workshop、认证草案、讲师指南 |
+| [贡献指南](CONTRIBUTING.md) / [治理](GOVERNANCE.md) / [行为准则](CODE_OF_CONDUCT.md) | 社区参与、治理与发布节奏 |
 | [门禁治理准则](docs/zh/计划/门禁治理准则.md) | CI 升级/回滚/豁免 |
 
 ## 许可证

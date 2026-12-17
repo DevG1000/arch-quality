@@ -1,0 +1,8 @@
+﻿blank_issues_enabled: false
+contact_links:
+  - name: 文档与能力输出
+    url: https://github.com/DevG1000/arch-quality/tree/main/docs/zh
+    about: 先阅读安装、标准发布、能力输出与培训文档
+  - name: 贡献指南
+    url: https://github.com/DevG1000/arch-quality/blob/main/CONTRIBUTING.md
+    about: 提交 PR 前请阅读贡献流程

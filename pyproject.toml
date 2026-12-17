@@ -35,6 +35,7 @@ arch-quality-multilang = "arch_quality.arch_metrics_multilang:main"
 arch-quality-template = "arch_quality.arch_metrics_template:main"
 arch-quality-fossil = "arch_quality.arch_metrics_fossil_code:main"
 arch-quality-ui = "arch_quality.ui.server:main"
+arch-quality-plugin = "arch_quality.plugin_sdk:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

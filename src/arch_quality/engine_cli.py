@@ -67,6 +67,7 @@ VIOLATION_LABELS = {
     "gcs_violations": "GCS 规则违反",
     "acl_violations": "ACL 规则违反",
     "fossil_violations": "FOS 规则违反",
+    "plugin_violations": "插件规则违反",
 }
 
 
@@ -211,6 +212,13 @@ def render_markdown(result, root, title):
         lines.append(f"- applicability_set: {result.get('applicability_set')}")
     if result.get("weights_source"):
         lines.append(f"- 权重来源: `{result.get('weights_source')}`")
+    plugins = result.get("plugins")
+    if isinstance(plugins, list) and plugins:
+        for p in plugins:
+            if isinstance(p, dict):
+                lines.append(
+                    f"- 插件: {p.get('id', '?')} ({p.get('name', '')}) v{p.get('version', '?')}"
+                )
     vi = result.get("version_info")
     if isinstance(vi, dict):
         gv = vi.get("guide_version")
