@@ -1,9 +1,29 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>arch-quality 操作面板</title>
+<title>工业软件架构质量评估操作面板</title>
+<script>
+window.ARCHQ_TOKEN = {{ token|tojson }};
+window.ARCHQ_START = {{ start_dir|tojson }};
+(function () {
+  var t = window.ARCHQ_TOKEN || "";
+  if (!t) return;
+  var _f = window.fetch;
+  window.fetch = function (url, opts) {
+    opts = opts || {};
+    if (typeof url === "string" && url.indexOf("/api/") === 0) {
+      var h = {};
+      var oh = opts.headers || {};
+      for (var k in oh) h[k] = oh[k];
+      h["Authorization"] = "Bearer " + t;
+      opts.headers = h;
+    }
+    return _f(url, opts);
+  };
+})();
+</script>
 <style>
   :root {
     --bg: #1e1e2e; --panel: #27273a; --panel2: #31314a;
@@ -129,7 +149,7 @@
 </style>
 </head>
 <body>
-<h1>arch-quality 操作面板</h1>
+<h1>工业软件架构质量评估操作面板</h1>
 <div class="sub">选择命令 → 配置参数 → 运行 → 实时日志 → 报告预览。界面仅调起现有命令行，不修改评估逻辑。</div>
 
 <div class="layout">
@@ -175,9 +195,11 @@
       <div class="tabs">
         <button id="tabMd" onclick="showPreview('md')" class="active">Markdown</button>
         <button id="tabJson" onclick="showPreview('json')">JSON</button>
+        <button id="tabSarif" onclick="showPreview('sarif')">SARIF</button>
       </div>
       <div id="previewMd" class="preview-md"></div>
       <div id="previewJson" class="preview-json" style="display:none;"></div>
+      <div id="previewSarif" class="preview-json" style="display:none;"></div>
       <div class="muted" id="previewMeta" style="margin-top:8px;"></div>
     </div>
   </div>
@@ -193,7 +215,7 @@ let currentCommand = null;       // 命令 id
 let formValues = {};            // { 参数名: 值 }
 let currentRunId = null;
 let eventSource = null;
-let reports = { md: null, json: null };
+let reports = { md: null, json: null, sarif: null };
 
 // ---------------------------------------------------------------------------
 // 初始化
@@ -234,7 +256,7 @@ function selectCommand(id, opts) {
   formValues = {};
   cmd.params.forEach(p => {
     formValues[p.name] = p.type === 'multicheck' ? (Array.isArray(p.default) ? [...p.default] : [])
-      : (p.type === 'bool' ? false : (p.default ?? ''));
+      : (p.type === 'bool' ? !!p.default : (p.default ?? ''));
   });
   renderForm();
   updateCmdline();
@@ -280,7 +302,20 @@ function renderForm() {
       const cb = document.createElement('input');
       cb.type = 'checkbox'; cb.id = 'f-' + p.name;
       cb.checked = !!formValues[p.name];
-      cb.onchange = () => { formValues[p.name] = cb.checked; updateCmdline(); };
+      cb.onchange = () => {
+        formValues[p.name] = cb.checked;
+        if (cb.checked && Array.isArray(cmd.mutex)) {
+          cmd.mutex.filter(g => g.includes(p.name)).forEach(g => {
+            g.forEach(other => {
+              if (other === p.name) return;
+              formValues[other] = false;
+              const el = document.getElementById('f-' + other);
+              if (el) el.checked = false;
+            });
+          });
+        }
+        updateCmdline();
+      };
       const lb = document.createElement('label');
       lb.htmlFor = 'f-' + p.name;
       lb.textContent = (p.flag || p.name) + (p.help ? ' — ' + p.help : '');
@@ -288,10 +323,14 @@ function renderForm() {
     } else if (p.type === 'multicheck') {
       // 复选框组：值为数组
       const wrap = document.createElement('div');
-      wrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;';
+      wrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;flex:1;min-width:260px;';
       const lb = document.createElement('label');
       lb.textContent = (p.flag || p.name) + (p.required ? ' *' : '');
+      lb.style.cssText = 'flex:0 0 170px;width:170px;';
       wrap.appendChild(lb);
+      // --profile 保留在左侧；右侧 5 列 × 2 行，首列与上方输入框对齐。
+      const grid = document.createElement('div');
+      grid.style.cssText = 'display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 14px;flex:1;min-width:240px;';
       const cur = Array.isArray(formValues[p.name]) ? formValues[p.name] : [];
       (p.choices || []).forEach(c => {
         const cb = document.createElement('input');
@@ -304,13 +343,16 @@ function renderForm() {
           updateCmdline();
         };
         const cl = document.createElement('label');
-        cl.htmlFor = cb.id; cl.style.cssText = 'font-size:13px;color:var(--muted);cursor:pointer;';
+        cl.htmlFor = cb.id;
+        // 覆盖 .form-row label 的 170px，否则每个选项被撑成固定宽
+        cl.style.cssText = 'font-size:13px;color:var(--muted);cursor:pointer;width:auto;';
         cl.textContent = c;
         const g = document.createElement('span');
-        g.style.cssText = 'display:flex;align-items:center;gap:4px;';
+        g.style.cssText = 'display:flex;align-items:center;gap:4px;min-width:0;';
         g.appendChild(cb); g.appendChild(cl);
-        wrap.appendChild(g);
+        grid.appendChild(g);
       });
+      wrap.appendChild(grid);
       row.appendChild(wrap);
       if (p.help) {
         const h = document.createElement('div');
@@ -473,7 +515,7 @@ function browseGoUp() {
 }
 
 function browseGoHome() {
-  browseCurrent = 'C:/';
+  browseCurrent = window.ARCHQ_START || '.';
   browseLoad();
 }
 
@@ -491,6 +533,11 @@ function browseSelect() {
 async function runCommand() {
   const values = currentValues();
   if (!values.root) { alert('请填写项目根目录'); return; }
+  if (['comprehensive', 'standard', 'multilang', 'template', 'numerical', 'solver', 'geometry', 'anti_corruption', 'fossil'].includes(currentCommand)
+      && !values.json && !values.md && !values.sarif) {
+    alert('至少选择一种输出格式（Markdown/JSON/SARIF）');
+    return;
+  }
   clearRun();
   const res = await fetch('/api/run', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
@@ -588,9 +635,10 @@ function clearRun() {
   if (_logTimer) { clearTimeout(_logTimer); _logTimer = null; }
   document.getElementById('log').innerHTML = '';
   document.getElementById('runSummary').textContent = '';
-  reports = { md: null, json: null };
+  reports = { md: null, json: null, sarif: null };
   document.getElementById('previewMd').innerHTML = '';
   document.getElementById('previewJson').textContent = '';
+  document.getElementById('previewSarif').textContent = '';
   document.getElementById('previewMeta').textContent = '';
 }
 
@@ -599,15 +647,18 @@ function clearRun() {
 // ---------------------------------------------------------------------------
 function extractReports() {
   const logText = document.getElementById('log').textContent || '';
-  const mdMatch = logText.match(/Markdown report:\s*(\S+)/);
-  const jsonMatch = logText.match(/JSON report:\s*(\S+)/);
-  const savedMatch = logText.match(/Report saved:\s*(\S+)/);
+  const mdMatch = logText.match(/Markdown report:\s*(.+?)\s*$/m);
+  const jsonMatch = logText.match(/JSON report:\s*(.+?)\s*$/m);
+  const sarifMatch = logText.match(/SARIF report:\s*(.+?)\s*$/m);
+  const savedMatch = logText.match(/Report saved:\s*(.+?)\s*$/m);
   if (mdMatch) reports.md = mdMatch[1];
   if (jsonMatch) reports.json = jsonMatch[1];
-  // 单命令输出用 "Report saved:" 标记（如 standard-metrics.json / numerical-accuracy.json）
+  if (sarifMatch) reports.sarif = sarifMatch[1];
+  // 单命令输出用 "Report saved:" 标记（如 numerical-accuracy.json）
   if (!reports.json && savedMatch) reports.json = savedMatch[1];
   if (reports.md) showPreview('md');
   else if (reports.json) showPreview('json');
+  else if (reports.sarif) showPreview('sarif');
   else {
     // 尝试从当前目录常规路径探测
     document.getElementById('previewMeta').textContent = '未在日志中定位到报告路径（可手动粘贴路径到预览）';
@@ -615,15 +666,20 @@ function extractReports() {
 }
 
 function showPreview(kind) {
-  document.getElementById('tabMd').classList.toggle('active', kind === 'md');
-  document.getElementById('tabJson').classList.toggle('active', kind === 'json');
-  const mdEl = document.getElementById('previewMd');
-  const jsonEl = document.getElementById('previewJson');
-  mdEl.style.display = kind === 'md' ? '' : 'none';
-  jsonEl.style.display = kind === 'json' ? '' : 'none';
-  const path = kind === 'md' ? reports.md : reports.json;
+  const map = {
+    md: ['tabMd', 'previewMd'],
+    json: ['tabJson', 'previewJson'],
+    sarif: ['tabSarif', 'previewSarif'],
+  };
+  Object.keys(map).forEach(k => {
+    const tab = document.getElementById(map[k][0]);
+    const panel = document.getElementById(map[k][1]);
+    tab.classList.toggle('active', k === kind);
+    panel.style.display = k === kind ? '' : 'none';
+  });
+  const path = reports[kind];
   if (!path) {
-    const el = kind === 'md' ? mdEl : jsonEl;
+    const el = document.getElementById(map[kind][1]);
     el.innerHTML = '<span class="muted">无报告路径。请输入文件路径：</span>';
     const inp = document.createElement('input');
     inp.type = 'text'; inp.placeholder = '粘贴报告文件绝对路径';
@@ -649,11 +705,19 @@ async function loadPreview(kind, path) {
     if (window.marked) el.innerHTML = marked.parse(data.content);
     else { el.textContent = data.content; el.style.whiteSpace = 'pre-wrap'; }
   } else {
+    const el = document.getElementById(kind === 'json' ? 'previewJson' : 'previewSarif');
     try {
-      document.getElementById('previewJson').textContent =
-        JSON.stringify(JSON.parse(data.content), null, 2);
+      const obj = JSON.parse(data.content);
+      el.textContent = JSON.stringify(obj, null, 2);
+      if (kind === 'sarif') {
+        const run = (obj.runs || [])[0] || {};
+        const tool = ((run.tool || {}).driver || {}).name || '';
+        const n = (run.results || []).length;
+        document.getElementById('previewMeta').textContent =
+          `SARIF ${obj.version || ''} · ${tool} · ${n} results · ${data.path}`;
+      }
     } catch {
-      document.getElementById('previewJson').textContent = data.content;
+      el.textContent = data.content;
     }
   }
 }

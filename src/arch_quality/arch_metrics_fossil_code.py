@@ -22,6 +22,7 @@ from arch_quality.arch_core import (
     read_text_smart,
 )
 
+from arch_quality.engine_cli import load_or_compute, parse_formats, emit_reports
 SKILL_PATH = str(Path(__file__).parent / "skills" / "fossil-code-debt.md")
 GUIDE_VERSION = "0.3"
 SKILL_VERSION = "1.0"
@@ -856,33 +857,30 @@ def main():
         pass
     parser = argparse.ArgumentParser(description="化石代码与技术债评估")
     parser.add_argument("root", nargs="?", default=".", help="项目根目录")
-    parser.add_argument("--json", action="store_true", help="输出 JSON")
+    parser.add_argument("--full", action="store_true",
+                        help="完整评估（4 维 + FOS 规则，默认）")
+    parser.add_argument("--scan", action="store_true",
+                        help="全量扫描（忽略缓存；默认复用未变更缓存）")
     parser.add_argument("--fossil-only", action="store_true", help="仅检测 FOS 规则")
+    parser.add_argument("--md", action="store_true", help="输出 Markdown 报告")
+    parser.add_argument("--json", action="store_true", help="输出 JSON 报告")
+    parser.add_argument("--sarif", action="store_true", help="输出 SARIF 2.1.0 报告")
     args = parser.parse_args()
 
-    metrics = FossilCodeMetrics(args.root)
-    result = ({"fossil_violations": metrics.check_fossil_rules()}
-              if args.fossil_only else metrics.all_metrics())
+    fmts = parse_formats(args)
+    tag = "fossil-only" if args.fossil_only else "fossil-full"
 
-    out_dir = ensure_output_dir(args.root)
-    write_report(out_dir, "fossil-code-metrics.json", result)
+    def compute():
+        metrics = FossilCodeMetrics(args.root)
+        if args.fossil_only:
+            return {"fossil_violations": metrics.check_fossil_rules()}
+        return metrics.all_metrics()
 
-    if args.json:
-        print(json.dumps(result, ensure_ascii=False, indent=2))
-    else:
-        vi = result.get("version_info", {})
-        print("化石代码与技术债评估")
-        print("=" * 50)
-        print("  Guide version: %s" % vi.get("guide_version", "?"))
-        print("  Skill version: %s" % vi.get("skill_version", "?"))
-        print("  Is fossil project: %s" % result.get("is_fossil", False))
-        if result.get("is_fossil"):
-            print("  Overall: %s" % result.get("overall"))
-            print("  Gate: %s" % result.get("gate_status"))
-            for d, v in result.get("dimensions", {}).items():
-                print("  - %s: %s" % (d, v.get("score")))
-        else:
-            print("  (not a fossil project)")
+    result = load_or_compute(args.root, tag, compute, scan=args.scan,
+                             extra_paths=[SKILL_PATH])
+    emit_reports(result, args.root, fmts, "fossil-code-metrics",
+                 "化石代码与技术债评估报告")
+    return 0
 
 
 if __name__ == "__main__":

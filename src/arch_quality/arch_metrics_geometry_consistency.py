@@ -23,6 +23,7 @@ from arch_quality.arch_core import (
     read_text_smart,
 )
 
+from arch_quality.engine_cli import load_or_compute, parse_formats, emit_reports
 SKILL_PATH = str(Path(__file__).parent / "skills" / "geometry-consistency.md")
 
 GUIDE_VERSION = "1.8"
@@ -817,44 +818,31 @@ class GeometryConsistencyMetrics:
 def main():
     parser = argparse.ArgumentParser(description="几何内核与科学数据结构一致性评估")
     parser.add_argument("root", nargs="?", default=".", help="项目根目录")
-    parser.add_argument("--json", action="store_true", help="输出 JSON 格式")
+    parser.add_argument("--full", action="store_true",
+                        help="完整评估（4 维 + GCS 规则，默认）")
+    parser.add_argument("--scan", action="store_true",
+                        help="全量扫描（忽略缓存；默认复用未变更缓存）")
     parser.add_argument("--gcs-only", action="store_true", help="仅检测 GCS 规则")
+    parser.add_argument("--md", action="store_true", help="输出 Markdown 报告")
+    parser.add_argument("--json", action="store_true", help="输出 JSON 报告")
+    parser.add_argument("--sarif", action="store_true", help="输出 SARIF 2.1.0 报告")
+
     args = parser.parse_args()
+    fmts = parse_formats(args)
+    tag = "geometry-gcs" if args.gcs_only else "geometry-full"
 
-    metrics = GeometryConsistencyMetrics(args.root)
-    if args.gcs_only:
-        result = {"gcs_violations": metrics.check_gcs_rules(),
-                  "gcs_candidates": getattr(metrics, "_gcs_candidates", [])}
-    else:
-        result = metrics.all_metrics()
+    def compute():
+        metrics = GeometryConsistencyMetrics(args.root)
+        if args.gcs_only:
+            return {"gcs_violations": metrics.check_gcs_rules(),
+                    "gcs_candidates": getattr(metrics, "_gcs_candidates", [])}
+        return metrics.all_metrics()
 
-    out_dir = ensure_output_dir(args.root)
-    report_path = write_report(out_dir, "geometry-consistency-metrics.json", result)
-
-    if args.json:
-        print(json.dumps(result, ensure_ascii=False, indent=2))
-    else:
-        vi = result.get("version_info", {})
-        print("几何内核与科学数据结构一致性评估")
-        print("=" * 50)
-        print(f"  Guide version: {vi.get('guide_version', '?')}")
-        print(f"  Skill version: {vi.get('skill_version', '?')}")
-        print(f"  Is geometry project: {result.get('is_geometry', False)}")
-        if result.get("is_geometry", False):
-            print(f"  Overall score: {result.get('overall', 'N/A')}")
-            dims = result.get("dimensions", {})
-            for dk, dv in dims.items():
-                print(f"    {dk}: {dv.get('score', 'N/A')}")
-            print(f"\n  GCS violations: {len(result.get('gcs_violations', []))}")
-            wa = result.get("waiver_audit", {})
-            if wa:
-                print(f"  Waivers: @kernel_exempt {wa['kernel_exempt']['count']}"
-                      f" / @gcs_waiver {wa['gcs_waiver']['count']}")
-                if wa.get("invalid_count"):
-                    print(f"  [豁免语法缺失] {wa['invalid_count']} 处（缺 reason，豁免无效）")
-                if wa.get("abuse_warning"):
-                    print(f"  [豁免滥用告警] {wa['abuse_warning']}")
-        print(f"\nReport saved: {report_path}")
+    result = load_or_compute(args.root, tag, compute, scan=args.scan,
+                             extra_paths=[SKILL_PATH])
+    emit_reports(result, args.root, fmts, "geometry-consistency-metrics",
+                 "几何内核与科学数据结构一致性评估报告")
+    return 0
 
 
 if __name__ == "__main__":

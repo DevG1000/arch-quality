@@ -27,6 +27,11 @@ from arch_quality.arch_core import (
 from arch_quality.findings import attach_findings
 from arch_quality.config import (load_archquality_config, filter_report_ignores, evaluate_fail_on, merge_weight_overrides)
 from arch_quality.waivers import load_waivers, apply_waivers
+from arch_quality.incremental import (
+    git_changed_files, read_changed_files, project_fingerprint,
+    load_cached_report, save_cached_report, build_incremental_view,
+    CROSS_FILE_ENGINES,
+)
 
 from arch_quality.arch_metrics_standard import StandardMetrics
 from arch_quality.arch_metrics_multilang import MultilangMetrics
@@ -489,6 +494,15 @@ class ComprehensiveReport:
         return attach_findings(result)
 
 
+def _load_baseline_findings(path):
+    with open(path, encoding="utf-8-sig") as f:
+        d = json.load(f)
+    if isinstance(d, dict) and isinstance(d.get("findings"), list):
+        return d["findings"]
+    from arch_quality.findings import normalize_report_findings
+    return normalize_report_findings(d if isinstance(d, dict) else {})
+
+
 def main():
     # 强制 UTF-8 输出（Windows 控制台默认 GBK，管道/重定向时子进程解码需一致）
     try:
@@ -512,6 +526,10 @@ def main():
     parser.add_argument("--config", default=None, help=".archquality.yml 路径（默认自动探测）")
     parser.add_argument("--output-dir", default=None, help="报告输出目录（覆盖 config/report-mode）")
     parser.add_argument("--waivers", default=None, help="豁免文件路径（默认取 config.waivers）")
+    parser.add_argument("--diff", default=None, help="增量模式：git base ref（如 origin/main）")
+    parser.add_argument("--changed-files", default=None, help="增量模式：变更文件列表（逗号分隔或文件）")
+    parser.add_argument("--baseline", default=None, help="基线报告 JSON（用于 new/unchanged）")
+    parser.add_argument("--cache-dir", default=None, help="增量缓存目录（默认 .archquality-cache）")
     parser.add_argument("--profile", default=None, action="append",
                         choices=list(PROFILE_ENGINE_MAP.keys()),
                         help="显式 profile（可重复指定多个，引擎集取并集；覆盖配置文件 arch-quality.yaml 的 profile 字段）")
@@ -559,16 +577,62 @@ def main():
     profile = cfg if (args.profile or cfg) else None
     reporter = ComprehensiveReport(args.root, build_dir=args.build_dir, test_dirs=test_dirs,
                                    profile=profile, weight_overrides=acfg.get("weights") or None)
-    data = reporter.generate()
-    data = filter_report_ignores(data, acfg.get("ignore") or {})
-    waiver_path = args.waivers or acfg.get("waivers")
-    if waiver_path:
+
+    out_dir = ensure_output_dir(args.root, mode=args.report_mode, project_name=args.project_name)
+    cfg_out = (acfg.get("output") or {}).get("dir")
+    if cfg_out:
+        out_dir = cfg_out if os.path.isabs(cfg_out) else os.path.join(args.root, cfg_out)
+        os.makedirs(out_dir, exist_ok=True)
+    if args.output_dir:
+        out_dir = args.output_dir if os.path.isabs(args.output_dir) else os.path.join(args.root, args.output_dir)
+        os.makedirs(out_dir, exist_ok=True)
+    base = get_report_base(args.root, mode=args.report_mode, project_name=args.project_name)
+
+    inc_cfg = acfg.get("incremental") or {}
+    diff_ref = args.diff or (inc_cfg.get("diff") if inc_cfg.get("enabled") else None)
+    changed = None
+    if args.changed_files:
+        changed = read_changed_files(args.changed_files)
+    elif diff_ref:
+        changed = git_changed_files(args.root, diff_ref)
+        if changed is None:
+            print("警告: 无 Git 或 diff 失败，回退全量", file=sys.stderr)
+
+    cache_dir = args.cache_dir or inc_cfg.get("cache_dir") or os.path.join(args.root, ".archquality-cache")
+    ignore_paths = []
+    for _p in (cache_dir, out_dir):
         try:
-            waivers, _ = load_waivers(args.root, waiver_path)
-        except ValueError as e:
-            print(f"错误: {e}", file=sys.stderr)
-            return 1
-        data = apply_waivers(data, waivers)
+            _rel = os.path.relpath(_p, args.root)
+            if not _rel.startswith(".."):
+                ignore_paths.append(_rel)
+        except ValueError:
+            pass
+    fingerprint = project_fingerprint(args.root, acfg, ignore_paths=ignore_paths) if changed is not None else None
+    cache_hit = False
+    cache_path = None
+    data = None
+    if fingerprint:
+        data, cache_path = load_cached_report(cache_dir, fingerprint)
+        cache_hit = data is not None
+    if data is None:
+        data = reporter.generate()
+        data = filter_report_ignores(data, acfg.get("ignore") or {})
+        waiver_path = args.waivers or acfg.get("waivers")
+        if waiver_path:
+            try:
+                waivers, _ = load_waivers(args.root, waiver_path)
+            except ValueError as e:
+                print(f"错误: {e}", file=sys.stderr)
+                return 1
+            data = apply_waivers(data, waivers)
+        if fingerprint:
+            cache_path = save_cached_report(cache_dir, fingerprint, data)
+    if changed is not None:
+        baseline_findings = None
+        if args.baseline:
+            baseline_findings = _load_baseline_findings(args.baseline)
+        data = build_incremental_view(data, changed, baseline_findings,
+                                      cache_hit, cache_path, CROSS_FILE_ENGINES)
 
     # 加载历史
     history = load_history(args.root, mode=args.report_mode, project_name=args.project_name)
@@ -596,16 +660,6 @@ def main():
     history_entry["subset_scoring"] = profile_meta.get("subset_scoring", False)
     save_history(args.root, history_entry, mode=args.report_mode, project_name=args.project_name)
 
-    out_dir = ensure_output_dir(args.root, mode=args.report_mode, project_name=args.project_name)
-    cfg_out = (acfg.get("output") or {}).get("dir")
-    if cfg_out:
-        out_dir = cfg_out if os.path.isabs(cfg_out) else os.path.join(args.root, cfg_out)
-        os.makedirs(out_dir, exist_ok=True)
-    if args.output_dir:
-        out_dir = args.output_dir if os.path.isabs(args.output_dir) else os.path.join(args.root, args.output_dir)
-        os.makedirs(out_dir, exist_ok=True)
-    base = get_report_base(args.root, mode=args.report_mode, project_name=args.project_name)
-
     if args.json or args.md or args.sarif:
         fmts = set()
         if args.json:
@@ -615,7 +669,7 @@ def main():
         if args.sarif:
             fmts.add("sarif")
     else:
-        fmts = set((acfg.get("output") or {}).get("format") or ["json", "md"])
+        fmts = set((acfg.get("output") or {}).get("format") or ["json", "md", "sarif"])
 
     if "sarif" in fmts:
         from arch_quality.sarif import build_sarif
@@ -623,8 +677,9 @@ def main():
         sarif_path = os.path.join(out_dir, "comprehensive-report.sarif")
         with open(sarif_path, "w", encoding="utf-8") as f:
             json.dump(sarif, f, ensure_ascii=False, indent=2)
-        print(json.dumps(sarif, ensure_ascii=False, indent=2))
+        results = (sarif.get("runs") or [{}])[0].get("results", [])
         print(f"\nSARIF report: {sarif_path}")
+        print(f"SARIF results: {len(results)}")
 
     if "json" in fmts:
         json_path = write_report(out_dir, "comprehensive-report.json", data)

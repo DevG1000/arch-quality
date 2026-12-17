@@ -9,6 +9,7 @@ build/
 *.egg
 .arch-reports/
 .opencode/
+.archquality-cache/
 .mypy_cache/
 .pytest_cache/
 .ruff_cache/

@@ -49,6 +49,48 @@ class TestSarif(unittest.TestCase):
             {"rule": "FOS-001", "output_level": "ERROR", "detail": "d"}]})
         self.assertEqual(len(sarif["runs"][0]["results"]), 1)
 
+    def test_cli_default_outputs_include_sarif(self):
+        import contextlib
+        import io
+        import json
+        import tempfile
+        from arch_quality.arch_report import main as report_main
+
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "src"), exist_ok=True)
+            with open(os.path.join(tmp, "README.md"), "w", encoding="utf-8") as f:
+                f.write("# Demo\n")
+            with open(os.path.join(tmp, "src", "main.py"), "w", encoding="utf-8") as f:
+                f.write("def f():\n    return 1\n")
+            old_argv = sys.argv
+            sys.argv = ["arch-quality", tmp, "--report-mode", "local"]
+            buf = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(buf):
+                    rc = report_main()
+            finally:
+                sys.argv = old_argv
+            out = buf.getvalue()
+            self.assertEqual(rc, 0)
+            self.assertIn("Markdown report:", out)
+            self.assertIn("JSON report:", out)
+            self.assertIn("SARIF report:", out)
+            self.assertIn("SARIF results:", out)
+            self.assertNotIn('"$schema"', out)  # SARIF 只打印摘要，不刷完整 JSON
+            sarif_files = [
+                os.path.join(dp, f)
+                for dp, _, fs in os.walk(tmp) for f in fs if f.endswith(".sarif")
+            ]
+            self.assertEqual(len(sarif_files), 1)
+            with open(sarif_files[0], encoding="utf-8") as f:
+                data = json.load(f)
+            self.assertEqual(data["version"], SARIF_VERSION)
+            names = set()
+            for dp, _, fs in os.walk(tmp):
+                names.update(fs)
+            self.assertIn("comprehensive-report.md", names)
+            self.assertIn("comprehensive-report.json", names)
+
     def test_real_report(self):
         from arch_quality.arch_report import ComprehensiveReport
         d = ComprehensiveReport("tests/mutation/projects/bad_project_hpc").generate()

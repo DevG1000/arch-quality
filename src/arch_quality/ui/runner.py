@@ -17,6 +17,10 @@ import time
 import uuid
 
 
+class RunnerBusy(RuntimeError):
+    """并发运行数已达上限。"""
+
+
 class RunState:
     """单次运行的状态与输出缓冲。"""
 
@@ -31,6 +35,7 @@ class RunState:
         self.exit_code = None
         self.started_at = None
         self.finished_at = None
+        self.timed_out = False
         self._lock = threading.Lock()
         self._stop = threading.Event()
         self._queue = queue.Queue()
@@ -47,14 +52,26 @@ class RunState:
 class Runner:
     """并发安全的命令运行管理器。"""
 
-    def __init__(self):
+    def __init__(self, max_concurrent: int = 2, timeout: int = 3600):
         self._runs = {}
         self._lock = threading.Lock()
+        self.max_concurrent = max(1, int(max_concurrent))
+        self.timeout = max(1, int(timeout))
+
+    def active_count(self) -> int:
+        with self._lock:
+            return sum(1 for s in self._runs.values()
+                       if s.status in ("pending", "running"))
 
     def start(self, cmd_list: list, cwd: str = None) -> str:
         run_id = uuid.uuid4().hex[:12]
         state = RunState(run_id, cmd_list, cwd or os.getcwd())
         with self._lock:
+            active = sum(1 for s in self._runs.values()
+                         if s.status in ("pending", "running"))
+            if active >= self.max_concurrent:
+                raise RunnerBusy(
+                    f"并发运行数已达上限 {self.max_concurrent}，请稍后再试")
             self._runs[run_id] = state
 
         thread = threading.Thread(target=self._spawn, args=(state,), daemon=True)
@@ -97,11 +114,33 @@ class Runner:
         t2 = threading.Thread(target=_pump, args=(state.proc.stderr, "stderr"), daemon=True)
         t1.start()
         t2.start()
+        timed_out = {"v": False}
+
+        def _on_timeout():
+            if state.proc and state.proc.poll() is None:
+                timed_out["v"] = True
+                try:
+                    state.proc.terminate()
+                except Exception:
+                    try:
+                        state.proc.kill()
+                    except Exception:
+                        pass
+
+        timer = threading.Timer(self.timeout, _on_timeout)
+        timer.daemon = True
+        timer.start()
         state.proc.wait()
+        timer.cancel()
         t1.join(timeout=1)
         t2.join(timeout=1)
         state.exit_code = state.proc.returncode
-        state.status = "completed" if state.proc.returncode == 0 else "failed"
+        state.timed_out = timed_out["v"]
+        if state.timed_out:
+            state.status = "failed"
+            state.append("stderr", f"[超时] 运行超过 {self.timeout}s，已终止\n")
+        else:
+            state.status = "completed" if state.proc.returncode == 0 else "failed"
         state.finished_at = time.time()
         state._queue.put(("__done__", None))
 
@@ -153,4 +192,5 @@ def summary(state: RunState) -> dict:
         "exit_code": state.exit_code,
         "started_at": state.started_at,
         "finished_at": state.finished_at,
+        "timed_out": getattr(state, "timed_out", False),
     }

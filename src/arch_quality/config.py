@@ -26,7 +26,7 @@ DEFAULT = {
     "ignore": {"paths": [], "rules": []},
     "thresholds": {"fail_on": []},
     "waivers": None,
-    "incremental": {"enabled": False, "diff": None},
+    "incremental": {"enabled": False, "diff": None, "cache_dir": None},
     "output": {"format": [], "dir": None},
     "baseline": None,
     "test_dirs": [],
@@ -135,6 +135,8 @@ def validate_config(cfg):
         raise ValueError("incremental 必须是映射")
     if "enabled" in inc and not isinstance(inc["enabled"], bool):
         raise ValueError("incremental.enabled 必须是布尔")
+    if inc.get("cache_dir") is not None and not isinstance(inc["cache_dir"], str):
+        raise ValueError("incremental.cache_dir 必须是字符串")
 
     return []
 

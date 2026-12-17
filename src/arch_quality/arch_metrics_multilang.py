@@ -9,6 +9,8 @@ import os
 import re
 import json
 import argparse
+import hashlib
+import subprocess
 import warnings
 from pathlib import Path
 from collections import defaultdict, deque
@@ -19,11 +21,13 @@ warnings.filterwarnings("ignore", category=SyntaxWarning)
 from arch_quality.arch_core import (
     FileIndex, DepGraph, GitHistory,
     load_weights_from_skill, ensure_output_dir,
-    write_report, write_text_utf8,
+    write_report, write_markdown, write_text_utf8,
     read_text_smart
 )
 
 SKILL_PATH = str(Path(__file__).parent / "skills" / "multilang-dependency.md")
+CACHE_VERSION = 1
+CACHE_DIR = ".archquality-cache"
 
 
 def _collect_std_imports(index):
@@ -1882,28 +1886,236 @@ class MultilangMetrics:
         }
 
 
+def _fingerprint(root: str, build_dir: str = "") -> str:
+    """多语言评估缓存指纹：文件元数据 + Git HEAD + 权重文件 + build_dir。"""
+    h = hashlib.sha256()
+    h.update(f"multilang-cache-v{CACHE_VERSION}".encode())
+    root_abs = os.path.abspath(root)
+    skip = set(FileIndex.EXCLUDE_DIRS) | {CACHE_DIR}
+    for dirpath, dirnames, filenames in os.walk(root_abs):
+        dirnames[:] = sorted(d for d in dirnames if d not in skip)
+        for fn in sorted(filenames):
+            p = os.path.join(dirpath, fn)
+            try:
+                st = os.stat(p)
+            except OSError:
+                continue
+            rel = os.path.relpath(p, root_abs).replace("\\", "/")
+            h.update(rel.encode("utf-8")); h.update(b"\0")
+            h.update(str(st.st_mtime_ns).encode()); h.update(b"\0")
+            h.update(str(st.st_size).encode()); h.update(b"\0")
+    if build_dir:
+        bd = os.path.abspath(build_dir)
+        h.update(bd.encode("utf-8"))
+        try:
+            st = os.stat(bd)
+            h.update(str(st.st_mtime_ns).encode())
+        except OSError:
+            pass
+    try:
+        st = os.stat(SKILL_PATH)
+        h.update(str(st.st_mtime_ns).encode())
+        h.update(str(st.st_size).encode())
+    except OSError:
+        pass
+    try:
+        r = subprocess.run(["git", "-C", root_abs, "rev-parse", "HEAD"],
+                           capture_output=True, text=True, timeout=10)
+        if r.returncode == 0:
+            h.update(r.stdout.strip().encode())
+    except Exception:
+        pass
+    return h.hexdigest()
+
+
+def _cache_path(root: str, mode_tag: str, fingerprint: str) -> str:
+    return os.path.join(root, CACHE_DIR, f"multilang-{mode_tag}-{fingerprint}.json")
+
+
+def _load_cache(path: str, mode_tag: str, fingerprint: str):
+    try:
+        payload = json.loads(read_text_smart(path))
+    except Exception:
+        return None
+    if not isinstance(payload, dict):
+        return None
+    if (payload.get("cache_version") != CACHE_VERSION
+            or payload.get("mode") != mode_tag
+            or payload.get("fingerprint") != fingerprint):
+        return None
+    data = payload.get("report")
+    return data if isinstance(data, dict) else None
+
+
+def _save_cache(path: str, mode_tag: str, fingerprint: str, result: dict) -> None:
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        write_text_utf8(path, json.dumps({
+            "cache_version": CACHE_VERSION,
+            "mode": mode_tag,
+            "fingerprint": fingerprint,
+            "report": result,
+        }, ensure_ascii=False))
+    except Exception:
+        pass
+
+
+def _md_cell(value) -> str:
+    return str(value if value is not None else "").replace("|", "\\|").replace("\n", " ")
+
+
+def render_multilang_markdown(result: dict, root: str) -> str:
+    """多语言 6 维/MLR 报告 → Markdown。"""
+    lines = ["# 多语言混合依赖评估报告", "", f"- 项目: `{root}`"]
+    if "overall" in result:
+        lines.append(f"- 总体得分: **{float(result.get('overall') or 0):.2f} / 100**")
+    langs = result.get("languages") or []
+    if langs:
+        lines.append(f"- 语言: {', '.join(str(x) for x in langs)}")
+    if "is_single_language" in result:
+        lines.append(f"- 单语言项目: {bool(result.get('is_single_language'))}")
+    if result.get("weights_source"):
+        lines.append(f"- 权重来源: `{result.get('weights_source')}`")
+    scan = result.get("scan") or {}
+    if scan:
+        lines.append(
+            f"- 扫描模式: `{scan.get('mode', '')}`（cache_hit={scan.get('cache_hit', False)}）"
+        )
+
+    dims = result.get("dimensions") or {}
+    names = result.get("dim_names") or {}
+    if dims:
+        lines += ["", "## 维度得分", "", "| 维度 | 得分 |", "|------|-----:|"]
+        for key, d in dims.items():
+            label = names.get(key, key)
+            lines.append(
+                f"| {_md_cell(label)} | {float((d or {}).get('score', 0)):.2f} |"
+            )
+        lines += ["", "## 关键明细", "", "| 维度 | 明细项 | 值 |", "|------|------|----|"]
+        for key, d in dims.items():
+            detail = (d or {}).get("detail") or {}
+            if not isinstance(detail, dict):
+                continue
+            label = names.get(key, key)
+            for k, v in detail.items():
+                if isinstance(v, (int, float, str, bool)):
+                    lines.append(f"| {_md_cell(label)} | {_md_cell(k)} | {_md_cell(v)} |")
+                elif isinstance(v, (list, tuple)):
+                    lines.append(
+                        f"| {_md_cell(label)} | {_md_cell(k)}（数量） | {len(v)} |"
+                    )
+
+    violations = result.get("mlr_violations") or []
+    lines += ["", "## MLR 规则违反", ""]
+    if not violations:
+        lines.append("无。")
+    else:
+        lines += [
+            "| 规则 | 名称 | 严重度 | 输出级别 | 数量 | 说明 |",
+            "|------|------|:-----:|:-------:|-----:|------|",
+        ]
+        for v in violations:
+            lines.append(
+                f"| {_md_cell(v.get('rule'))} | {_md_cell(v.get('name'))} "
+                f"| {_md_cell(v.get('severity'))} | {_md_cell(v.get('output_level'))} "
+                f"| {_md_cell(v.get('count', 1))} | {_md_cell(v.get('detail'))} |"
+            )
+
+    files = result.get("files") or {}
+    if files:
+        lines += [
+            "", "## 文件统计", "",
+            f"- 文件数: {files.get('total', 0)}",
+            "",
+            "| 语言 | 文件数 |",
+            "|------|-----:|",
+        ]
+        for lang, count in (files.get("by_lang") or {}).items():
+            lines.append(f"| {_md_cell(lang)} | {count} |")
+
+    fortran = result.get("fortran_mapping")
+    if isinstance(fortran, dict) and fortran:
+        lines += ["", "## Fortran 映射", "", "| 指标 | 值 |", "|------|----|"]
+        for k, v in fortran.items():
+            if isinstance(v, (int, float, str, bool)):
+                lines.append(f"| {_md_cell(k)} | {_md_cell(v)} |")
+    return "\n".join(lines) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description="多语言混合依赖评估")
     parser.add_argument("root", nargs="?", default=".", help="项目根目录")
     parser.add_argument("--build-dir", default="", help="构建目录（包含 SWIG 生成文件的目录，如 build/）")
-    parser.add_argument("--full", action="store_true", help="完整评估（6维 + MLR）")
-    parser.add_argument("--scan", action="store_true", help="扫描并输出结果")
+    parser.add_argument("--full", action="store_true",
+                        help="完整评估（6 维 + MLR，默认）")
+    parser.add_argument("--scan", action="store_true",
+                        help="全量扫描（忽略缓存；默认复用未变更缓存）")
     parser.add_argument("--mlr-only", action="store_true", help="仅检测 MLR 规则")
+    parser.add_argument("--md", action="store_true", help="输出 Markdown 报告")
+    parser.add_argument("--json", action="store_true", help="输出 JSON 报告")
+    parser.add_argument("--sarif", action="store_true", help="输出 SARIF 2.1.0 报告")
 
     args = parser.parse_args()
 
-    metrics = MultilangMetrics(args.root, build_dir=args.build_dir)
-
-    if args.mlr_only:
-        result = {"mlr_violations": metrics.check_mlr_rules()}
+    if args.md or args.json or args.sarif:
+        fmts = set()
+        if args.md:
+            fmts.add("md")
+        if args.json:
+            fmts.add("json")
+        if args.sarif:
+            fmts.add("sarif")
     else:
-        result = metrics.all_metrics()
+        fmts = {"md", "json", "sarif"}
+
+    mode_tag = "mlr" if args.mlr_only else "full"
+    fingerprint = _fingerprint(args.root, args.build_dir)
+    cache_path = _cache_path(args.root, mode_tag, fingerprint)
+    result = None
+    cache_hit = False
+    if not args.scan:
+        result = _load_cache(cache_path, mode_tag, fingerprint)
+        cache_hit = result is not None
+    if result is None:
+        metrics = MultilangMetrics(args.root, build_dir=args.build_dir)
+        if args.mlr_only:
+            result = {"mlr_violations": metrics.check_mlr_rules()}
+        else:
+            result = metrics.all_metrics()
+        _save_cache(cache_path, mode_tag, fingerprint, result)
+
+    mode = "full" if args.scan else "incremental"
+    result["scan"] = {
+        "mode": mode,
+        "cache_hit": cache_hit,
+        "fingerprint": fingerprint[:12],
+    }
+    print(f"Scan mode: {mode} (cache_hit={cache_hit})")
 
     out_dir = ensure_output_dir(args.root)
-    report_path = write_report(out_dir, "multilang-metrics.json", result)
 
-    print(json.dumps(result, ensure_ascii=False, indent=2))
-    print(f"\nReport saved: {report_path}")
+    if "md" in fmts:
+        md_path = os.path.join(out_dir, "multilang-metrics.md")
+        write_markdown(out_dir, "multilang-metrics.md",
+                       render_multilang_markdown(result, args.root))
+        print(f"\nMarkdown report: {md_path}")
+
+    if "json" in fmts:
+        json_path = write_report(out_dir, "multilang-metrics.json", result)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        print(f"\nJSON report: {json_path}")
+
+    if "sarif" in fmts:
+        from arch_quality.sarif import build_sarif
+        sarif = build_sarif({**result, "overall_score": result.get("overall")})
+        sarif_path = os.path.join(out_dir, "multilang-metrics.sarif")
+        with open(sarif_path, "w", encoding="utf-8") as f:
+            json.dump(sarif, f, ensure_ascii=False, indent=2)
+        results = (sarif.get("runs") or [{}])[0].get("results", [])
+        print(f"\nSARIF report: {sarif_path}")
+        print(f"SARIF results: {len(results)}")
+
+    return 0
 
 
 if __name__ == "__main__":

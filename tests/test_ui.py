@@ -65,16 +65,72 @@ class TestBuildArgv(unittest.TestCase):
 
     def test_comprehensive_defaults(self):
         argv = build_argv("comprehensive", {})
-        # 仅 root 默认 "."（位置参数），无任何 flag
-        self.assertEqual(argv, ["."])
+        # root 默认 "."；输出格式默认三种
+        self.assertEqual(argv, [".", "--json", "--md", "--sarif"])
+
+    def test_standard_defaults(self):
+        argv = build_argv("standard", {})
+        self.assertEqual(argv, [".", "--md", "--json", "--sarif"])
+
+    def test_standard_format_param_defaults(self):
+        params = {p["name"]: p for p in COMMANDS["standard"]["params"]}
+        self.assertIn("scan", params)
+        self.assertNotIn("metrics", params)
+        for key in ("md", "json", "sarif"):
+            self.assertTrue(params[key].get("default"), key)
+        self.assertEqual(params["scan"]["help"], "全量扫描（忽略缓存；默认复用未变更缓存）")
+
+    def test_comprehensive_format_param_defaults(self):
+        params = {p["name"]: p for p in COMMANDS["comprehensive"]["params"]}
+        for key in ("json", "md", "sarif"):
+            self.assertTrue(params[key].get("default"), key)
+        self.assertEqual(params["sarif"]["flag"], "--sarif")
 
     def test_comprehensive_flags(self):
         argv = build_argv("comprehensive", {
             "root": "C:/proj",
             "report_mode": "central",
-            "json": True,
+            "json": True, "md": False, "sarif": False,
         })
         self.assertEqual(argv, ["C:/proj", "--report-mode", "central", "--json"])
+
+    def test_comprehensive_sarif_only(self):
+        argv = build_argv("comprehensive", {
+            "root": "P", "json": False, "md": False, "sarif": True,
+        })
+        self.assertEqual(argv, ["P", "--sarif"])
+
+    def test_multilang_defaults(self):
+        argv = build_argv("multilang", {})
+        self.assertEqual(argv, [".", "--full", "--md", "--json", "--sarif"])
+
+    def test_multilang_format_param_defaults(self):
+        params = {p["name"]: p for p in COMMANDS["multilang"]["params"]}
+        self.assertTrue(params["full"].get("default"))
+        self.assertIn("scan", params)
+        for key in ("md", "json", "sarif"):
+            self.assertTrue(params[key].get("default"), key)
+        self.assertEqual(COMMANDS["multilang"]["mutex"], [["full", "mlr_only"]])
+
+    def test_six_engines_defaults(self):
+        cases = {
+            "template": "mlr_only",
+            "numerical": "nvr_only",
+            "solver": "mpr_only",
+            "geometry": "gcs_only",
+            "anti_corruption": "acl_only",
+            "fossil": "fossil_only",
+        }
+        for cid, only in cases.items():
+            params = {p["name"]: p for p in COMMANDS[cid]["params"]}
+            self.assertTrue(params["full"].get("default"), cid)
+            self.assertIn("scan", params, cid)
+            for key in ("md", "json", "sarif"):
+                self.assertTrue(params[key].get("default"), f"{cid}:{key}")
+            self.assertIn(only, params, cid)
+            self.assertEqual(COMMANDS[cid]["mutex"], [["full", only]], cid)
+            self.assertEqual(build_argv(cid, {}),
+                             [".", "--full", "--md", "--json", "--sarif"], cid)
 
     def test_project_name_only_visible_when_central(self):
         # project_name 是联动字段，但拼接逻辑本身只按值处理
@@ -120,9 +176,12 @@ class TestBuildArgv(unittest.TestCase):
         self.assertEqual(violations, [])
 
     def test_command_string(self):
-        s = build_command_string("standard", {"root": "P", "metrics": True})
+        s = build_command_string("standard", {
+            "root": "P", "md": True, "json": False, "sarif": False,
+        })
         self.assertTrue(s.startswith("python -m arch_quality"))
-        self.assertIn("--metrics", s)
+        self.assertIn("--md", s)
+        self.assertNotIn("--metrics", s)
 
 
 @unittest.skipUnless(_HAVE_FLASK, "flask not installed (pip install .[ui])")
@@ -209,21 +268,37 @@ class TestServer(unittest.TestCase):
         res = self.client.post("/api/run", json={"command": "nope", "values": {}})
         self.assertEqual(res.status_code, 400)
 
+    def test_run_comprehensive_default_formats(self):
+        root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        with mock.patch.object(self.server.runner, "start") as m_start:
+            m_start.return_value = "runfmt"
+            res = self.client.post("/api/run", json={
+                "command": "comprehensive", "values": {"root": root},
+            })
+            self.assertEqual(res.status_code, 200)
+            cmd = res.get_json()["command"]
+            self.assertIn("--json", cmd)
+            self.assertIn("--md", cmd)
+            self.assertIn("--sarif", cmd)
+
     def test_run_starts_and_reports_status(self):
-        # 用 standard + --metrics 对仓库自身做轻量验证（根目录存在）
+        # 用 standard + --scan 对仓库自身做轻量验证（根目录存在）
         root = os.path.join(os.path.dirname(__file__), "..")
         with mock.patch.object(self.server.runner, "start") as m_start:
             m_start.return_value = "testrun123"
             res = self.client.post("/api/run", json={
                 "command": "standard",
-                "values": {"root": os.path.abspath(root), "metrics": True},
+                "values": {"root": os.path.abspath(root), "scan": True},
             })
             self.assertEqual(res.status_code, 200)
             self.assertEqual(res.get_json()["run_id"], "testrun123")
-            # 验证构造的命令含 python -m 与 --metrics
+            # 默认输出三格式；--scan 显式传入
             cmd = res.get_json()["command"]
             self.assertIn("arch_metrics_standard", cmd)
-            self.assertIn("--metrics", cmd)
+            self.assertIn("--scan", cmd)
+            self.assertIn("--md", cmd)
+            self.assertIn("--json", cmd)
+            self.assertIn("--sarif", cmd)
 
     def test_run_status_unknown(self):
         res = self.client.get("/api/runs/nonexistent")

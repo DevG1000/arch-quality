@@ -26,6 +26,7 @@ from arch_quality.arch_core import (
 
 # 版本绑定声明
 # 版本绑定声明
+from arch_quality.engine_cli import load_or_compute, parse_formats, emit_reports
 GUIDE_VERSION = "1.8"
 SKILL_VERSION = "1.6"
 
@@ -897,57 +898,51 @@ def main():
     parser.add_argument("root", nargs="?", default=".", help="项目根目录")
     parser.add_argument("--mms-pobs", type=float, default=None,
                         help="MMS 观察阶（如 2.001），传入后覆盖 MMS 检测")
-    parser.add_argument("--json", action="store_true", help="输出 JSON 格式")
     parser.add_argument("--full", action="store_true",
-                        help="完整评估（6维评分 + NVR 规则）")
+                        help="完整评估（6 维评分 + NVR 规则，默认）")
+    parser.add_argument("--scan", action="store_true",
+                        help="全量扫描（忽略缓存；默认复用未变更缓存）")
     parser.add_argument("--nvr-only", action="store_true",
                         help="仅检测 NVR 规则")
+    parser.add_argument("--md", action="store_true", help="输出 Markdown 报告")
+    parser.add_argument("--json", action="store_true", help="输出 JSON 报告")
+    parser.add_argument("--sarif", action="store_true", help="输出 SARIF 2.1.0 报告")
 
     args = parser.parse_args()
+    fmts = parse_formats(args)
 
-    metrics = NumericalAccuracyMetrics(args.root)
-
-    if args.nvr_only:
-        result = {"nvr_violations": metrics.check_nvr_rules()}
-    else:
-        result = metrics.all_metrics()
-
-    # 若传入了 MMS 观察阶，覆盖自动检测（合理性校验：收敛阶合理范围 [0.5, 4.0]）
-    if args.mms_pobs is not None and not (0.5 <= args.mms_pobs <= 4.0):
-        print(f"警告: --mms-pobs={args.mms_pobs} 超出合理范围 [0.5, 4.0]（一阶~1.0/二阶~2.0/三阶~3.0），忽略覆盖",
+    mms_pobs = args.mms_pobs
+    if mms_pobs is not None and not (0.5 <= mms_pobs <= 4.0):
+        print(f"警告: --mms-pobs={mms_pobs} 超出合理范围 [0.5, 4.0]（一阶~1.0/二阶~2.0/三阶~3.0），忽略覆盖",
               file=sys.stderr)
-        args.mms_pobs = None
-    if args.mms_pobs is not None:
-        if "dimensions" in result and "mms_verification" in result["dimensions"]:
-            score = 100 if abs(args.mms_pobs - 2.0) <= 0.1 else (50 if abs(args.mms_pobs - 2.0) <= 0.2 else 20)
-            result["dimensions"]["mms_verification"]["score"] = score
-            result["dimensions"]["mms_verification"]["detail"]["p_obs"] = args.mms_pobs
-            # 重新计算总分
-            weights = [0.25, 0.20, 0.20, 0.15, 0.10, 0.10]
-            dims = result.get("dimensions", {})
-            order = ["numerical_stability", "roundoff_sensitivity", "mms_verification",
-                     "error_estimation", "regression_coverage", "numerical_debt"]
-            scores = [dims.get(k, {}).get("score") or 0 for k in order]
-            result["overall"] = round(sum(s * w for s, w in zip(scores, weights)), 2)
+        mms_pobs = None
 
-    out_dir = ensure_output_dir(args.root)
-    report_path = write_report(out_dir, "numerical-accuracy.json", result)
+    tag = "numerical-nvr" if args.nvr_only else "numerical-full"
 
-    if args.json:
-        print(json.dumps(result, ensure_ascii=False, indent=2))
-        print(f"\nReport saved: {report_path}")
-    else:
-        vi = result.get("version_info", {})
-        print(f"Numerical Accuracy Assessment")
-        print(f"{'='*40}")
-        print(f"  Guide version: {vi.get('guide_version', '?')}")
-        print(f"  Skill version: {vi.get('skill_version', '?')}")
-        print(f"  Overall score: {result.get('overall', 'N/A')}")
-        dims = result.get("dimensions", {})
-        for dk, dv in dims.items():
-            print(f"  {dk}: {dv.get('score', 'N/A')}")
-        print(f"\n  NVR violations: {len(result.get('nvr_violations', []))}")
-        print(f"\nReport saved: {report_path}")
+    def compute():
+        metrics = NumericalAccuracyMetrics(args.root)
+        if args.nvr_only:
+            result = {"nvr_violations": metrics.check_nvr_rules()}
+        else:
+            result = metrics.all_metrics()
+        if mms_pobs is not None:
+            if "dimensions" in result and "mms_verification" in result["dimensions"]:
+                score = 100 if abs(mms_pobs - 2.0) <= 0.1 else (50 if abs(mms_pobs - 2.0) <= 0.2 else 20)
+                result["dimensions"]["mms_verification"]["score"] = score
+                result["dimensions"]["mms_verification"].setdefault("detail", {})["p_obs"] = mms_pobs
+                weights = [0.25, 0.20, 0.20, 0.15, 0.10, 0.10]
+                dims = result.get("dimensions", {})
+                order = ["numerical_stability", "roundoff_sensitivity", "mms_verification",
+                         "error_estimation", "regression_coverage", "numerical_debt"]
+                scores = [dims.get(k, {}).get("score") or 0 for k in order]
+                result["overall"] = round(sum(s * w for s, w in zip(scores, weights)), 2)
+        return result
+
+    result = load_or_compute(args.root, tag, compute, scan=args.scan,
+                             extra=f"mms_pobs={mms_pobs}")
+    emit_reports(result, args.root, fmts, "numerical-accuracy",
+                 "数值算法正确性与精度保障评估报告")
+    return 0
 
 
 if __name__ == "__main__":

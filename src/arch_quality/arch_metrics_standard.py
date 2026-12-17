@@ -9,17 +9,21 @@ import os
 import re
 import json
 import argparse
+import hashlib
+import subprocess
 from pathlib import Path
 from collections import defaultdict
 
 # 确保可以引用 arch_core.py
 from arch_quality.arch_core import (
     FileIndex, DepGraph, GitHistory,
-    load_weights_from_skill, ensure_output_dir, write_report,
+    load_weights_from_skill, ensure_output_dir, write_report, write_markdown,
     read_text_smart, write_text_utf8, load_history
 )
 
 SKILL_PATH = str(Path(__file__).parent / "skills" / "arch-quality.md")
+CACHE_VERSION = 1
+CACHE_DIR = ".archquality-cache"
 
 
 def _lang_count(files) -> dict:
@@ -1382,22 +1386,228 @@ class StandardMetrics:
         }
 
 
+def _fingerprint(root: str) -> str:
+    """标准评估缓存指纹：文件元数据 + Git HEAD + 权重文件。
+
+    用于判断未变更时能否复用上次结果；--scan 会跳过缓存并强制重算。
+    """
+    h = hashlib.sha256()
+    h.update(f"standard-cache-v{CACHE_VERSION}".encode())
+    root_abs = os.path.abspath(root)
+    skip = set(FileIndex.EXCLUDE_DIRS) | {CACHE_DIR}
+    for dirpath, dirnames, filenames in os.walk(root_abs):
+        dirnames[:] = sorted(d for d in dirnames if d not in skip)
+        for fn in sorted(filenames):
+            p = os.path.join(dirpath, fn)
+            try:
+                st = os.stat(p)
+            except OSError:
+                continue
+            rel = os.path.relpath(p, root_abs).replace("\\", "/")
+            h.update(rel.encode("utf-8")); h.update(b"\0")
+            h.update(str(st.st_mtime_ns).encode()); h.update(b"\0")
+            h.update(str(st.st_size).encode()); h.update(b"\0")
+    # 权重文件变化 → 结果可能变化
+    try:
+        st = os.stat(SKILL_PATH)
+        h.update(str(st.st_mtime_ns).encode())
+        h.update(str(st.st_size).encode())
+    except OSError:
+        pass
+    # Git 历史变化（提交/活动度）→ 结果可能变化
+    try:
+        r = subprocess.run(["git", "-C", root_abs, "rev-parse", "HEAD"],
+                           capture_output=True, text=True, timeout=10)
+        if r.returncode == 0:
+            h.update(r.stdout.strip().encode())
+    except Exception:
+        pass
+    return h.hexdigest()
+
+
+def _cache_path(root: str, fingerprint: str) -> str:
+    return os.path.join(root, CACHE_DIR, f"standard-{fingerprint}.json")
+
+
+def _load_cache(path: str, fingerprint: str):
+    try:
+        payload = json.loads(read_text_smart(path))
+    except Exception:
+        return None
+    if not isinstance(payload, dict):
+        return None
+    if (payload.get("cache_version") != CACHE_VERSION
+            or payload.get("fingerprint") != fingerprint):
+        return None
+    data = payload.get("report")
+    return data if isinstance(data, dict) else None
+
+
+def _save_cache(path: str, fingerprint: str, result: dict) -> None:
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        write_text_utf8(path, json.dumps({
+            "cache_version": CACHE_VERSION,
+            "fingerprint": fingerprint,
+            "report": result,
+        }, ensure_ascii=False))
+    except Exception:
+        pass
+
+
+def _md_cell(value) -> str:
+    return str(value if value is not None else "").replace("|", "\\|").replace("\n", " ")
+
+
+def render_standard_markdown(result: dict, root: str) -> str:
+    """标准 4 维报告 → Markdown（不依赖综合报告生成器）。"""
+    dims = [
+        ("结构质量", "structural"),
+        ("设计质量", "design"),
+        ("文档质量", "documentation"),
+        ("演进质量", "evolution"),
+    ]
+    lines = [
+        "# 标准架构质量评估报告",
+        "",
+        f"- 项目: `{root}`",
+        f"- 总体得分: **{float(result.get('overall', 0)):.2f} / 100**",
+        f"- 权重来源: `{result.get('weights_source', '')}`",
+    ]
+    scan = result.get("scan") or {}
+    if scan:
+        lines.append(
+            f"- 扫描模式: `{scan.get('mode', '')}`（cache_hit={scan.get('cache_hit', False)}）"
+        )
+    lines += [
+        "",
+        "## 维度得分",
+        "",
+        "| 维度 | 得分 | 权重 |",
+        "|------|-----:|-----:|",
+    ]
+    for label, key in dims:
+        d = result.get(key) or {}
+        lines.append(
+            f"| {label} | {float(d.get('score', 0)):.2f} | {float(d.get('weight', 0)):.2f} |"
+        )
+
+    lines += [
+        "",
+        "## 子项得分",
+        "",
+        "| 维度 | 子项 | 得分 |",
+        "|------|------|-----:|",
+    ]
+    for label, key in dims:
+        details = (result.get(key) or {}).get("details") or {}
+        for k, v in details.items():
+            if k.startswith("detail_") or not isinstance(v, (int, float)):
+                continue
+            lines.append(f"| {label} | {k} | {float(v):.2f} |")
+        scores = details.get("scores")
+        if isinstance(scores, dict):
+            for k, v in scores.items():
+                if isinstance(v, (int, float)):
+                    lines.append(f"| {label} | {k} | {float(v):.2f} |")
+
+    violations = result.get("sar_violations") or []
+    lines += ["", "## SAR 规则违反", ""]
+    if not violations:
+        lines.append("无。")
+    else:
+        lines += [
+            "| 规则 | 名称 | 严重度 | 输出级别 | 数量 | 说明 |",
+            "|------|------|:-----:|:-------:|-----:|------|",
+        ]
+        for v in violations:
+            lines.append(
+                f"| {_md_cell(v.get('rule'))} | {_md_cell(v.get('name'))} "
+                f"| {_md_cell(v.get('severity'))} | {_md_cell(v.get('output_level'))} "
+                f"| {_md_cell(v.get('count', 1))} | {_md_cell(v.get('detail'))} |"
+            )
+
+    files = result.get("files") or {}
+    lines += [
+        "",
+        "## 文件统计",
+        "",
+        f"- 文件数: {files.get('total', 0)}",
+        f"- 总行数: {files.get('total_lines', 0)}",
+        "",
+        "| 语言 | 文件数 |",
+        "|------|-----:|",
+    ]
+    for lang, count in (files.get("by_lang") or {}).items():
+        lines.append(f"| {_md_cell(lang)} | {count} |")
+    return "\n".join(lines) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description="标准架构质量指标")
     parser.add_argument("root", nargs="?", default=".", help="项目根目录")
-    parser.add_argument("--scan", action="store_true", help="全面扫描")
-    parser.add_argument("--metrics", action="store_true", help="计算指标")
+    parser.add_argument("--scan", action="store_true",
+                        help="全量扫描（忽略缓存；默认复用未变更缓存）")
+    parser.add_argument("--md", action="store_true", help="输出 Markdown 报告")
+    parser.add_argument("--json", action="store_true", help="输出 JSON 报告")
+    parser.add_argument("--sarif", action="store_true", help="输出 SARIF 2.1.0 报告")
 
     args = parser.parse_args()
 
-    metrics = StandardMetrics(args.root)
-    result = metrics.all_metrics()
+    if args.md or args.json or args.sarif:
+        fmts = set()
+        if args.md:
+            fmts.add("md")
+        if args.json:
+            fmts.add("json")
+        if args.sarif:
+            fmts.add("sarif")
+    else:
+        fmts = {"md", "json", "sarif"}
+
+    fingerprint = _fingerprint(args.root)
+    cache_path = _cache_path(args.root, fingerprint)
+    result = None
+    cache_hit = False
+    if not args.scan:
+        result = _load_cache(cache_path, fingerprint)
+        cache_hit = result is not None
+    if result is None:
+        result = StandardMetrics(args.root).all_metrics()
+        _save_cache(cache_path, fingerprint, result)
+
+    mode = "full" if args.scan else "incremental"
+    result["scan"] = {
+        "mode": mode,
+        "cache_hit": cache_hit,
+        "fingerprint": fingerprint[:12],
+    }
+    print(f"Scan mode: {mode} (cache_hit={cache_hit})")
 
     out_dir = ensure_output_dir(args.root)
-    report_path = write_report(out_dir, "standard-metrics.json", result)
 
-    print(json.dumps(result, ensure_ascii=False, indent=2))
-    print(f"\nReport saved: {report_path}")
+    if "md" in fmts:
+        md_path = os.path.join(out_dir, "standard-metrics.md")
+        write_markdown(out_dir, "standard-metrics.md",
+                       render_standard_markdown(result, args.root))
+        print(f"\nMarkdown report: {md_path}")
+
+    if "json" in fmts:
+        json_path = write_report(out_dir, "standard-metrics.json", result)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        print(f"\nJSON report: {json_path}")
+
+    if "sarif" in fmts:
+        from arch_quality.sarif import build_sarif
+        sarif = build_sarif({**result, "overall_score": result.get("overall")})
+        sarif_path = os.path.join(out_dir, "standard-metrics.sarif")
+        with open(sarif_path, "w", encoding="utf-8") as f:
+            json.dump(sarif, f, ensure_ascii=False, indent=2)
+        results = (sarif.get("runs") or [{}])[0].get("results", [])
+        print(f"\nSARIF report: {sarif_path}")
+        print(f"SARIF results: {len(results)}")
+
+    return 0
 
 
 if __name__ == "__main__":

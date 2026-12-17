@@ -24,6 +24,7 @@ from arch_quality.arch_core import (
     read_text_smart,
 )
 
+from arch_quality.engine_cli import load_or_compute, parse_formats, emit_reports
 SKILL_PATH = str(Path(__file__).parent / "skills" / "solver-physics-architecture.md")
 
 GUIDE_VERSION = "1.3"
@@ -1482,40 +1483,31 @@ def main():
         description="求解器和物理场模块化架构模式识别评估")
     parser.add_argument("root", nargs="?", default=".",
                         help="项目根目录")
-    parser.add_argument("--json", action="store_true",
-                        help="输出 JSON 格式")
+    parser.add_argument("--full", action="store_true",
+                        help="完整评估（4 维 + MPR 规则，默认）")
+    parser.add_argument("--scan", action="store_true",
+                        help="全量扫描（忽略缓存；默认复用未变更缓存）")
     parser.add_argument("--mpr-only", action="store_true",
                         help="仅检测 MPR 规则")
+    parser.add_argument("--md", action="store_true", help="输出 Markdown 报告")
+    parser.add_argument("--json", action="store_true", help="输出 JSON 报告")
+    parser.add_argument("--sarif", action="store_true", help="输出 SARIF 2.1.0 报告")
 
     args = parser.parse_args()
+    fmts = parse_formats(args)
+    tag = "solver-mpr" if args.mpr_only else "solver-full"
 
-    metrics = SolverPhysicsMetrics(args.root)
+    def compute():
+        metrics = SolverPhysicsMetrics(args.root)
+        if args.mpr_only:
+            return {"mpr_violations": metrics.check_mpr_rules()}
+        return metrics.all_metrics()
 
-    if args.mpr_only:
-        result = {"mpr_violations": metrics.check_mpr_rules()}
-    else:
-        result = metrics.all_metrics()
-
-    out_dir = ensure_output_dir(args.root)
-    report_path = write_report(out_dir, "solver-physics-metrics.json", result)
-
-    if args.json:
-        print(json.dumps(result, ensure_ascii=False, indent=2))
-    else:
-        vi = result.get("version_info", {})
-        is_sp = result.get("is_multiphysics", False)
-        print("求解器和物理场模块化架构模式识别评估")
-        print("=" * 50)
-        print(f"  Guide version: {vi.get('guide_version', '?')}")
-        print(f"  Skill version: {vi.get('skill_version', '?')}")
-        print(f"  Is multiphysics: {is_sp}")
-        if is_sp:
-            print(f"  Overall score: {result.get('overall', 'N/A')}")
-            dims = result.get("dimensions", {})
-            for dk, dv in dims.items():
-                print(f"    {dk}: {dv.get('score', 'N/A')}")
-            print(f"\n  MPR violations: {len(result.get('mpr_violations', []))}")
-        print(f"\nReport saved: {report_path}")
+    result = load_or_compute(args.root, tag, compute, scan=args.scan,
+                             extra_paths=[SKILL_PATH])
+    emit_reports(result, args.root, fmts, "solver-physics-metrics",
+                 "求解器和物理场模块化架构模式识别评估报告")
+    return 0
 
 
 if __name__ == "__main__":

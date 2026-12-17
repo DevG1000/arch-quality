@@ -47,7 +47,7 @@ def build_sarif(report: dict, tool_version: str = "1.0.0") -> dict:
             "ruleIndex": rule_index.get(rid, 0),
             "level": f.get("level") or "warning",
             "message": {"text": f.get("message") or f.get("name") or rid},
-            "baselineState": "new",
+            "baselineState": f.get("baseline_state") or "new",
         }
         loc = None
         if f.get("file"):

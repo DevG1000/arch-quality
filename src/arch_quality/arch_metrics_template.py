@@ -19,9 +19,19 @@ from arch_quality.arch_core import (
     load_weights_from_skill, ensure_output_dir,
     write_report, read_text_smart
 )
+from arch_quality.engine_cli import load_or_compute, parse_formats, emit_reports
 from arch_quality.arch_origin import classify_paths as _classify_paths
 
 SKILL_PATH = str(Path(__file__).parent / "skills" / "template-metaprogramming.md")
+
+DIM_NAMES = {
+    "compile_time_fanin": "编译时扇入",
+    "template_redundancy": "模板实例化重复率",
+    "header_influence_radius": "头文件影响半径",
+    "template_nesting_depth": "模板嵌套深度",
+    "binary_bloat_ratio": "二进制膨胀率",
+    "unnecessary_templating": "不必要的模板化",
+}
 
 CPP_EXTS = {".cpp", ".cxx", ".cc", ".hpp", ".hxx", ".txx"}
 CPP_HEADER_EXTS = {".hpp", ".h", ".hxx", ".txx"}
@@ -1078,6 +1088,7 @@ class TemplateMetaprogrammingMetrics:
                     "binary_bloat_ratio": {"score": None, "detail": None},
                     "unnecessary_templating": {"score": None, "detail": None},
                 },
+                "dim_names": DIM_NAMES,
                 "mlr_violations": [],
                 "files": {
                     "total": self.index.total_files(),
@@ -1137,7 +1148,7 @@ class TemplateMetaprogrammingMetrics:
                 "binary_bloat_ratio": {"score": dim5, "detail": dim5_detail},
                 "unnecessary_templating": {"score": dim6, "detail": dim6_detail},
             },
-            "dim_names": {k: k for k in dim_scores},
+            "dim_names": DIM_NAMES,
             "mlr_violations": mlr_violations,
             "files": {
                 "total": self.index.total_files(),
@@ -1278,23 +1289,30 @@ def main():
     parser = argparse.ArgumentParser(description="模板元编程与编译时依赖膨胀评估")
     parser.add_argument("root", nargs="?", default=".", help="项目根目录")
     parser.add_argument("--build-dir", default="", help="构建目录")
-    parser.add_argument("--full", action="store_true", help="完整评估（6维 + MLR）")
+    parser.add_argument("--full", action="store_true",
+                        help="完整评估（6 维 + MLR，默认）")
+    parser.add_argument("--scan", action="store_true",
+                        help="全量扫描（忽略缓存；默认复用未变更缓存）")
     parser.add_argument("--mlr-only", action="store_true", help="仅检测 MLR 规则")
+    parser.add_argument("--md", action="store_true", help="输出 Markdown 报告")
+    parser.add_argument("--json", action="store_true", help="输出 JSON 报告")
+    parser.add_argument("--sarif", action="store_true", help="输出 SARIF 2.1.0 报告")
 
     args = parser.parse_args()
+    fmts = parse_formats(args)
+    tag = "template-mlr" if args.mlr_only else "template-full"
 
-    metrics = TemplateMetaprogrammingMetrics(args.root, build_dir=args.build_dir)
+    def compute():
+        metrics = TemplateMetaprogrammingMetrics(args.root, build_dir=args.build_dir)
+        if args.mlr_only:
+            return {"mlr_violations": metrics.check_mlr_rules()}
+        return metrics.all_metrics()
 
-    if args.mlr_only:
-        result = {"mlr_violations": metrics.check_mlr_rules()}
-    else:
-        result = metrics.all_metrics()
-
-    out_dir = ensure_output_dir(args.root)
-    report_path = write_report(out_dir, "template-metrics.json", result)
-
-    print(json.dumps(result, ensure_ascii=False, indent=2))
-    print(f"\nReport saved: {report_path}")
+    result = load_or_compute(args.root, tag, compute, scan=args.scan,
+                             build_dir=args.build_dir, extra_paths=[SKILL_PATH])
+    emit_reports(result, args.root, fmts, "template-metrics",
+                 "模板元编程与编译时依赖膨胀评估报告")
+    return 0
 
 
 if __name__ == "__main__":
