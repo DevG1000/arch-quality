@@ -211,6 +211,7 @@ arch-quality/
 | [Skill 开发指南 v2](docs/zh/能力输出/02-Skill开发指南-v2.md) | 从 0 到新维度的外部可复现流程 |
 | [插件 SDK 指南](docs/zh/能力输出/03-插件SDK指南.md) | 第三方自定义维度/规则，不改核心；示例 `examples/plugins/` |
 | [架构质量智能体指南](docs/zh/能力输出/06-架构质量智能体指南.md) | OpenCode agent 定位、安装、权限、9 维度 Skill、harness 与边界 |
+| [用户提示词库](docs/zh/能力输出/07-用户提示词库/README.md) | 9 维度用户提示词模板 + 综合/插件/通用模板 |
 | [能力输出总览](docs/zh/能力输出/README.md) | H4 WP-4：白皮书 / 指南 / 插件 SDK / 培训 / 社区 |
 | [培训包](docs/zh/能力输出/04-培训包/README.md) | Workshop、认证草案、讲师指南 |
 | [贡献指南](CONTRIBUTING.md) / [治理](GOVERNANCE.md) / [行为准则](CODE_OF_CONDUCT.md) | 社区参与、治理与发布节奏 |

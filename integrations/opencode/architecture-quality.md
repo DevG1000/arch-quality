@@ -139,7 +139,7 @@ permission:
 
 **12 条 HPC 规则**：HPC-001 至 HPC-012；仅 HPC-002 为 confirmed（高置信），其余为 candidate；HPC-010 首期为 WARNING（severity 仍 HIGH）。
 
-**命令**：`python -m arch_quality.arch_metrics_hpc <路径> --json`（HPC 单引擎）；综合报告 `python -m arch_quality <路径> --md --json --sarif`。
+**命令**：`python -m arch_quality.arch_metrics_hpc <路径> --md --json --sarif`（HPC 单引擎，统一支持 `--scan`/`--full`/`--hpc-only`）；综合报告 `python -m arch_quality <路径> --md --json --sarif`。
 
 ### 化石代码与技术债评估
 

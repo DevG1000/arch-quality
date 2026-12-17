@@ -1,6 +1,6 @@
 ﻿# H4 WP-4 能力输出
 
-> **状态**：WP-4.1–4.6 已完成
+> **状态**：WP-4.1–4.7 已完成
 > **日期**：2026-12-17
 > **定位**：把 arch-quality 的评估能力从“内部工具”输出为可复用、可扩展、可培训的公共能力。
 
@@ -14,6 +14,7 @@
 | 4.4 | 培训包 / workshop / 认证草案 | [04-培训包/README.md](04-培训包/README.md) |
 | 4.5 | 社区治理与发布节奏 | [05-社区治理与发布节奏.md](05-社区治理与发布节奏.md)；根目录 `CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`GOVERNANCE.md` |
 | 4.6 | 架构质量智能体指南与模板同步 | [06-架构质量智能体指南.md](06-架构质量智能体指南.md)；`packages/arch-quality-opencode/`；`integrations/opencode/architecture-quality.md` |
+| 4.7 | 用户提示词库（9 维度 + 综合/插件/通用） | [07-用户提示词库/README.md](07-用户提示词库/README.md) |
 
 ## 快速体验
 
@@ -35,7 +36,8 @@ python scripts/validate_standard_release.py --strict
 3. 想快速做第三方扩展：读 [03-插件SDK指南.md](03-插件SDK指南.md)；
 4. 想培训/认证：读 [04-培训包/README.md](04-培训包/README.md)；
 5. 想参与社区：读 [CONTRIBUTING.md](../../../CONTRIBUTING.md) 与 [GOVERNANCE.md](../../../GOVERNANCE.md)；
-6. 想使用/扩展智能体：读 [06-架构质量智能体指南.md](06-架构质量智能体指南.md)。
+6. 想使用/扩展智能体：读 [06-架构质量智能体指南.md](06-架构质量智能体指南.md)；
+7. 想用提示词发起评估：读 [07-用户提示词库/README.md](07-用户提示词库/README.md)。
 
 ## 与 H4 其他 WP 的关系
 

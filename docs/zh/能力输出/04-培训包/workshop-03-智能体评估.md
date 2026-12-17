@@ -16,7 +16,7 @@ arch-quality-opencode install --scope project --with-plugin
 arch-quality-opencode status --scope project
 ```
 
-阅读：[06-架构质量智能体指南.md](../06-架构质量智能体指南.md)。
+阅读：[06-架构质量智能体指南.md](../06-架构质量智能体指南.md)、[07-用户提示词库/README.md](../07-用户提示词库/README.md)。
 
 ## 步骤 1：启动与配置（20 分钟）
 

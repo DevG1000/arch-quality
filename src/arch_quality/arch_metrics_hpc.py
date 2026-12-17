@@ -25,6 +25,8 @@ from arch_quality.arch_core import (
     read_text_smart,
 )
 
+from arch_quality.engine_cli import load_or_compute, parse_formats, emit_reports
+
 SKILL_PATH = str(Path(__file__).parent / "skills" / "hpc-architecture.md")
 
 GUIDE_VERSION = "0.8"
@@ -902,36 +904,31 @@ class HpcArchitectureMetrics:
 def main():
     parser = argparse.ArgumentParser(description="并行/异构计算架构评估")
     parser.add_argument("root", nargs="?", default=".", help="项目根目录")
-    parser.add_argument("--json", action="store_true", help="输出 JSON 格式")
-    parser.add_argument("--hpc-only", action="store_true", help="仅检测 HPC 规则")
+    parser.add_argument("--full", action="store_true",
+                        help="完整评估（4 维 + HPC 规则，默认）")
+    parser.add_argument("--scan", action="store_true",
+                        help="全量扫描（忽略缓存；默认复用未变更缓存）")
+    parser.add_argument("--hpc-only", action="store_true",
+                        help="仅检测 HPC 规则")
+    parser.add_argument("--md", action="store_true", help="输出 Markdown 报告")
+    parser.add_argument("--json", action="store_true", help="输出 JSON 报告")
+    parser.add_argument("--sarif", action="store_true", help="输出 SARIF 2.1.0 报告")
     args = parser.parse_args()
 
-    metrics = HpcArchitectureMetrics(args.root)
-    if args.hpc_only:
-        result = {"hpc_violations": metrics.check_hpc_rules()}
-    else:
-        result = metrics.all_metrics()
+    fmts = parse_formats(args)
+    tag = "hpc-only" if args.hpc_only else "hpc-full"
 
-    out_dir = ensure_output_dir(args.root)
-    write_report(out_dir, "hpc-architecture-metrics.json", result)
+    def compute():
+        metrics = HpcArchitectureMetrics(args.root)
+        if args.hpc_only:
+            return {"hpc_violations": metrics.check_hpc_rules()}
+        return metrics.all_metrics()
 
-    if args.json:
-        print(json.dumps(result, ensure_ascii=False, indent=2))
-    else:
-        vi = result.get("version_info", {})
-        print("并行/异构计算架构评估")
-        print("=" * 50)
-        print(f"  Guide version: {vi.get('guide_version', '?')}")
-        print(f"  Skill version: {vi.get('skill_version', '?')}")
-        print(f"  Is HPC project: {result.get('is_hpc', False)}")
-        if result.get("is_hpc"):
-            print(f"  Overall: {result.get('overall')}")
-            print(f"  Applicability: {result.get('applicability_set')}")
-            print(f"  Gate: {result.get('gate_status')}")
-            for d, v in result.get("dimensions", {}).items():
-                print(f"  - {d}: {v.get('score')} (applicable={v.get('applicable')})")
-        else:
-            print("  (not an HPC project)")
+    result = load_or_compute(args.root, tag, compute, scan=args.scan,
+                             extra_paths=[SKILL_PATH])
+    emit_reports(result, args.root, fmts, "hpc-architecture-metrics",
+                 "并行/异构计算架构评估报告")
+    return 0
 
 
 if __name__ == "__main__":

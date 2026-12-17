@@ -34,7 +34,7 @@
 - [workshop-03-智能体评估.md](workshop-03-智能体评估.md)
 - [认证草案.md](认证草案.md)
 - [facilitator-guide.md](facilitator-guide.md)
-- 公开文档：`docs/zh/能力输出/02-Skill开发指南-v2.md`、`03-插件SDK指南.md`
+- 公开文档：`docs/zh/能力输出/02-Skill开发指南-v2.md`、`03-插件SDK指南.md`、`07-用户提示词库/README.md`
 - 示例项目：`tests/mutation/projects/`、任意本地 Git 项目
 
 ## 5. 学习产出
