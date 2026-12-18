@@ -41,7 +41,7 @@ arch-quality-plugin = "arch_quality.plugin_sdk:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-arch_quality = ["skills/*.md"]
+arch_quality = ["skills/*.md", "meta_model_registry.json"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0", "build>=1.0"]
