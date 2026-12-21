@@ -1,0 +1,123 @@
+{
+  "dimension": "template",
+  "method": "Leave-One-Out Cross Validation (12-fold)",
+  "criterion": "LOOCV overall in [train_min, train_max]; PASS if ratio >= 0.75",
+  "projects": [
+    "abseil",
+    "boost-gil",
+    "boost-mpl",
+    "boost-hana",
+    "brl-cad",
+    "dealii",
+    "eigen",
+    "elmerfem",
+    "folly",
+    "freecad",
+    "openfoam",
+    "range-v3"
+  ],
+  "folds": [
+    {
+      "fold": "abseil",
+      "test_overall": 31.48,
+      "train_min": 18.06,
+      "train_max": 50.02,
+      "in_range": true,
+      "outlier_distance": 0.0
+    },
+    {
+      "fold": "boost-gil",
+      "test_overall": 25.2,
+      "train_min": 18.06,
+      "train_max": 50.02,
+      "in_range": true,
+      "outlier_distance": 0.0
+    },
+    {
+      "fold": "boost-mpl",
+      "test_overall": 40.18,
+      "train_min": 18.06,
+      "train_max": 50.02,
+      "in_range": true,
+      "outlier_distance": 0.0
+    },
+    {
+      "fold": "boost-hana",
+      "test_overall": 23.72,
+      "train_min": 18.06,
+      "train_max": 50.02,
+      "in_range": true,
+      "outlier_distance": 0.0
+    },
+    {
+      "fold": "brl-cad",
+      "test_overall": 40.03,
+      "train_min": 18.06,
+      "train_max": 50.02,
+      "in_range": true,
+      "outlier_distance": 0.0
+    },
+    {
+      "fold": "dealii",
+      "test_overall": 29.35,
+      "train_min": 18.06,
+      "train_max": 50.02,
+      "in_range": true,
+      "outlier_distance": 0.0
+    },
+    {
+      "fold": "eigen",
+      "test_overall": 18.06,
+      "train_min": 23.52,
+      "train_max": 50.02,
+      "in_range": false,
+      "outlier_distance": 5.46
+    },
+    {
+      "fold": "elmerfem",
+      "test_overall": 50.02,
+      "train_min": 18.06,
+      "train_max": 42.23,
+      "in_range": false,
+      "outlier_distance": 7.79
+    },
+    {
+      "fold": "folly",
+      "test_overall": 30.82,
+      "train_min": 18.06,
+      "train_max": 50.02,
+      "in_range": true,
+      "outlier_distance": 0.0
+    },
+    {
+      "fold": "freecad",
+      "test_overall": 39.42,
+      "train_min": 18.06,
+      "train_max": 50.02,
+      "in_range": true,
+      "outlier_distance": 0.0
+    },
+    {
+      "fold": "openfoam",
+      "test_overall": 42.23,
+      "train_min": 18.06,
+      "train_max": 50.02,
+      "in_range": true,
+      "outlier_distance": 0.0
+    },
+    {
+      "fold": "range-v3",
+      "test_overall": 23.52,
+      "train_min": 18.06,
+      "train_max": 50.02,
+      "in_range": true,
+      "outlier_distance": 0.0
+    }
+  ],
+  "summary": {
+    "total_folds": 12,
+    "in_range_count": 10,
+    "generalization_rate": "10/12",
+    "generalization_verdict": "PASS"
+  }
+}

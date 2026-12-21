@@ -1,0 +1,162 @@
+{
+  "generated": "2026-12-21",
+  "reference_dataset": {
+    "target": 9,
+    "packages": {
+      "standard": {
+        "count": 9,
+        "target": 9,
+        "samples": 9,
+        "missing_snapshots": []
+      },
+      "multilang": {
+        "count": 9,
+        "target": 9,
+        "samples": 9,
+        "missing_snapshots": []
+      },
+      "template": {
+        "count": 12,
+        "target": 9,
+        "samples": 12,
+        "missing_snapshots": []
+      },
+      "numerical": {
+        "count": 9,
+        "target": 9,
+        "samples": 9,
+        "missing_snapshots": []
+      },
+      "solver_physics": {
+        "count": 9,
+        "target": 9,
+        "samples": 9,
+        "missing_snapshots": []
+      },
+      "geometry_consistency": {
+        "count": 9,
+        "target": 9,
+        "samples": 9,
+        "missing_snapshots": []
+      },
+      "anti_corruption": {
+        "count": 9,
+        "target": 9,
+        "samples": 9,
+        "missing_snapshots": []
+      },
+      "hpc": {
+        "count": 9,
+        "target": 9,
+        "samples": 9,
+        "missing_snapshots": []
+      },
+      "fossil": {
+        "count": 9,
+        "target": 9,
+        "samples": 9,
+        "missing_snapshots": []
+      }
+    }
+  },
+  "cross_validation": {
+    "standard": {
+      "status": "present",
+      "file": "docs/zh/cross_validation_standard.json",
+      "folds": 9,
+      "passed": 7,
+      "rate": "7/9",
+      "verdict": "PASS"
+    },
+    "multilang": {
+      "status": "present",
+      "file": "docs/zh/cross_validation_multilang.json",
+      "folds": 9,
+      "passed": 7,
+      "rate": "7/9",
+      "verdict": "PASS"
+    },
+    "numerical": {
+      "status": "present",
+      "file": "docs/zh/cross_validation_numerical.json",
+      "folds": 9,
+      "passed": 8,
+      "rate": "8/9",
+      "verdict": "WARNING"
+    },
+    "solver_physics": {
+      "status": "present",
+      "file": "docs/zh/求解器和物理场模块化架构模式识别评估/cross_validation_solver_physics.json",
+      "folds": 9,
+      "passed": 7,
+      "rate": "7/9",
+      "verdict": "WARNING"
+    },
+    "geometry_consistency": {
+      "status": "present",
+      "file": "docs/zh/几何内核与科学数据结构一致性评估/cross_validation_geometry_consistency.json",
+      "folds": 9,
+      "passed": 8,
+      "rate": "8/9",
+      "verdict": "PASS"
+    },
+    "anti_corruption": {
+      "status": "present",
+      "file": "docs/zh/外部科学内核与几何内核的封装与防腐层评估/cross_validation_anti_corruption.json",
+      "folds": 9,
+      "passed": 7,
+      "rate": "7/9",
+      "verdict": "PASS"
+    },
+    "hpc": {
+      "status": "present",
+      "file": "docs/zh/并行异构计算架构评估/hpc_cross_validation.json",
+      "folds": 9,
+      "passed": 8,
+      "rate": 0.8889,
+      "verdict": "PASS"
+    },
+    "template": {
+      "status": "present",
+      "file": "docs/zh/模板元编程与编译时依赖膨胀评估/template_cross_validation.json",
+      "folds": 12,
+      "passed": 10,
+      "rate": "10/12",
+      "verdict": "PASS"
+    },
+    "fossil": {
+      "status": "present",
+      "file": "docs/zh/化石代码与技术债评估/fossil_cross_validation.json",
+      "folds": 7,
+      "passed": 5,
+      "rate": "5/7",
+      "verdict": "WARNING"
+    }
+  },
+  "wp7_corpus": {
+    "packages": {
+      "gcs": 9,
+      "acl": 9,
+      "standard": 9,
+      "multilang": 9,
+      "numerical": 9,
+      "solver_physics": 9
+    },
+    "note": "WP-7 语料：每维 9 = 5 健康 + 4 不健康；GCS/ACL 为专家标注，standard/multilang/numerical/solver 为相对排名预标注，待专家确认。"
+  },
+  "fp_baseline": {
+    "present": true,
+    "keys": [
+      "scan_date",
+      "engine_before_wp5",
+      "dealii",
+      "existing_tpl_snapshots"
+    ]
+  },
+  "gaps": [],
+  "warnings": [
+    "cross_validation:numerical verdict=WARNING (8/9)",
+    "cross_validation:solver_physics verdict=WARNING (7/9)",
+    "cross_validation:fossil verdict=WARNING (5/7)"
+  ]
+}

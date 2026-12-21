@@ -1,0 +1,88 @@
+{
+  "dimension": "fossil",
+  "method": "Leave-One-Out Cross Validation (7-fold applicable)",
+  "criterion": "LOOCV overall in [train_min, train_max]; PASS if ratio >= 0.75; N/A excluded",
+  "projects": [
+    "brl-cad",
+    "code-aster",
+    "openfoam",
+    "clone-fossil",
+    "debt-fossil",
+    "legacy-cpp-fossil",
+    "legacy-fortran-fossil"
+  ],
+  "excluded": [
+    {
+      "name": "good-project-fossil",
+      "reason": "not a fossil project (overall=None)"
+    },
+    {
+      "name": "good-project-standard",
+      "reason": "not a fossil project (overall=None)"
+    }
+  ],
+  "folds": [
+    {
+      "fold": "brl-cad",
+      "test_overall": 30.0,
+      "train_min": 54.0,
+      "train_max": 88.0,
+      "in_range": false,
+      "outlier_distance": 24.0
+    },
+    {
+      "fold": "code-aster",
+      "test_overall": 60.5,
+      "train_min": 30.0,
+      "train_max": 88.0,
+      "in_range": true,
+      "outlier_distance": 0.0
+    },
+    {
+      "fold": "openfoam",
+      "test_overall": 54.0,
+      "train_min": 30.0,
+      "train_max": 88.0,
+      "in_range": true,
+      "outlier_distance": 0.0
+    },
+    {
+      "fold": "clone-fossil",
+      "test_overall": 74.0,
+      "train_min": 30.0,
+      "train_max": 88.0,
+      "in_range": true,
+      "outlier_distance": 0.0
+    },
+    {
+      "fold": "debt-fossil",
+      "test_overall": 73.0,
+      "train_min": 30.0,
+      "train_max": 88.0,
+      "in_range": true,
+      "outlier_distance": 0.0
+    },
+    {
+      "fold": "legacy-cpp-fossil",
+      "test_overall": 78.0,
+      "train_min": 30.0,
+      "train_max": 88.0,
+      "in_range": true,
+      "outlier_distance": 0.0
+    },
+    {
+      "fold": "legacy-fortran-fossil",
+      "test_overall": 88.0,
+      "train_min": 30.0,
+      "train_max": 78.0,
+      "in_range": false,
+      "outlier_distance": 10.0
+    }
+  ],
+  "summary": {
+    "total_folds": 7,
+    "in_range_count": 5,
+    "generalization_rate": "5/7",
+    "generalization_verdict": "WARNING"
+  }
+}
