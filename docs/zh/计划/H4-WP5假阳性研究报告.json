@@ -1,0 +1,884 @@
+{
+  "generated": "2026-12-22",
+  "target_fp": 0.1,
+  "source_total": 90,
+  "annotation_status": "pending_human_review",
+  "counts": {
+    "tp": 0,
+    "fp": 0,
+    "uncertain": 0,
+    "pending": 90,
+    "invalid": 0
+  },
+  "labeled": 0,
+  "core": {
+    "total": 52,
+    "tp": 0,
+    "fp": 0,
+    "uncertain": 0,
+    "pending": 52,
+    "fp_rate": null,
+    "wilson_95ci": [
+      null,
+      null
+    ],
+    "status": "PENDING"
+  },
+  "per_rule": [
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "anti_corruption",
+      "rule": "ACL-001",
+      "core_rule": true
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "anti_corruption",
+      "rule": "ACL-002",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "anti_corruption",
+      "rule": "ACL-005",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "anti_corruption",
+      "rule": "ACL-007",
+      "core_rule": true
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "anti_corruption",
+      "rule": "ACL-012",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "fossil",
+      "rule": "FOS-001",
+      "core_rule": true
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "fossil",
+      "rule": "FOS-002",
+      "core_rule": true
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "fossil",
+      "rule": "FOS-003",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "fossil",
+      "rule": "FOS-004",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "fossil",
+      "rule": "FOS-005",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "fossil",
+      "rule": "FOS-006",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "fossil",
+      "rule": "FOS-007",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "fossil",
+      "rule": "FOS-008",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "fossil",
+      "rule": "FOS-009",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "geometry_consistency",
+      "rule": "GCS-004",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "geometry_consistency",
+      "rule": "GCS-005",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "ACL-001",
+      "core_rule": true
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "ACL-002",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "ACL-007",
+      "core_rule": true
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "MLR-003",
+      "core_rule": true
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "MLR-004",
+      "core_rule": true
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "MLR-004b",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "MLR-008",
+      "core_rule": true
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "MLR-010",
+      "core_rule": true
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "MPR-008",
+      "core_rule": true
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "MPR-012",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "NVR-003",
+      "core_rule": true
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "SAR-002",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "SAR-004",
+      "core_rule": true
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "SAR-005",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "SAR-006",
+      "core_rule": true
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "SAR-007",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "SAR-010",
+      "core_rule": true
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "SAR-012",
+      "core_rule": true
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "TPL-001",
+      "core_rule": true
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "TPL-002",
+      "core_rule": true
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "TPL-006",
+      "core_rule": true
+    },
+    {
+      "total": 7,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 7,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "TPL-010",
+      "core_rule": true
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "TPL-012",
+      "core_rule": true
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "standard",
+      "rule": "SAR-001",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "standard",
+      "rule": "SAR-002",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "standard",
+      "rule": "SAR-004",
+      "core_rule": true
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "standard",
+      "rule": "SAR-005",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "standard",
+      "rule": "SAR-006",
+      "core_rule": true
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "standard",
+      "rule": "SAR-007",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "standard",
+      "rule": "SAR-010",
+      "core_rule": true
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "template",
+      "rule": "TPL-001",
+      "core_rule": true
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "template",
+      "rule": "TPL-002",
+      "core_rule": true
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "template",
+      "rule": "TPL-003",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "template",
+      "rule": "TPL-004",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "template",
+      "rule": "TPL-006",
+      "core_rule": true
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 1,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "template",
+      "rule": "TPL-007",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "template",
+      "rule": "TPL-008",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "template",
+      "rule": "TPL-009",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "template",
+      "rule": "TPL-010",
+      "core_rule": true
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "template",
+      "rule": "TPL-011",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 2,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "template",
+      "rule": "TPL-012",
+      "core_rule": true
+    }
+  ]
+}

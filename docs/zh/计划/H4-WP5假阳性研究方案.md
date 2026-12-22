@@ -4,6 +4,14 @@
 > **日期**：2026-12-21
 > **目标**：BRL-CAD + FreeCAD 人工抽检，核心规则 **FP ≤10%**。
 
+## 0. 执行进展（2026-12-22）
+
+- 已生成样本框架：`docs/zh/计划/H4-WP5假阳性抽检样本.json/.md`（`scripts/wp5_fp_sample.py`）；
+- 共 **90** 条（核心规则 **52** 条），覆盖 BRL-CAD/FreeCAD 可用的 6 个引擎：standard 13、multilang 40、template 21、geometry 2、anti_corruption 5、fossil 9；
+- numerical / solver_physics / hpc 无 BRL-CAD/FreeCAD 适用快照，登记 not_available（不伪造样本）；
+- 标注尚未开始：`annotation_status = pending_human_review`；
+- 汇总工具：`scripts/wp5_fp_score.py`（当前 `PENDING`，不声称 FP≤10%）。
+
 ## 1. 范围
 
 ### 1.1 项目
