@@ -1,0 +1,437 @@
+{
+  "generated": "2026-12-22",
+  "engines": [
+    {
+      "engine": "standard",
+      "label": "标准架构",
+      "status": "present",
+      "file": "docs/zh/cross_validation_standard.json",
+      "folds": 9,
+      "passed": 7,
+      "rate": "7/9",
+      "verdict": "PASS",
+      "criterion": ">=7/9 in-range",
+      "method": "Leave-One-Out Cross Validation (9-fold)",
+      "outliers": [
+        {
+          "fold": "arch-quality",
+          "test_overall": 54.78,
+          "train_min": 34.96,
+          "train_max": 51.66,
+          "train_mean": null,
+          "in_range": false,
+          "distance_to_range": 3.12,
+          "tool_outlier_distance": 3.12,
+          "unexpected_rules": [],
+          "test_rules": [],
+          "test_dimensions": {},
+          "train_dimension_means": {}
+        },
+        {
+          "fold": "freecad-cam",
+          "test_overall": 34.96,
+          "train_min": 37.5,
+          "train_max": 54.78,
+          "train_mean": null,
+          "in_range": false,
+          "distance_to_range": 2.54,
+          "tool_outlier_distance": 2.54,
+          "unexpected_rules": [],
+          "test_rules": [],
+          "test_dimensions": {},
+          "train_dimension_means": {}
+        }
+      ]
+    },
+    {
+      "engine": "multilang",
+      "label": "多语言混合依赖",
+      "status": "present",
+      "file": "docs/zh/cross_validation_multilang.json",
+      "folds": 9,
+      "passed": 7,
+      "rate": "7/9",
+      "verdict": "PASS",
+      "criterion": ">=7/9 in-range",
+      "method": "Leave-One-Out Cross Validation (9-fold)",
+      "outliers": [
+        {
+          "fold": "mfem",
+          "test_overall": 82.5,
+          "train_min": 61.84,
+          "train_max": 82.2,
+          "train_mean": null,
+          "in_range": false,
+          "distance_to_range": 0.3,
+          "tool_outlier_distance": 0.3,
+          "unexpected_rules": [],
+          "test_rules": [],
+          "test_dimensions": {},
+          "train_dimension_means": {}
+        },
+        {
+          "fold": "kratos",
+          "test_overall": 61.84,
+          "train_min": 62.13,
+          "train_max": 82.5,
+          "train_mean": null,
+          "in_range": false,
+          "distance_to_range": 0.29,
+          "tool_outlier_distance": 0.29,
+          "unexpected_rules": [],
+          "test_rules": [],
+          "test_dimensions": {},
+          "train_dimension_means": {}
+        }
+      ]
+    },
+    {
+      "engine": "numerical",
+      "label": "数值精度",
+      "status": "present",
+      "file": "docs/zh/cross_validation_numerical.json",
+      "folds": 9,
+      "passed": 8,
+      "rate": "8/9",
+      "verdict": "WARNING",
+      "criterion": "strict legacy: all folds in-range only（8/9 -> WARNING）",
+      "method": "Leave-One-Out Cross Validation (5-fold)",
+      "outliers": [
+        {
+          "fold": "FEniCSx",
+          "test_overall": 46.33,
+          "train_min": 91.0,
+          "train_max": 96.0,
+          "train_mean": 93.56,
+          "in_range": false,
+          "distance_to_range": 44.67,
+          "tool_outlier_distance": 47.23,
+          "unexpected_rules": [
+            "NVR-001",
+            "NVR-005",
+            "NVR-007",
+            "NVR-012"
+          ],
+          "test_rules": [
+            "NVR-001",
+            "NVR-003",
+            "NVR-005",
+            "NVR-007",
+            "NVR-008",
+            "NVR-012"
+          ],
+          "test_dimensions": {
+            "numerical_stability": 70.0,
+            "roundoff_sensitivity": 55,
+            "mms_verification": 0.0,
+            "error_estimation": 30,
+            "regression_coverage": 100.0,
+            "numerical_debt": 33.33333333333334
+          },
+          "train_dimension_means": {
+            "numerical_stability": 100.0,
+            "roundoff_sensitivity": 70.62,
+            "mms_verification": 100.0,
+            "error_estimation": 96.25,
+            "regression_coverage": 100.0,
+            "numerical_debt": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "engine": "solver_physics",
+      "label": "求解器物理场",
+      "status": "present",
+      "file": "docs/zh/求解器和物理场模块化架构模式识别评估/cross_validation_solver_physics.json",
+      "folds": 9,
+      "passed": 7,
+      "rate": "7/9",
+      "verdict": "WARNING",
+      "criterion": "strict legacy: all folds in-range only（7/9 -> WARNING）",
+      "method": "Leave-One-Out Cross Validation (9-fold)",
+      "outliers": [
+        {
+          "fold": "sp_moose",
+          "test_overall": 70.5,
+          "train_min": 41.0,
+          "train_max": 69.25,
+          "train_mean": 56.34,
+          "in_range": false,
+          "distance_to_range": 1.25,
+          "tool_outlier_distance": 14.16,
+          "unexpected_rules": [],
+          "test_rules": [
+            "MPR-012"
+          ],
+          "test_dimensions": {
+            "boundary_integrity": 70,
+            "coupling_architecture": 50,
+            "extension_support": 100,
+            "data_transfer": 65
+          },
+          "train_dimension_means": {
+            "boundary_integrity": 58.12,
+            "coupling_architecture": 61.25,
+            "extension_support": 36.75,
+            "data_transfer": 71.25
+          }
+        },
+        {
+          "fold": "sp_openfoam",
+          "test_overall": 41.0,
+          "train_min": 50.75,
+          "train_max": 70.5,
+          "train_mean": 60.03,
+          "in_range": false,
+          "distance_to_range": 9.75,
+          "tool_outlier_distance": 19.03,
+          "unexpected_rules": [
+            "MPR-001",
+            "MPR-003"
+          ],
+          "test_rules": [
+            "MPR-001",
+            "MPR-003",
+            "MPR-008",
+            "MPR-009",
+            "MPR-012"
+          ],
+          "test_dimensions": {
+            "boundary_integrity": 50,
+            "coupling_architecture": 35,
+            "extension_support": 20,
+            "data_transfer": 65
+          },
+          "train_dimension_means": {
+            "boundary_integrity": 60.62,
+            "coupling_architecture": 63.12,
+            "extension_support": 46.75,
+            "data_transfer": 71.25
+          }
+        }
+      ]
+    },
+    {
+      "engine": "geometry_consistency",
+      "label": "几何一致性",
+      "status": "present",
+      "file": "docs/zh/几何内核与科学数据结构一致性评估/cross_validation_geometry_consistency.json",
+      "folds": 9,
+      "passed": 8,
+      "rate": "8/9",
+      "verdict": "PASS",
+      "criterion": ">=7/9 in-range",
+      "method": "Leave-One-Out Cross Validation (9-fold)",
+      "outliers": [
+        {
+          "fold": "gcs_synth_unhealthy",
+          "test_overall": 63.5,
+          "train_min": 64.0,
+          "train_max": 84.0,
+          "train_mean": 74.38,
+          "in_range": false,
+          "distance_to_range": 0.5,
+          "tool_outlier_distance": 10.88,
+          "unexpected_rules": [],
+          "test_rules": [],
+          "test_dimensions": {
+            "geometry_kernel_consistency": 70,
+            "precision_unit_consistency": 100,
+            "scidata_organization": 60,
+            "data_access_norm": 30
+          },
+          "train_dimension_means": {
+            "geometry_kernel_consistency": 71.88,
+            "precision_unit_consistency": 50.0,
+            "scidata_organization": 95.0,
+            "data_access_norm": 76.25
+          }
+        }
+      ]
+    },
+    {
+      "engine": "anti_corruption",
+      "label": "外部内核防腐",
+      "status": "present",
+      "file": "docs/zh/外部科学内核与几何内核的封装与防腐层评估/cross_validation_anti_corruption.json",
+      "folds": 9,
+      "passed": 7,
+      "rate": "7/9",
+      "verdict": "PASS",
+      "criterion": ">=7/9 in-range",
+      "method": "Leave-One-Out Cross Validation (9-fold)",
+      "outliers": [
+        {
+          "fold": "acl_gmsh",
+          "test_overall": 24.0,
+          "train_min": 35.0,
+          "train_max": 87.5,
+          "train_mean": 45.75,
+          "in_range": false,
+          "distance_to_range": 11.0,
+          "tool_outlier_distance": 21.75,
+          "unexpected_rules": [],
+          "test_rules": [],
+          "test_dimensions": {
+            "external_access": 30,
+            "wrapper_coverage": 50,
+            "data_exchange": 0,
+            "fidelity": 30
+          },
+          "train_dimension_means": {
+            "external_access": 51.25,
+            "wrapper_coverage": 37.5,
+            "data_exchange": 48.12,
+            "fidelity": 41.25
+          }
+        },
+        {
+          "fold": "acl_synth_healthy",
+          "test_overall": 87.5,
+          "train_min": 24.0,
+          "train_max": 47.5,
+          "train_mean": 37.81,
+          "in_range": false,
+          "distance_to_range": 40.0,
+          "tool_outlier_distance": 49.69,
+          "unexpected_rules": [],
+          "test_rules": [],
+          "test_dimensions": {
+            "external_access": 100,
+            "wrapper_coverage": 50,
+            "data_exchange": 100,
+            "fidelity": 80
+          },
+          "train_dimension_means": {
+            "external_access": 42.5,
+            "wrapper_coverage": 37.5,
+            "data_exchange": 35.62,
+            "fidelity": 35.0
+          }
+        }
+      ]
+    },
+    {
+      "engine": "hpc",
+      "label": "并行异构计算",
+      "status": "present",
+      "file": "docs/zh/并行异构计算架构评估/hpc_cross_validation.json",
+      "folds": 9,
+      "passed": 8,
+      "rate": 0.8889,
+      "verdict": "PASS",
+      "criterion": ">=7/9 in-range (threshold=7)",
+      "method": "LOOCV",
+      "outliers": [
+        {
+          "fold": "unhealthy_bad_project",
+          "test_overall": 58.5,
+          "train_min": 62.0,
+          "train_max": 100.0,
+          "train_mean": null,
+          "in_range": false,
+          "distance_to_range": 3.5,
+          "tool_outlier_distance": null,
+          "unexpected_rules": [],
+          "test_rules": [],
+          "test_dimensions": {},
+          "train_dimension_means": {}
+        }
+      ]
+    },
+    {
+      "engine": "template",
+      "label": "模板元编程",
+      "status": "present",
+      "file": "docs/zh/模板元编程与编译时依赖膨胀评估/template_cross_validation.json",
+      "folds": 12,
+      "passed": 10,
+      "rate": "10/12",
+      "verdict": "PASS",
+      "criterion": "ratio >= 0.75 (12 folds -> >=9)",
+      "method": "Leave-One-Out Cross Validation (12-fold)",
+      "outliers": [
+        {
+          "fold": "eigen",
+          "test_overall": 18.06,
+          "train_min": 23.52,
+          "train_max": 50.02,
+          "train_mean": null,
+          "in_range": false,
+          "distance_to_range": 5.46,
+          "tool_outlier_distance": 5.46,
+          "unexpected_rules": [],
+          "test_rules": [],
+          "test_dimensions": {},
+          "train_dimension_means": {}
+        },
+        {
+          "fold": "elmerfem",
+          "test_overall": 50.02,
+          "train_min": 18.06,
+          "train_max": 42.23,
+          "train_mean": null,
+          "in_range": false,
+          "distance_to_range": 7.79,
+          "tool_outlier_distance": 7.79,
+          "unexpected_rules": [],
+          "test_rules": [],
+          "test_dimensions": {},
+          "train_dimension_means": {}
+        }
+      ]
+    },
+    {
+      "engine": "fossil",
+      "label": "化石代码",
+      "status": "present",
+      "file": "docs/zh/化石代码与技术债评估/fossil_cross_validation.json",
+      "folds": 9,
+      "passed": 7,
+      "rate": "7/9",
+      "verdict": "PASS",
+      "criterion": "ratio >= 0.75 (9 applicable -> >=7)",
+      "method": "Leave-One-Out Cross Validation (9-fold applicable)",
+      "outliers": [
+        {
+          "fold": "brl-cad",
+          "test_overall": 30.0,
+          "train_min": 54.0,
+          "train_max": 94.0,
+          "train_mean": null,
+          "in_range": false,
+          "distance_to_range": 24.0,
+          "tool_outlier_distance": 24.0,
+          "unexpected_rules": [],
+          "test_rules": [],
+          "test_dimensions": {},
+          "train_dimension_means": {}
+        },
+        {
+          "fold": "legacy-c-kr-fossil",
+          "test_overall": 94.0,
+          "train_min": 30.0,
+          "train_max": 88.0,
+          "train_mean": null,
+          "in_range": false,
+          "distance_to_range": 6.0,
+          "tool_outlier_distance": 6.0,
+          "unexpected_rules": [],
+          "test_rules": [],
+          "test_dimensions": {},
+          "train_dimension_means": {}
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "numerical: WARNING (8/9)",
+    "solver_physics: WARNING (7/9)"
+  ],
+  "notes": [
+    "outlier_distance（工具字段）对 numerical/solver 实际是训练均值距离，不是到训练区间的距离；本报告另给 distance_to_range。",
+    "numerical/solver 使用 legacy 严格口径（仅 9/9 才 PASS）；其余多数引擎使用 >=7/9 或比例 >=0.75 口径。",
+    "不修改引擎分数/阈值；仅分析与登记动作。"
+  ]
+}

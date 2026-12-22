@@ -61,6 +61,7 @@
 ### 5.2 交叉验证规模化
 - 已补齐 template/fossil LOOCV 脚本与结果；
 - 对 WARNING 项（numerical 8/9、solver 7/9）做误差分析；
+  - 2026-12-22 已完成：`scripts/wp5_warning_analysis.py` → `H4-WP5交叉验证WARNING分析.json/.md`；确认 numerical 离群 FEniCSx 46.33、solver 离群 sp_moose 70.5 / sp_openfoam 41.0；同时发现 numerical/solver legacy 9/9 严格口径与其他引擎 >=7/9 不一致；
 - 对不适用样本（fossil 阴性样本）显式排除并记录；
 - 验收：9 引擎全部有 LOOCV JSON/MD；每个 WARNING 有原因与动作（校准/样本/说明）。
 
