@@ -3,6 +3,18 @@
 > 发布号：ARCHQ-2027.1
 > 维护：arch-quality
 
+## [0.3] - 2026-12-21
+
+### Added
+- H4 WP-5.1 fossil 阳性参考样本：`legacy_c_kr_fossil`、`dead_branch_fossil`
+- `reference_dataset.json` fossil 计数 9 → 11（9 适用 + 2 阴性）
+
+### Changed
+- template/fossil LOOCV 纳入参考数据验证：template 10/12 PASS、fossil 7/9 PASS
+
+### Pending
+- numerical 8/9、solver 7/9 LOOCV WARNING 分析
+
 ## [0.2] - 2026-12-07
 
 ### Added

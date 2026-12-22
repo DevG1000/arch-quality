@@ -52,9 +52,9 @@
         "missing_snapshots": []
       },
       "fossil": {
-        "count": 9,
+        "count": 11,
         "target": 9,
-        "samples": 9,
+        "samples": 11,
         "missing_snapshots": []
       }
     }
@@ -127,10 +127,10 @@
     "fossil": {
       "status": "present",
       "file": "docs/zh/化石代码与技术债评估/fossil_cross_validation.json",
-      "folds": 7,
-      "passed": 5,
-      "rate": "5/7",
-      "verdict": "WARNING"
+      "folds": 9,
+      "passed": 7,
+      "rate": "7/9",
+      "verdict": "PASS"
     }
   },
   "wp7_corpus": {
@@ -156,7 +156,6 @@
   "gaps": [],
   "warnings": [
     "cross_validation:numerical verdict=WARNING (8/9)",
-    "cross_validation:solver_physics verdict=WARNING (7/9)",
-    "cross_validation:fossil verdict=WARNING (5/7)"
+    "cross_validation:solver_physics verdict=WARNING (7/9)"
   ]
 }

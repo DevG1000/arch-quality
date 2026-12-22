@@ -24,6 +24,8 @@ PROJECTS = {
     "legacy-cpp-fossil": "fossil_legacy_cpp_fossil",
     "legacy-fortran-fossil": "fossil_legacy_fortran_fossil",
     "good-project-standard": "fossil_good_project_standard",
+    "legacy-c-kr-fossil": "fossil_legacy_c_kr_fossil",
+    "dead-branch-fossil": "fossil_dead_branch_fossil",
 }
 
 

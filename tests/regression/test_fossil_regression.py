@@ -23,6 +23,8 @@ PROJECTS = {
     "legacy_cpp_fossil": {"path": PROJECTS_DIR / "legacy_cpp_fossil", "is_fossil": True},
     "clone_fossil": {"path": PROJECTS_DIR / "clone_fossil", "is_fossil": True},
     "debt_fossil": {"path": PROJECTS_DIR / "debt_fossil", "is_fossil": True},
+    "legacy_c_kr_fossil": {"path": PROJECTS_DIR / "legacy_c_kr_fossil", "is_fossil": True},
+    "dead_branch_fossil": {"path": PROJECTS_DIR / "dead_branch_fossil", "is_fossil": True},
 }
 
 DIMS = ["legacy", "dead", "clone", "debt"]

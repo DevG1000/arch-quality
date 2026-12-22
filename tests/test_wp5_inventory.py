@@ -36,7 +36,8 @@ class TestWP5Inventory(unittest.TestCase):
             for engine, info in cv.items():
                 self.assertEqual(info["status"], "present", engine)
             self.assertEqual(data["gaps"], [])
-            self.assertTrue(any("fossil" in w for w in data.get("warnings", [])))
+            self.assertFalse(any("fossil" in w for w in data.get("warnings", [])))
+            self.assertTrue(any("numerical" in w for w in data.get("warnings", [])))
 
     def test_template_and_fossil_cross_validation_files(self):
         tpl = json.loads((ROOT / "docs" / "zh" / "模板元编程与编译时依赖膨胀评估" /
@@ -45,9 +46,9 @@ class TestWP5Inventory(unittest.TestCase):
         self.assertEqual(tpl["summary"]["generalization_verdict"], "PASS")
         fos = json.loads((ROOT / "docs" / "zh" / "化石代码与技术债评估" /
                           "fossil_cross_validation.json").read_text(encoding="utf-8-sig"))
-        self.assertEqual(fos["summary"]["total_folds"], 7)
+        self.assertEqual(fos["summary"]["total_folds"], 9)
         self.assertEqual(len(fos.get("excluded", [])), 2)
-        self.assertEqual(fos["summary"]["generalization_verdict"], "WARNING")
+        self.assertEqual(fos["summary"]["generalization_verdict"], "PASS")
 
 
 if __name__ == "__main__":

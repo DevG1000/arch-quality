@@ -10,7 +10,7 @@
 | 引擎包 | 样本数 | 目标 | 快照缺失 |
 |--------|-----:|-----:|---------:|
 | anti_corruption | 9 | 9 | 0 |
-| fossil | 9 | 9 | 0 |
+| fossil | 11 | 9 | 0 |
 | geometry_consistency | 9 | 9 | 0 |
 | hpc | 9 | 9 | 0 |
 | multilang | 9 | 9 | 0 |
@@ -31,7 +31,7 @@
 | anti_corruption | present | 9 | 7 | 7/9 | PASS |
 | hpc | present | 9 | 8 | 0.8889 | PASS |
 | template | present | 12 | 10 | 10/12 | PASS |
-| fossil | present | 7 | 5 | 5/7 | WARNING |
+| fossil | present | 9 | 7 | 7/9 | PASS |
 
 ## 3. WP-7 语料清单
 
@@ -58,4 +58,3 @@
 
 - cross_validation:numerical verdict=WARNING (8/9)
 - cross_validation:solver_physics verdict=WARNING (7/9)
-- cross_validation:fossil verdict=WARNING (5/7)

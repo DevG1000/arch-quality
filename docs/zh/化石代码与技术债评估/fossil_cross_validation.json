@@ -1,6 +1,6 @@
 {
   "dimension": "fossil",
-  "method": "Leave-One-Out Cross Validation (7-fold applicable)",
+  "method": "Leave-One-Out Cross Validation (9-fold applicable)",
   "criterion": "LOOCV overall in [train_min, train_max]; PASS if ratio >= 0.75; N/A excluded",
   "projects": [
     "brl-cad",
@@ -9,7 +9,9 @@
     "clone-fossil",
     "debt-fossil",
     "legacy-cpp-fossil",
-    "legacy-fortran-fossil"
+    "legacy-fortran-fossil",
+    "legacy-c-kr-fossil",
+    "dead-branch-fossil"
   ],
   "excluded": [
     {
@@ -26,7 +28,7 @@
       "fold": "brl-cad",
       "test_overall": 30.0,
       "train_min": 54.0,
-      "train_max": 88.0,
+      "train_max": 94.0,
       "in_range": false,
       "outlier_distance": 24.0
     },
@@ -34,7 +36,7 @@
       "fold": "code-aster",
       "test_overall": 60.5,
       "train_min": 30.0,
-      "train_max": 88.0,
+      "train_max": 94.0,
       "in_range": true,
       "outlier_distance": 0.0
     },
@@ -42,7 +44,7 @@
       "fold": "openfoam",
       "test_overall": 54.0,
       "train_min": 30.0,
-      "train_max": 88.0,
+      "train_max": 94.0,
       "in_range": true,
       "outlier_distance": 0.0
     },
@@ -50,7 +52,7 @@
       "fold": "clone-fossil",
       "test_overall": 74.0,
       "train_min": 30.0,
-      "train_max": 88.0,
+      "train_max": 94.0,
       "in_range": true,
       "outlier_distance": 0.0
     },
@@ -58,7 +60,7 @@
       "fold": "debt-fossil",
       "test_overall": 73.0,
       "train_min": 30.0,
-      "train_max": 88.0,
+      "train_max": 94.0,
       "in_range": true,
       "outlier_distance": 0.0
     },
@@ -66,7 +68,7 @@
       "fold": "legacy-cpp-fossil",
       "test_overall": 78.0,
       "train_min": 30.0,
-      "train_max": 88.0,
+      "train_max": 94.0,
       "in_range": true,
       "outlier_distance": 0.0
     },
@@ -74,15 +76,31 @@
       "fold": "legacy-fortran-fossil",
       "test_overall": 88.0,
       "train_min": 30.0,
-      "train_max": 78.0,
+      "train_max": 94.0,
+      "in_range": true,
+      "outlier_distance": 0.0
+    },
+    {
+      "fold": "legacy-c-kr-fossil",
+      "test_overall": 94.0,
+      "train_min": 30.0,
+      "train_max": 88.0,
       "in_range": false,
-      "outlier_distance": 10.0
+      "outlier_distance": 6.0
+    },
+    {
+      "fold": "dead-branch-fossil",
+      "test_overall": 82.0,
+      "train_min": 30.0,
+      "train_max": 94.0,
+      "in_range": true,
+      "outlier_distance": 0.0
     }
   ],
   "summary": {
-    "total_folds": 7,
-    "in_range_count": 5,
-    "generalization_rate": "5/7",
-    "generalization_verdict": "WARNING"
+    "total_folds": 9,
+    "in_range_count": 7,
+    "generalization_rate": "7/9",
+    "generalization_verdict": "PASS"
   }
 }

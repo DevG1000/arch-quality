@@ -3,7 +3,7 @@
 > **版本**：1.0
 > **日期**：2026-12-21
 > **状态**：进行中（WP-5 启动）
-> **依据**：`docs/zh/计划/H4生态化执行计划v1.md`（v3.7）
+> **依据**：`docs/zh/计划/H4生态化执行计划v1.md`（v3.8）
 > **KPI**：KPI4 质量 — 核心规则 FP ≤10%；评分–人工一致性系数达标；样本扩容；效度报告。
 
 ## 1. 目标
@@ -39,7 +39,7 @@
 | anti_corruption | 9 | 7/9 | PASS |
 | hpc | 9 | 8/9 | PASS |
 | template | 12 | 10/12 | PASS（本轮新增） |
-| fossil | 7* | 5/7 | WARNING（本轮新增） |
+| fossil | 9* | 7/9 | PASS（新增样本后） |
 
 \* fossil 语料含 2 个 `is_fossil=False` 阴性样本（`overall=None`），LOOCV 仅对适用样本计算，排除项记录在 `fossil_cross_validation.json`。
 
@@ -53,13 +53,14 @@
 ### 5.1 参考样本扩容
 - 保持 9 包每包 ≥9 样本；
 - 对 **template / fossil / numerical / solver** 等薄弱或高风险引擎优先补充真实/合成样本；
+  - 2026-12-21：fossil 新增 `legacy_c_kr_fossil`、`dead_branch_fossil`，11 样本（9 适用 + 2 阴性）；
 - 每个新增样本记录：`project/ref/checksum/dir/snapshot/expected`；
 - 更新 `reference_dataset.json`，确保快照存在且可复现；
 - 验收：`wp5_inventory.py` gaps=0。
 
 ### 5.2 交叉验证规模化
 - 已补齐 template/fossil LOOCV 脚本与结果；
-- 对 WARNING 项（numerical 8/9、solver 7/9、fossil 5/7）做误差分析；
+- 对 WARNING 项（numerical 8/9、solver 7/9）做误差分析；
 - 对不适用样本（fossil 阴性样本）显式排除并记录；
 - 验收：9 引擎全部有 LOOCV JSON/MD；每个 WARNING 有原因与动作（校准/样本/说明）。
 
@@ -109,6 +110,6 @@
 |------|------|
 | 人工抽检工作量大 | 分层抽样（规则×项目），先抽核心规则；固定随机种子可复现 |
 | 真实项目构建/扫描耗时 | 优先使用快照/已生成报告；增量扫描用 `--scan` 仅必要时 |
-| fossil 适用样本少（7/9） | 保留阴性排除记录；必要时补合成化石样本到 ≥9 适用 |
+| fossil 适用样本少 | 已补 2 个阳性合成样本，达到 9 适用；保留阴性排除记录 |
 | FP 超 10% | 阈值校准/降级 candidate/KNOWN_HOLE 登记，不掩盖 |
 | 一致性系数不达标 | 按维度分析原因，区分规则误报与人工评分主观性 |

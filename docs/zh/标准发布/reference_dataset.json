@@ -1,6 +1,6 @@
 {
   "release": "ARCHQ-2027.1",
-  "generated": "2026-12-07",
+  "generated": "2026-12-21",
   "target_per_dimension": 9,
   "packages": {
     "standard": {
@@ -1220,9 +1220,37 @@
             "overall": null,
             "is_fossil": false
           }
+        },
+        {
+          "id": "fossil/legacy_c_kr_fossil",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/mutation/projects/legacy_c_kr_fossil",
+          "snapshot": "tests/regression/snapshots/fossil_legacy_c_kr_fossil.json",
+          "expected": {
+            "overall": 94.0,
+            "is_fossil": true
+          }
+        },
+        {
+          "id": "fossil/dead_branch_fossil",
+          "kind": "synthetic",
+          "project": null,
+          "repo": null,
+          "ref": null,
+          "checksum": null,
+          "dir": "tests/mutation/projects/dead_branch_fossil",
+          "snapshot": "tests/regression/snapshots/fossil_dead_branch_fossil.json",
+          "expected": {
+            "overall": 82.0,
+            "is_fossil": true
+          }
         }
       ],
-      "count": 9
+      "count": 11
     }
   },
   "gaps": {}

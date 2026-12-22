@@ -1,0 +1,43 @@
+{
+  "is_fossil": true,
+  "overall": 94.0,
+  "applicability_set": [
+    "clone",
+    "dead",
+    "debt",
+    "legacy"
+  ],
+  "score_scope": "project",
+  "gate_status": "PASS",
+  "dimensions": {
+    "clone": {
+      "score": 100,
+      "applicable": true
+    },
+    "dead": {
+      "score": 100,
+      "applicable": true
+    },
+    "debt": {
+      "score": 100,
+      "applicable": true
+    },
+    "legacy": {
+      "score": 80,
+      "applicable": true
+    }
+  },
+  "violations": [
+    {
+      "rule": "FOS-003",
+      "count": 1,
+      "output_level": "WARNING",
+      "candidate": true,
+      "confirmed": false
+    }
+  ],
+  "version_info": {
+    "guide_version": "0.3",
+    "skill_version": "1.0"
+  }
+}
