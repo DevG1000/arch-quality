@@ -67,8 +67,8 @@
 
 ### 5.3 假阳性研究（核心）
 - 样本：BRL-CAD + FreeCAD；
-  - 2026-12-22 已生成 90 条抽检样本（核心 52 条），`scripts/wp5_fp_sample.py`；`scripts/wp5_fp_score.py`；
-  - 待人工标注：90 条（当前 `PENDING`）；numerical/solver_physics/hpc 无适用快照，登记 not_available；
+  - 2026-12-22 修正样本框架：按 rule 前缀归属引擎，115 条（核心 35）；raw 中 SAR/TPL/NVR/MPR/GCS/ACL/MLR 已正确归属；hpc N/A；
+  - AI 辅助初筛已完成 115/115，核心 FP 14/32=43.75% FAIL；需人工确认并按 `H4-WP5假阳性校准记录.md` 校准；
 - 方法：见 `H4-WP5假阳性研究方案.md`；
 - 输出：
   - `H4-WP5假阳性研究报告.md`

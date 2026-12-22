@@ -1,37 +1,41 @@
-# H4 WP-5.3 假阳性抽检样本清单
+﻿# H4 WP-5.3 假阳性抽检样本清单
 
 > 生成日期：2026-12-22
 > 脚本：`scripts/wp5_fp_sample.py`
 > 种子：20261222；每 project×engine 上限：20
 > 核心规则定义：severity=HIGH 或 output_level=ERROR 或 confirmed=true
-> 目标：核心规则 FP <= 10%；标注状态：pending_human_review
+> 目标：核心规则 FP <= 10%；标注状态：ai_first_pass_pending_human_confirmation（AI 辅助初筛，待人工确认）
+> 来源：h3_pre_norm 综合原始报告（2026-10-21）按 rule 前缀归属引擎；标准/模板/数值/求解器/几何/防腐均来自该报告；fossil 来自 BRL-CAD 回归快照。
 
 ## 1. 样本汇总
 
-- 总样本：90
-- 核心规则样本：52
-- 按项目：{"BRL-CAD": 46, "FreeCAD": 44}
-- 按引擎：{"fossil": 9, "multilang": 40, "standard": 13, "template": 21, "anti_corruption": 5, "geometry_consistency": 2}
+- 总样本：115
+- 核心规则样本：35
+- 按项目：{"BRL-CAD": 57, "FreeCAD": 58}
+- 按引擎：{"fossil": 9, "multilang": 40, "numerical": 2, "solver_physics": 4, "standard": 15, "template": 38, "anti_corruption": 5, "geometry_consistency": 2}
 
 ## 2. 来源可用性
 
-| 项目 | 引擎 | 状态 | 原始条目 | 说明 |
-|------|------|------|--------:|------|
-| BRL-CAD | standard | present | 6 |  |
-| FreeCAD | standard | present | 7 |  |
-| BRL-CAD | multilang | present | 202 |  |
-| FreeCAD | multilang | present | 95 |  |
-| BRL-CAD | template | present | 11 |  |
-| FreeCAD | template | present | 10 |  |
-| FreeCAD | geometry_consistency | present | 2 |  |
-| FreeCAD | anti_corruption | present | 5 |  |
-| BRL-CAD | fossil | present | 9 |  |
-| BRL-CAD | numerical | not_available | - | BRL-CAD/FreeCAD 无该引擎参考报告；按 N/A 处理或后续补抽样 |
-| BRL-CAD | solver_physics | not_available | - | BRL-CAD/FreeCAD 无该引擎参考报告；按 N/A 处理或后续补抽样 |
-| BRL-CAD | hpc | not_available | - | BRL-CAD/FreeCAD 无该引擎参考报告；按 N/A 处理或后续补抽样 |
-| FreeCAD | numerical | not_available | - | BRL-CAD/FreeCAD 无该引擎参考报告；按 N/A 处理或后续补抽样 |
-| FreeCAD | solver_physics | not_available | - | BRL-CAD/FreeCAD 无该引擎参考报告；按 N/A 处理或后续补抽样 |
-| FreeCAD | hpc | not_available | - | BRL-CAD/FreeCAD 无该引擎参考报告；按 N/A 处理或后续补抽样 |
+| 项目 | 引擎 | 状态 | 原始条目 | 说明/来源 |
+|------|------|------|--------:|-----------|
+| BRL-CAD | standard | present | 7 | docs/zh/计划/baseline_data/h3_pre_norm_brl_cad.json |
+| BRL-CAD | multilang | present | 174 | docs/zh/计划/baseline_data/h3_pre_norm_brl_cad.json |
+| BRL-CAD | template | present | 18 | docs/zh/计划/baseline_data/h3_pre_norm_brl_cad.json |
+| BRL-CAD | numerical | present | 1 | docs/zh/计划/baseline_data/h3_pre_norm_brl_cad.json |
+| BRL-CAD | solver_physics | present | 2 | docs/zh/计划/baseline_data/h3_pre_norm_brl_cad.json |
+| BRL-CAD | geometry_consistency | not_available | 0 | 该项目的综合原始报告/快照未产出此引擎违规（按 N/A 处理） |
+| BRL-CAD | anti_corruption | not_available | 0 | 该项目的综合原始报告/快照未产出此引擎违规（按 N/A 处理） |
+| BRL-CAD | hpc | not_available | 0 | 该项目的综合原始报告/快照未产出此引擎违规（按 N/A 处理） |
+| BRL-CAD | fossil | present | 9 | tests/regression/snapshots/fossil_brl_cad.json |
+| FreeCAD | standard | present | 8 | docs/zh/计划/baseline_data/h3_pre_norm_freecad_src.json |
+| FreeCAD | multilang | present | 28 | docs/zh/计划/baseline_data/h3_pre_norm_freecad_src.json |
+| FreeCAD | template | present | 49 | docs/zh/计划/baseline_data/h3_pre_norm_freecad_src.json |
+| FreeCAD | numerical | present | 1 | docs/zh/计划/baseline_data/h3_pre_norm_freecad_src.json |
+| FreeCAD | solver_physics | present | 2 | docs/zh/计划/baseline_data/h3_pre_norm_freecad_src.json |
+| FreeCAD | geometry_consistency | present | 2 | docs/zh/计划/baseline_data/h3_pre_norm_freecad_src.json |
+| FreeCAD | anti_corruption | present | 5 | docs/zh/计划/baseline_data/h3_pre_norm_freecad_src.json |
+| FreeCAD | hpc | not_available | 0 | 该项目的综合原始报告/快照未产出此引擎违规（按 N/A 处理） |
+| FreeCAD | fossil | not_available | 0 | 该项目的综合原始报告/快照未产出此引擎违规（按 N/A 处理） |
 
 ## 3. 样本列表（按引擎/规则）
 
@@ -39,7 +43,7 @@
 
 | sample_id | 规则 | 项目 | 级别 | 数量 | 核心 | 单位 |
 |-----------|------|------|------|-----:|:---:|------|
-| FreeCAD/anti_corruption/ACL-001/01 | ACL-001 | FreeCAD | HIGH/ERROR | 3422 | Y | rule_project |
+| FreeCAD/anti_corruption/ACL-001/01 | ACL-001 | FreeCAD | HIGH/ERROR | 3153 | Y | rule_project |
 | FreeCAD/anti_corruption/ACL-002/02 | ACL-002 | FreeCAD | LOW/INFO | 16 | N | rule_project |
 | FreeCAD/anti_corruption/ACL-005/03 | ACL-005 | FreeCAD | MEDIUM/WARNING | 217 | N | rule_project |
 | FreeCAD/anti_corruption/ACL-007/04 | ACL-007 | FreeCAD | HIGH/ERROR | 3759 | Y | rule_project |
@@ -64,54 +68,70 @@
 | sample_id | 规则 | 项目 | 级别 | 数量 | 核心 | 单位 |
 |-----------|------|------|------|-----:|:---:|------|
 | FreeCAD/geometry_consistency/GCS-004/01 | GCS-004 | FreeCAD | MEDIUM/WARNING | 11 | N | rule_project |
-| FreeCAD/geometry_consistency/GCS-005/02 | GCS-005 | FreeCAD | LOW/INFO | 981 | N | rule_project |
+| FreeCAD/geometry_consistency/GCS-005/02 | GCS-005 | FreeCAD | LOW/INFO | 914 | N | rule_project |
 
 ### multilang（40）
 
 | sample_id | 规则 | 项目 | 级别 | 数量 | 核心 | 单位 |
 |-----------|------|------|------|-----:|:---:|------|
-| BRL-CAD/multilang/MPR-008/01 | MPR-008 | BRL-CAD | MEDIUM/ERROR | 1 | Y | violation_detail |
-| BRL-CAD/multilang/NVR-003/02 | NVR-003 | BRL-CAD | HIGH/WARNING | 187 | Y | violation_detail |
-| BRL-CAD/multilang/SAR-004/03 | SAR-004 | BRL-CAD | HIGH/WARNING | 1 | Y | violation_detail |
-| BRL-CAD/multilang/SAR-006/04 | SAR-006 | BRL-CAD | HIGH/WARNING | 70 | Y | violation_detail |
-| BRL-CAD/multilang/SAR-010/05 | SAR-010 | BRL-CAD | HIGH/WARNING | 1 | Y | violation_detail |
-| BRL-CAD/multilang/SAR-012/06 | SAR-012 | BRL-CAD | HIGH/ERROR | 1 | Y | violation_detail |
-| BRL-CAD/multilang/TPL-001/07 | TPL-001 | BRL-CAD | HIGH/WARNING | 256 | Y | violation_detail |
-| BRL-CAD/multilang/TPL-002/08 | TPL-002 | BRL-CAD | HIGH/WARNING | 51 | Y | violation_detail |
-| BRL-CAD/multilang/TPL-006/09 | TPL-006 | BRL-CAD | HIGH/WARNING | 567 | Y | violation_detail |
-| BRL-CAD/multilang/TPL-010/10 | TPL-010 | BRL-CAD | HIGH/ERROR | 1 | Y | violation_detail |
-| BRL-CAD/multilang/TPL-012/11 | TPL-012 | BRL-CAD | HIGH/ERROR | 12 | Y | violation_detail |
-| BRL-CAD/multilang/TPL-010/12 | TPL-010 | BRL-CAD | HIGH/ERROR | 1 | Y | violation_detail |
-| BRL-CAD/multilang/TPL-010/13 | TPL-010 | BRL-CAD | HIGH/ERROR | 1 | Y | violation_detail |
-| BRL-CAD/multilang/TPL-010/14 | TPL-010 | BRL-CAD | HIGH/ERROR | 1 | Y | violation_detail |
-| BRL-CAD/multilang/MLR-004b/15 | MLR-004b | BRL-CAD | MEDIUM/WARNING | 117 | N | violation_detail |
-| BRL-CAD/multilang/MLR-010/16 | MLR-010 | BRL-CAD | MEDIUM/WARNING | 2 | N | violation_detail |
-| BRL-CAD/multilang/MPR-012/17 | MPR-012 | BRL-CAD | LOW/INFO | 13 | N | violation_detail |
-| BRL-CAD/multilang/SAR-002/18 | SAR-002 | BRL-CAD | MEDIUM/WARNING | 1 | N | violation_detail |
-| BRL-CAD/multilang/SAR-005/19 | SAR-005 | BRL-CAD | MEDIUM/WARNING | 1 | N | violation_detail |
-| BRL-CAD/multilang/SAR-007/20 | SAR-007 | BRL-CAD | MEDIUM/WARNING | 83 | N | violation_detail |
-| FreeCAD/multilang/ACL-001/01 | ACL-001 | FreeCAD | HIGH/ERROR | 3153 | Y | violation_detail |
-| FreeCAD/multilang/ACL-007/02 | ACL-007 | FreeCAD | HIGH/ERROR | 3759 | Y | violation_detail |
-| FreeCAD/multilang/MLR-003/03 | MLR-003 | FreeCAD | HIGH/WARNING | 1 | Y | violation_detail |
-| FreeCAD/multilang/MLR-004/04 | MLR-004 | FreeCAD | HIGH/WARNING | 1 | Y | violation_detail |
-| FreeCAD/multilang/MLR-008/05 | MLR-008 | FreeCAD | HIGH/WARNING | 1 | Y | violation_detail |
-| FreeCAD/multilang/MLR-010/06 | MLR-010 | FreeCAD | HIGH/WARNING | 6 | Y | violation_detail |
-| FreeCAD/multilang/NVR-003/07 | NVR-003 | FreeCAD | HIGH/WARNING | 99 | Y | violation_detail |
-| FreeCAD/multilang/SAR-004/08 | SAR-004 | FreeCAD | HIGH/WARNING | 1 | Y | violation_detail |
-| FreeCAD/multilang/SAR-006/09 | SAR-006 | FreeCAD | HIGH/WARNING | 446 | Y | violation_detail |
-| FreeCAD/multilang/SAR-010/10 | SAR-010 | FreeCAD | HIGH/WARNING | 1 | Y | violation_detail |
-| FreeCAD/multilang/SAR-012/11 | SAR-012 | FreeCAD | HIGH/ERROR | 1 | Y | violation_detail |
-| FreeCAD/multilang/TPL-001/12 | TPL-001 | FreeCAD | HIGH/WARNING | 438 | Y | violation_detail |
-| FreeCAD/multilang/TPL-002/13 | TPL-002 | FreeCAD | HIGH/WARNING | 306 | Y | violation_detail |
-| FreeCAD/multilang/TPL-006/14 | TPL-006 | FreeCAD | HIGH/WARNING | 888 | Y | violation_detail |
-| FreeCAD/multilang/TPL-010/15 | TPL-010 | FreeCAD | HIGH/ERROR | 1 | Y | violation_detail |
-| FreeCAD/multilang/MLR-003/16 | MLR-003 | FreeCAD | HIGH/WARNING | 20 | Y | violation_detail |
-| FreeCAD/multilang/MLR-004/17 | MLR-004 | FreeCAD | HIGH/WARNING | 1 | Y | violation_detail |
-| FreeCAD/multilang/TPL-010/18 | TPL-010 | FreeCAD | HIGH/ERROR | 1 | Y | violation_detail |
-| FreeCAD/multilang/TPL-010/19 | TPL-010 | FreeCAD | HIGH/ERROR | 1 | Y | violation_detail |
-| FreeCAD/multilang/ACL-002/20 | ACL-002 | FreeCAD | LOW/INFO | 16 | N | violation_detail |
+| BRL-CAD/multilang/MLR-004b/01 | MLR-004b | BRL-CAD | MEDIUM/WARNING | 23 | N | violation_detail |
+| BRL-CAD/multilang/MLR-010/02 | MLR-010 | BRL-CAD | MEDIUM/WARNING | 2 | N | violation_detail |
+| BRL-CAD/multilang/MLR-004b/03 | MLR-004b | BRL-CAD | MEDIUM/WARNING | 7 | N | violation_detail |
+| BRL-CAD/multilang/MLR-010/04 | MLR-010 | BRL-CAD | LOW/WARNING | 9 | N | violation_detail |
+| BRL-CAD/multilang/MLR-004b/05 | MLR-004b | BRL-CAD | MEDIUM/WARNING | 7 | N | violation_detail |
+| BRL-CAD/multilang/MLR-010/06 | MLR-010 | BRL-CAD | MEDIUM/WARNING | 1 | N | violation_detail |
+| BRL-CAD/multilang/MLR-004b/07 | MLR-004b | BRL-CAD | MEDIUM/WARNING | 97 | N | violation_detail |
+| BRL-CAD/multilang/MLR-010/08 | MLR-010 | BRL-CAD | MEDIUM/WARNING | 6 | N | violation_detail |
+| BRL-CAD/multilang/MLR-004b/09 | MLR-004b | BRL-CAD | MEDIUM/WARNING | 254 | N | violation_detail |
+| BRL-CAD/multilang/MLR-010/10 | MLR-010 | BRL-CAD | LOW/WARNING | 1 | N | violation_detail |
+| BRL-CAD/multilang/MLR-004b/11 | MLR-004b | BRL-CAD | MEDIUM/WARNING | 10 | N | violation_detail |
+| BRL-CAD/multilang/MLR-010/12 | MLR-010 | BRL-CAD | MEDIUM/WARNING | 1 | N | violation_detail |
+| BRL-CAD/multilang/MLR-004b/13 | MLR-004b | BRL-CAD | MEDIUM/WARNING | 92 | N | violation_detail |
+| BRL-CAD/multilang/MLR-010/14 | MLR-010 | BRL-CAD | LOW/WARNING | 3 | N | violation_detail |
+| BRL-CAD/multilang/MLR-004b/15 | MLR-004b | BRL-CAD | MEDIUM/WARNING | 70 | N | violation_detail |
+| BRL-CAD/multilang/MLR-010/16 | MLR-010 | BRL-CAD | LOW/WARNING | 1 | N | violation_detail |
+| BRL-CAD/multilang/MLR-004b/17 | MLR-004b | BRL-CAD | MEDIUM/WARNING | 813 | N | violation_detail |
+| BRL-CAD/multilang/MLR-010/18 | MLR-010 | BRL-CAD | LOW/WARNING | 3 | N | violation_detail |
+| BRL-CAD/multilang/MLR-004b/19 | MLR-004b | BRL-CAD | MEDIUM/WARNING | 53 | N | violation_detail |
+| BRL-CAD/multilang/MLR-010/20 | MLR-010 | BRL-CAD | LOW/WARNING | 3 | N | violation_detail |
+| FreeCAD/multilang/MLR-003/01 | MLR-003 | FreeCAD | HIGH/WARNING | 1 | Y | violation_detail |
+| FreeCAD/multilang/MLR-004/02 | MLR-004 | FreeCAD | HIGH/WARNING | 1 | Y | violation_detail |
+| FreeCAD/multilang/MLR-008/03 | MLR-008 | FreeCAD | HIGH/WARNING | 1 | Y | violation_detail |
+| FreeCAD/multilang/MLR-010/04 | MLR-010 | FreeCAD | HIGH/WARNING | 6 | Y | violation_detail |
+| FreeCAD/multilang/MLR-003/05 | MLR-003 | FreeCAD | HIGH/WARNING | 20 | Y | violation_detail |
+| FreeCAD/multilang/MLR-004/06 | MLR-004 | FreeCAD | HIGH/WARNING | 1 | Y | violation_detail |
+| FreeCAD/multilang/MLR-001/07 | MLR-001 | FreeCAD | MEDIUM/WARNING | 1 | N | rule_project |
+| FreeCAD/multilang/MLR-005/08 | MLR-005 | FreeCAD | MEDIUM/WARNING | 10 | N | rule_project |
+| FreeCAD/multilang/MLR-006/09 | MLR-006 | FreeCAD | INFO/WARNING | 15 | N | rule_project |
+| FreeCAD/multilang/MLR-007/10 | MLR-007 | FreeCAD | MEDIUM/WARNING | 128 | N | rule_project |
+| FreeCAD/multilang/MLR-009/11 | MLR-009 | FreeCAD | MEDIUM/WARNING | 1 | N | violation_detail |
+| FreeCAD/multilang/MLR-010/12 | MLR-010 | FreeCAD | LOW/WARNING | 1 | N | violation_detail |
+| FreeCAD/multilang/MLR-011/13 | MLR-011 | FreeCAD | LOW/WARNING | 2 | N | violation_detail |
+| FreeCAD/multilang/MLR-012/14 | MLR-012 | FreeCAD | INFO/WARNING | 1 | N | violation_detail |
+| FreeCAD/multilang/MLR-006/15 | MLR-006 | FreeCAD | MEDIUM/WARNING | 408 | N | rule_project |
+| FreeCAD/multilang/MLR-009/16 | MLR-009 | FreeCAD | MEDIUM/WARNING | 1 | N | violation_detail |
+| FreeCAD/multilang/MLR-010/17 | MLR-010 | FreeCAD | LOW/WARNING | 1 | N | violation_detail |
+| FreeCAD/multilang/MLR-011/18 | MLR-011 | FreeCAD | LOW/WARNING | 2 | N | violation_detail |
+| FreeCAD/multilang/MLR-012/19 | MLR-012 | FreeCAD | INFO/WARNING | 1 | N | violation_detail |
+| FreeCAD/multilang/MLR-010/20 | MLR-010 | FreeCAD | LOW/WARNING | 1 | N | violation_detail |
 
-### standard（13）
+### numerical（2）
+
+| sample_id | 规则 | 项目 | 级别 | 数量 | 核心 | 单位 |
+|-----------|------|------|------|-----:|:---:|------|
+| BRL-CAD/numerical/NVR-003/01 | NVR-003 | BRL-CAD | HIGH/WARNING | 187 | Y | rule_project |
+| FreeCAD/numerical/NVR-003/01 | NVR-003 | FreeCAD | HIGH/WARNING | 99 | Y | rule_project |
+
+### solver_physics（4）
+
+| sample_id | 规则 | 项目 | 级别 | 数量 | 核心 | 单位 |
+|-----------|------|------|------|-----:|:---:|------|
+| BRL-CAD/solver_physics/MPR-008/01 | MPR-008 | BRL-CAD | MEDIUM/ERROR | 1 | Y | rule_project |
+| BRL-CAD/solver_physics/MPR-012/02 | MPR-012 | BRL-CAD | LOW/INFO | 13 | N | rule_project |
+| FreeCAD/solver_physics/MPR-006/01 | MPR-006 | FreeCAD | MEDIUM/WARNING | 1 | N | rule_project |
+| FreeCAD/solver_physics/MPR-012/02 | MPR-012 | FreeCAD | LOW/INFO | 41 | N | rule_project |
+
+### standard（15）
 
 | sample_id | 规则 | 项目 | 级别 | 数量 | 核心 | 单位 |
 |-----------|------|------|------|-----:|:---:|------|
@@ -121,15 +141,17 @@
 | BRL-CAD/standard/SAR-006/04 | SAR-006 | BRL-CAD | HIGH/WARNING | 70 | Y | rule_project |
 | BRL-CAD/standard/SAR-007/05 | SAR-007 | BRL-CAD | MEDIUM/WARNING | 83 | N | rule_project |
 | BRL-CAD/standard/SAR-010/06 | SAR-010 | BRL-CAD | HIGH/WARNING | 1 | Y | rule_project |
+| BRL-CAD/standard/SAR-012/07 | SAR-012 | BRL-CAD | HIGH/ERROR | 1 | Y | rule_project |
 | FreeCAD/standard/SAR-001/01 | SAR-001 | FreeCAD | MEDIUM/WARNING | 1 | N | rule_project |
 | FreeCAD/standard/SAR-002/02 | SAR-002 | FreeCAD | MEDIUM/WARNING | 1 | N | rule_project |
 | FreeCAD/standard/SAR-004/03 | SAR-004 | FreeCAD | HIGH/WARNING | 1 | Y | rule_project |
 | FreeCAD/standard/SAR-005/04 | SAR-005 | FreeCAD | MEDIUM/WARNING | 1 | N | rule_project |
-| FreeCAD/standard/SAR-006/05 | SAR-006 | FreeCAD | HIGH/WARNING | 68 | Y | rule_project |
-| FreeCAD/standard/SAR-007/06 | SAR-007 | FreeCAD | MEDIUM/WARNING | 6 | N | rule_project |
+| FreeCAD/standard/SAR-006/05 | SAR-006 | FreeCAD | HIGH/WARNING | 446 | Y | rule_project |
+| FreeCAD/standard/SAR-007/06 | SAR-007 | FreeCAD | MEDIUM/WARNING | 142 | N | rule_project |
 | FreeCAD/standard/SAR-010/07 | SAR-010 | FreeCAD | HIGH/WARNING | 1 | Y | rule_project |
+| FreeCAD/standard/SAR-012/08 | SAR-012 | FreeCAD | HIGH/ERROR | 1 | Y | rule_project |
 
-### template（21）
+### template（38）
 
 | sample_id | 规则 | 项目 | 级别 | 数量 | 核心 | 单位 |
 |-----------|------|------|------|-----:|:---:|------|
@@ -139,24 +161,41 @@
 | BRL-CAD/template/TPL-004/04 | TPL-004 | BRL-CAD | MEDIUM/WARNING | 12 | N | rule_project |
 | BRL-CAD/template/TPL-006/05 | TPL-006 | BRL-CAD | HIGH/WARNING | 567 | Y | rule_project |
 | BRL-CAD/template/TPL-007/06 | TPL-007 | BRL-CAD | LOW/INFO | 1 | N | rule_project |
-| BRL-CAD/template/TPL-008/07 | TPL-008 | BRL-CAD | MEDIUM/WARNING | 3 | N | rule_project |
-| BRL-CAD/template/TPL-009/08 | TPL-009 | BRL-CAD | LOW/INFO | 4 | N | rule_project |
-| BRL-CAD/template/TPL-010/09 | TPL-010 | BRL-CAD | HIGH/ERROR | 4 | Y | rule_project |
-| BRL-CAD/template/TPL-011/10 | TPL-011 | BRL-CAD | MEDIUM/WARNING | 329 | N | rule_project |
-| BRL-CAD/template/TPL-012/11 | TPL-012 | BRL-CAD | HIGH/ERROR | 12 | Y | rule_project |
-| FreeCAD/template/TPL-001/01 | TPL-001 | FreeCAD | HIGH/WARNING | 445 | Y | rule_project |
-| FreeCAD/template/TPL-002/02 | TPL-002 | FreeCAD | HIGH/WARNING | 309 | Y | rule_project |
-| FreeCAD/template/TPL-003/03 | TPL-003 | FreeCAD | MEDIUM/WARNING | 1162 | N | rule_project |
-| FreeCAD/template/TPL-004/04 | TPL-004 | FreeCAD | MEDIUM/WARNING | 50 | N | rule_project |
-| FreeCAD/template/TPL-006/05 | TPL-006 | FreeCAD | HIGH/WARNING | 888 | Y | rule_project |
-| FreeCAD/template/TPL-008/06 | TPL-008 | FreeCAD | MEDIUM/WARNING | 37 | N | rule_project |
-| FreeCAD/template/TPL-009/07 | TPL-009 | FreeCAD | LOW/INFO | 3 | N | rule_project |
-| FreeCAD/template/TPL-010/08 | TPL-010 | FreeCAD | HIGH/ERROR | 3 | Y | rule_project |
-| FreeCAD/template/TPL-011/09 | TPL-011 | FreeCAD | MEDIUM/WARNING | 4656 | N | rule_project |
-| FreeCAD/template/TPL-012/10 | TPL-012 | FreeCAD | LOW/LOW | 8 | N | rule_project |
+| BRL-CAD/template/TPL-008/07 | TPL-008 | BRL-CAD | MEDIUM/WARNING | 1 | N | violation_detail |
+| BRL-CAD/template/TPL-008/08 | TPL-008 | BRL-CAD | MEDIUM/WARNING | 1 | N | violation_detail |
+| BRL-CAD/template/TPL-008/09 | TPL-008 | BRL-CAD | MEDIUM/WARNING | 1 | N | violation_detail |
+| BRL-CAD/template/TPL-009/10 | TPL-009 | BRL-CAD | LOW/INFO | 1 | N | violation_detail |
+| BRL-CAD/template/TPL-009/11 | TPL-009 | BRL-CAD | LOW/INFO | 1 | N | violation_detail |
+| BRL-CAD/template/TPL-009/12 | TPL-009 | BRL-CAD | LOW/INFO | 1 | N | violation_detail |
+| BRL-CAD/template/TPL-009/13 | TPL-009 | BRL-CAD | LOW/INFO | 1 | N | violation_detail |
+| BRL-CAD/template/TPL-010/14 | TPL-010 | BRL-CAD | HIGH/ERROR | 1 | Y | violation_detail |
+| BRL-CAD/template/TPL-010/15 | TPL-010 | BRL-CAD | HIGH/ERROR | 1 | Y | violation_detail |
+| BRL-CAD/template/TPL-010/16 | TPL-010 | BRL-CAD | HIGH/ERROR | 1 | Y | violation_detail |
+| BRL-CAD/template/TPL-010/17 | TPL-010 | BRL-CAD | HIGH/ERROR | 1 | Y | violation_detail |
+| BRL-CAD/template/TPL-012/18 | TPL-012 | BRL-CAD | HIGH/ERROR | 12 | Y | rule_project |
+| FreeCAD/template/TPL-001/01 | TPL-001 | FreeCAD | HIGH/WARNING | 438 | Y | rule_project |
+| FreeCAD/template/TPL-002/02 | TPL-002 | FreeCAD | HIGH/WARNING | 306 | Y | rule_project |
+| FreeCAD/template/TPL-006/03 | TPL-006 | FreeCAD | HIGH/WARNING | 888 | Y | rule_project |
+| FreeCAD/template/TPL-010/04 | TPL-010 | FreeCAD | HIGH/ERROR | 1 | Y | violation_detail |
+| FreeCAD/template/TPL-010/05 | TPL-010 | FreeCAD | HIGH/ERROR | 1 | Y | violation_detail |
+| FreeCAD/template/TPL-010/06 | TPL-010 | FreeCAD | HIGH/ERROR | 1 | Y | violation_detail |
+| FreeCAD/template/TPL-003/07 | TPL-003 | FreeCAD | MEDIUM/WARNING | 1139 | N | rule_project |
+| FreeCAD/template/TPL-004/08 | TPL-004 | FreeCAD | MEDIUM/WARNING | 50 | N | rule_project |
+| FreeCAD/template/TPL-008/09 | TPL-008 | FreeCAD | MEDIUM/WARNING | 1 | N | violation_detail |
+| FreeCAD/template/TPL-009/10 | TPL-009 | FreeCAD | LOW/INFO | 1 | N | violation_detail |
+| FreeCAD/template/TPL-012/11 | TPL-012 | FreeCAD | LOW/LOW | 8 | N | rule_project |
+| FreeCAD/template/TPL-008/12 | TPL-008 | FreeCAD | MEDIUM/WARNING | 1 | N | violation_detail |
+| FreeCAD/template/TPL-009/13 | TPL-009 | FreeCAD | LOW/INFO | 1 | N | violation_detail |
+| FreeCAD/template/TPL-008/14 | TPL-008 | FreeCAD | MEDIUM/WARNING | 1 | N | violation_detail |
+| FreeCAD/template/TPL-009/15 | TPL-009 | FreeCAD | LOW/INFO | 1 | N | violation_detail |
+| FreeCAD/template/TPL-008/16 | TPL-008 | FreeCAD | MEDIUM/WARNING | 1 | N | violation_detail |
+| FreeCAD/template/TPL-008/17 | TPL-008 | FreeCAD | MEDIUM/WARNING | 1 | N | violation_detail |
+| FreeCAD/template/TPL-008/18 | TPL-008 | FreeCAD | MEDIUM/WARNING | 1 | N | violation_detail |
+| FreeCAD/template/TPL-008/19 | TPL-008 | FreeCAD | MEDIUM/WARNING | 1 | N | violation_detail |
+| FreeCAD/template/TPL-008/20 | TPL-008 | FreeCAD | MEDIUM/WARNING | 1 | N | violation_detail |
 
 ## 4. 人工标注说明
 
-- 标注文件：在 JSON 的每条 sample 中填写 `label`（TP / FP / UNCERTAIN）、`reviewer`、`reason`；
+- 在 JSON 每条 sample 填写 `label`（TP / FP / UNCERTAIN）、`reviewer`、`reason`；
 - 汇总与 FP 计算：`python scripts/wp5_fp_score.py --input <annotated.json>`；
-- 不修改模型/阈值；如 FP >10%，在 `H4-WP5假阳性研究报告.md` 记录校准动作。
+- 不修改模型/阈值；如核心规则 FP >10%，在 `H4-WP5假阳性研究报告.md` 记录校准动作。

@@ -24,14 +24,16 @@ class TestWP5FPStudy(unittest.TestCase):
             jp = os.path.join(tmp, "H4-WP5假阳性抽检样本.json")
             self.assertTrue(os.path.exists(jp))
             data = json.loads(Path(jp).read_text(encoding="utf-8"))
-            self.assertEqual(data["summary"]["total_samples"], 90)
-            self.assertEqual(data["summary"]["core_samples"], 52)
+            self.assertEqual(data["summary"]["total_samples"], 115)
+            self.assertEqual(data["summary"]["core_samples"], 35)
             self.assertEqual(data["annotation_status"], "pending_human_review")
             ids = [s["sample_id"] for s in data["samples"]]
             self.assertEqual(len(ids), len(set(ids)))
-            self.assertEqual(len(data["summary"]["by_engine"]), 6)
-            # 不适用引擎显式登记
-            self.assertTrue(any(a["engine"] == "numerical" and a["status"] == "not_available"
+            self.assertEqual(len(data["summary"]["by_engine"]), 8)
+            # HPC 无 BRL-CAD/FreeCAD 样本；numerical/solver 已由 raw 前缀归属
+            self.assertTrue(any(a["engine"] == "hpc" and a["status"] == "not_available"
+                                for a in data["summary"]["availability"]))
+            self.assertTrue(any(a["engine"] == "numerical" and a["status"] == "present"
                                 for a in data["summary"]["availability"]))
             r2 = subprocess.run(
                 [sys.executable, str(ROOT / "scripts" / "wp5_fp_score.py"),
@@ -69,8 +71,8 @@ class TestWP5FPStudy(unittest.TestCase):
             self.assertEqual(r2.returncode, 0, r2.stderr)
             rep = json.loads(Path(tmp, "H4-WP5假阳性研究报告.json").read_text(encoding="utf-8"))
             self.assertEqual(rep["core"]["status"], "PASS")
-            self.assertAlmostEqual(rep["core"]["fp_rate"], 1 / 52, places=4)
-            # 10 FP / 52 -> FAIL
+            self.assertAlmostEqual(rep["core"]["fp_rate"], 1 / 35, places=4)
+            # 10 FP / 35 -> FAIL
             for i, s in enumerate(core):
                 s["label"] = "FP" if i < 10 else "TP"
             annotated2 = os.path.join(tmp, "annotated-fail.json")

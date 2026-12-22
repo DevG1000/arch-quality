@@ -1,40 +1,42 @@
 {
   "generated": "2026-12-22",
   "target_fp": 0.1,
-  "source_total": 90,
-  "annotation_status": "pending_human_review",
+  "source_total": 115,
+  "annotation_status": "ai_first_pass_pending_human_confirmation",
+  "human_confirmed": false,
   "counts": {
-    "tp": 0,
-    "fp": 0,
-    "uncertain": 0,
-    "pending": 90,
+    "tp": 34,
+    "fp": 41,
+    "uncertain": 40,
+    "pending": 0,
     "invalid": 0
   },
-  "labeled": 0,
+  "labeled": 115,
   "core": {
-    "total": 52,
-    "tp": 0,
-    "fp": 0,
-    "uncertain": 0,
-    "pending": 52,
-    "fp_rate": null,
+    "total": 35,
+    "tp": 18,
+    "fp": 14,
+    "uncertain": 3,
+    "pending": 0,
+    "fp_rate": 0.4375,
     "wilson_95ci": [
-      null,
-      null
+      0.2817,
+      0.6067
     ],
-    "status": "PENDING"
+    "uncertain_as_fp_rate": 0.6731,
+    "status": "FAIL"
   },
   "per_rule": [
     {
       "total": 1,
-      "tp": 0,
+      "tp": 1,
       "fp": 0,
       "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.7935
       ],
       "engine": "anti_corruption",
       "rule": "ACL-001",
@@ -44,8 +46,8 @@
       "total": 1,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
+      "uncertain": 1,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
@@ -57,14 +59,14 @@
     },
     {
       "total": 1,
-      "tp": 0,
+      "tp": 1,
       "fp": 0,
       "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.7935
       ],
       "engine": "anti_corruption",
       "rule": "ACL-005",
@@ -72,14 +74,14 @@
     },
     {
       "total": 1,
-      "tp": 0,
+      "tp": 1,
       "fp": 0,
       "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.7935
       ],
       "engine": "anti_corruption",
       "rule": "ACL-007",
@@ -87,14 +89,14 @@
     },
     {
       "total": 1,
-      "tp": 0,
+      "tp": 1,
       "fp": 0,
       "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.7935
       ],
       "engine": "anti_corruption",
       "rule": "ACL-012",
@@ -102,14 +104,14 @@
     },
     {
       "total": 1,
-      "tp": 0,
+      "tp": 1,
       "fp": 0,
       "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.7935
       ],
       "engine": "fossil",
       "rule": "FOS-001",
@@ -117,14 +119,14 @@
     },
     {
       "total": 1,
-      "tp": 0,
+      "tp": 1,
       "fp": 0,
       "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.7935
       ],
       "engine": "fossil",
       "rule": "FOS-002",
@@ -132,14 +134,14 @@
     },
     {
       "total": 1,
-      "tp": 0,
+      "tp": 1,
       "fp": 0,
       "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.7935
       ],
       "engine": "fossil",
       "rule": "FOS-003",
@@ -149,8 +151,8 @@
       "total": 1,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
+      "uncertain": 1,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
@@ -164,8 +166,8 @@
       "total": 1,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
+      "uncertain": 1,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
@@ -179,8 +181,8 @@
       "total": 1,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
+      "uncertain": 1,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
@@ -194,8 +196,8 @@
       "total": 1,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
+      "uncertain": 1,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
@@ -209,8 +211,8 @@
       "total": 1,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
+      "uncertain": 1,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
@@ -224,8 +226,8 @@
       "total": 1,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
+      "uncertain": 1,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
@@ -237,14 +239,14 @@
     },
     {
       "total": 1,
-      "tp": 0,
+      "tp": 1,
       "fp": 0,
       "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.7935
       ],
       "engine": "geometry_consistency",
       "rule": "GCS-004",
@@ -254,8 +256,8 @@
       "total": 1,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
+      "uncertain": 1,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
@@ -268,58 +270,28 @@
     {
       "total": 1,
       "tp": 0,
-      "fp": 0,
+      "fp": 1,
       "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 1.0,
       "wilson_95ci": [
-        null,
-        null
+        0.2065,
+        1.0
       ],
       "engine": "multilang",
-      "rule": "ACL-001",
-      "core_rule": true
-    },
-    {
-      "total": 1,
-      "tp": 0,
-      "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
-      "wilson_95ci": [
-        null,
-        null
-      ],
-      "engine": "multilang",
-      "rule": "ACL-002",
+      "rule": "MLR-001",
       "core_rule": false
-    },
-    {
-      "total": 1,
-      "tp": 0,
-      "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
-      "wilson_95ci": [
-        null,
-        null
-      ],
-      "engine": "multilang",
-      "rule": "ACL-007",
-      "core_rule": true
     },
     {
       "total": 2,
       "tp": 0,
-      "fp": 0,
+      "fp": 2,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 1.0,
       "wilson_95ci": [
-        null,
-        null
+        0.3424,
+        1.0
       ],
       "engine": "multilang",
       "rule": "MLR-003",
@@ -328,28 +300,28 @@
     {
       "total": 2,
       "tp": 0,
-      "fp": 0,
+      "fp": 2,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 1.0,
       "wilson_95ci": [
-        null,
-        null
+        0.3424,
+        1.0
       ],
       "engine": "multilang",
       "rule": "MLR-004",
       "core_rule": true
     },
     {
-      "total": 1,
+      "total": 10,
       "tp": 0,
-      "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
+      "fp": 5,
+      "uncertain": 5,
+      "pending": 0,
+      "fp_rate": 1.0,
       "wilson_95ci": [
-        null,
-        null
+        0.5655,
+        1.0
       ],
       "engine": "multilang",
       "rule": "MLR-004b",
@@ -359,12 +331,57 @@
       "total": 1,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
+      "uncertain": 1,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
         null
+      ],
+      "engine": "multilang",
+      "rule": "MLR-005",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 1,
+      "uncertain": 1,
+      "pending": 0,
+      "fp_rate": 1.0,
+      "wilson_95ci": [
+        0.2065,
+        1.0
+      ],
+      "engine": "multilang",
+      "rule": "MLR-006",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 1,
+      "pending": 0,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "multilang",
+      "rule": "MLR-007",
+      "core_rule": false
+    },
+    {
+      "total": 1,
+      "tp": 0,
+      "fp": 1,
+      "uncertain": 0,
+      "pending": 0,
+      "fp_rate": 1.0,
+      "wilson_95ci": [
+        0.2065,
+        1.0
       ],
       "engine": "multilang",
       "rule": "MLR-008",
@@ -374,59 +391,74 @@
       "total": 2,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 2,
+      "uncertain": 2,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
         null
+      ],
+      "engine": "multilang",
+      "rule": "MLR-009",
+      "core_rule": false
+    },
+    {
+      "total": 14,
+      "tp": 1,
+      "fp": 11,
+      "uncertain": 2,
+      "pending": 0,
+      "fp_rate": 0.9167,
+      "wilson_95ci": [
+        0.6461,
+        0.9851
       ],
       "engine": "multilang",
       "rule": "MLR-010",
       "core_rule": true
     },
     {
-      "total": 1,
+      "total": 2,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
+      "uncertain": 2,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
         null
       ],
       "engine": "multilang",
-      "rule": "MPR-008",
-      "core_rule": true
-    },
-    {
-      "total": 1,
-      "tp": 0,
-      "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
-      "wilson_95ci": [
-        null,
-        null
-      ],
-      "engine": "multilang",
-      "rule": "MPR-012",
+      "rule": "MLR-011",
       "core_rule": false
     },
     {
       "total": 2,
       "tp": 0,
-      "fp": 0,
+      "fp": 2,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 1.0,
       "wilson_95ci": [
-        null,
-        null
+        0.3424,
+        1.0
       ],
       "engine": "multilang",
+      "rule": "MLR-012",
+      "core_rule": false
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 2,
+      "uncertain": 0,
+      "pending": 0,
+      "fp_rate": 1.0,
+      "wilson_95ci": [
+        0.3424,
+        1.0
+      ],
+      "engine": "numerical",
       "rule": "NVR-003",
       "core_rule": true
     },
@@ -434,192 +466,57 @@
       "total": 1,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
+      "uncertain": 1,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
         null
       ],
-      "engine": "multilang",
-      "rule": "SAR-002",
+      "engine": "solver_physics",
+      "rule": "MPR-006",
       "core_rule": false
     },
     {
-      "total": 2,
-      "tp": 0,
-      "fp": 0,
-      "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
-      "wilson_95ci": [
-        null,
-        null
-      ],
-      "engine": "multilang",
-      "rule": "SAR-004",
-      "core_rule": true
-    },
-    {
       "total": 1,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
+      "uncertain": 1,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
         null
       ],
-      "engine": "multilang",
-      "rule": "SAR-005",
+      "engine": "solver_physics",
+      "rule": "MPR-008",
+      "core_rule": true
+    },
+    {
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "uncertain": 2,
+      "pending": 0,
+      "fp_rate": null,
+      "wilson_95ci": [
+        null,
+        null
+      ],
+      "engine": "solver_physics",
+      "rule": "MPR-012",
       "core_rule": false
     },
     {
-      "total": 2,
-      "tp": 0,
-      "fp": 0,
-      "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
-      "wilson_95ci": [
-        null,
-        null
-      ],
-      "engine": "multilang",
-      "rule": "SAR-006",
-      "core_rule": true
-    },
-    {
       "total": 1,
-      "tp": 0,
+      "tp": 1,
       "fp": 0,
       "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
-      ],
-      "engine": "multilang",
-      "rule": "SAR-007",
-      "core_rule": false
-    },
-    {
-      "total": 2,
-      "tp": 0,
-      "fp": 0,
-      "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
-      "wilson_95ci": [
-        null,
-        null
-      ],
-      "engine": "multilang",
-      "rule": "SAR-010",
-      "core_rule": true
-    },
-    {
-      "total": 2,
-      "tp": 0,
-      "fp": 0,
-      "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
-      "wilson_95ci": [
-        null,
-        null
-      ],
-      "engine": "multilang",
-      "rule": "SAR-012",
-      "core_rule": true
-    },
-    {
-      "total": 2,
-      "tp": 0,
-      "fp": 0,
-      "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
-      "wilson_95ci": [
-        null,
-        null
-      ],
-      "engine": "multilang",
-      "rule": "TPL-001",
-      "core_rule": true
-    },
-    {
-      "total": 2,
-      "tp": 0,
-      "fp": 0,
-      "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
-      "wilson_95ci": [
-        null,
-        null
-      ],
-      "engine": "multilang",
-      "rule": "TPL-002",
-      "core_rule": true
-    },
-    {
-      "total": 2,
-      "tp": 0,
-      "fp": 0,
-      "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
-      "wilson_95ci": [
-        null,
-        null
-      ],
-      "engine": "multilang",
-      "rule": "TPL-006",
-      "core_rule": true
-    },
-    {
-      "total": 7,
-      "tp": 0,
-      "fp": 0,
-      "uncertain": 0,
-      "pending": 7,
-      "fp_rate": null,
-      "wilson_95ci": [
-        null,
-        null
-      ],
-      "engine": "multilang",
-      "rule": "TPL-010",
-      "core_rule": true
-    },
-    {
-      "total": 1,
-      "tp": 0,
-      "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
-      "wilson_95ci": [
-        null,
-        null
-      ],
-      "engine": "multilang",
-      "rule": "TPL-012",
-      "core_rule": true
-    },
-    {
-      "total": 1,
-      "tp": 0,
-      "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
-      "fp_rate": null,
-      "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.7935
       ],
       "engine": "standard",
       "rule": "SAR-001",
@@ -627,14 +524,14 @@
     },
     {
       "total": 2,
-      "tp": 0,
+      "tp": 2,
       "fp": 0,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.6576
       ],
       "engine": "standard",
       "rule": "SAR-002",
@@ -642,14 +539,14 @@
     },
     {
       "total": 2,
-      "tp": 0,
+      "tp": 2,
       "fp": 0,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.6576
       ],
       "engine": "standard",
       "rule": "SAR-004",
@@ -657,14 +554,14 @@
     },
     {
       "total": 2,
-      "tp": 0,
+      "tp": 2,
       "fp": 0,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.6576
       ],
       "engine": "standard",
       "rule": "SAR-005",
@@ -672,14 +569,14 @@
     },
     {
       "total": 2,
-      "tp": 0,
+      "tp": 2,
       "fp": 0,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.6576
       ],
       "engine": "standard",
       "rule": "SAR-006",
@@ -687,14 +584,14 @@
     },
     {
       "total": 2,
-      "tp": 0,
+      "tp": 2,
       "fp": 0,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.6576
       ],
       "engine": "standard",
       "rule": "SAR-007",
@@ -702,14 +599,14 @@
     },
     {
       "total": 2,
-      "tp": 0,
+      "tp": 2,
       "fp": 0,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.6576
       ],
       "engine": "standard",
       "rule": "SAR-010",
@@ -717,14 +614,29 @@
     },
     {
       "total": 2,
-      "tp": 0,
+      "tp": 2,
       "fp": 0,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.6576
+      ],
+      "engine": "standard",
+      "rule": "SAR-012",
+      "core_rule": true
+    },
+    {
+      "total": 2,
+      "tp": 2,
+      "fp": 0,
+      "uncertain": 0,
+      "pending": 0,
+      "fp_rate": 0.0,
+      "wilson_95ci": [
+        0.0,
+        0.6576
       ],
       "engine": "template",
       "rule": "TPL-001",
@@ -732,14 +644,14 @@
     },
     {
       "total": 2,
-      "tp": 0,
+      "tp": 2,
       "fp": 0,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.6576
       ],
       "engine": "template",
       "rule": "TPL-002",
@@ -747,14 +659,14 @@
     },
     {
       "total": 2,
-      "tp": 0,
+      "tp": 2,
       "fp": 0,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.6576
       ],
       "engine": "template",
       "rule": "TPL-003",
@@ -762,14 +674,14 @@
     },
     {
       "total": 2,
-      "tp": 0,
+      "tp": 2,
       "fp": 0,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.6576
       ],
       "engine": "template",
       "rule": "TPL-004",
@@ -779,8 +691,8 @@
       "total": 2,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 2,
+      "uncertain": 2,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
@@ -794,8 +706,8 @@
       "total": 1,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 1,
+      "uncertain": 1,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
@@ -806,11 +718,11 @@
       "core_rule": false
     },
     {
-      "total": 2,
+      "total": 11,
       "tp": 0,
       "fp": 0,
-      "uncertain": 0,
-      "pending": 2,
+      "uncertain": 11,
+      "pending": 0,
       "fp_rate": null,
       "wilson_95ci": [
         null,
@@ -821,30 +733,30 @@
       "core_rule": false
     },
     {
-      "total": 2,
+      "total": 7,
       "tp": 0,
-      "fp": 0,
+      "fp": 7,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 1.0,
       "wilson_95ci": [
-        null,
-        null
+        0.6457,
+        1.0
       ],
       "engine": "template",
       "rule": "TPL-009",
       "core_rule": false
     },
     {
-      "total": 2,
+      "total": 7,
       "tp": 0,
-      "fp": 0,
+      "fp": 7,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 1.0,
       "wilson_95ci": [
-        null,
-        null
+        0.6457,
+        1.0
       ],
       "engine": "template",
       "rule": "TPL-010",
@@ -852,29 +764,14 @@
     },
     {
       "total": 2,
-      "tp": 0,
+      "tp": 2,
       "fp": 0,
       "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
+      "pending": 0,
+      "fp_rate": 0.0,
       "wilson_95ci": [
-        null,
-        null
-      ],
-      "engine": "template",
-      "rule": "TPL-011",
-      "core_rule": false
-    },
-    {
-      "total": 2,
-      "tp": 0,
-      "fp": 0,
-      "uncertain": 0,
-      "pending": 2,
-      "fp_rate": null,
-      "wilson_95ci": [
-        null,
-        null
+        0.0,
+        0.6576
       ],
       "engine": "template",
       "rule": "TPL-012",

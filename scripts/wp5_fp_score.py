@@ -85,6 +85,7 @@ def score(data):
     core_unc = sum(1 for s in core_all if s.get("_label") == "UNCERTAIN")
     core_pending = sum(1 for s in core_all if s.get("_label") not in VALID_LABELS)
     core_rate = _rate(core_tp, core_fp)
+    core_unc_rate = _rate(core_fp + core_unc, core_tp + core_fp + core_unc)
     if core_tp + core_fp == 0:
         status = "PENDING" if core_pending else "NO_CORE_LABELED"
     elif core_rate is not None and core_rate <= TARGET_FP and core_pending == 0:
@@ -99,6 +100,8 @@ def score(data):
         "target_fp": TARGET_FP,
         "source_total": len(samples),
         "annotation_status": data.get("annotation_status", "unknown"),
+        "human_confirmed": ("ai" not in str(data.get("annotation_status", "")).lower()
+                            and bool(labeled)),
         "counts": counts,
         "labeled": len(labeled),
         "core": {
@@ -107,6 +110,7 @@ def score(data):
             "pending": core_pending,
             "fp_rate": core_rate,
             "wilson_95ci": _wilson(core_fp, core_tp + core_fp),
+            "uncertain_as_fp_rate": core_unc_rate,
             "status": status,
         },
         "per_rule": per_rule,
@@ -116,20 +120,23 @@ def score(data):
 def render_md(res, input_path):
     c = res["counts"]
     core = res["core"]
+    status_note = ("AI 辅助初筛（需人工确认）" if "ai" in str(res.get("annotation_status", "")).lower()
+                   else ("人工标注已完成" if res.get("human_confirmed") else "尚未人工标注"))
     lines = [
         "# H4 WP-5.3 假阳性研究报告",
         "",
         f"> 生成日期：{res['generated']}",
         f"> 输入：`{input_path}`",
         f"> 目标：核心规则 FP ≤ {res['target_fp']*100:.0f}%",
-        f"> 当前状态：**{core['status']}**（人工标注 {'已完成' if res['labeled'] else '尚未开始'}）",
+        f"> 当前状态：**{core['status']}**（{status_note}；已标注 {res['labeled']}/{res['source_total']}）",
         "",
         "## 1. 汇总",
         "",
         f"- 抽检样本总数：{res['source_total']}",
         f"- 已标注：{res['labeled']}；TP={c['tp']}，FP={c['fp']}，UNCERTAIN={c['uncertain']}，待标注={c['pending']}",
         f"- 核心规则样本：{core['total']}；已标注 TP+FP={core['tp']+core['fp']}，TP={core['tp']}，FP={core['fp']}，待标注={core['pending']}",
-        f"- 核心规则 FP 率：{core['fp_rate']}（{core['tp']+core['fp']} 条已标注）；95% Wilson CI={core['wilson_95ci']}",
+        f"- 核心规则 FP 率：{core['fp_rate']}（{core['tp']+core['fp']} 条 TP+FP）；95% Wilson CI={core['wilson_95ci']}",
+        f"- 敏感性（UNCERTAIN 计入 FP）：{core.get('uncertain_as_fp_rate')}",
         "",
         "## 2. 规则级 FP",
         "",

@@ -3,12 +3,10 @@
 """wp5_fp_sample.py — 生成 WP-5.3 BRL-CAD + FreeCAD 假阳性抽检样本。
 
 数据来源：
-- standard: tests/regression/snapshots/standard_{brl_cad,freecad_cam}.json
-- multilang: docs/zh/计划/baseline_data/h3_pre_norm_{brl_cad,freecad_src}.json raw.mlr_violations
-- template: tests/regression/snapshots/tpl_{brl_cad,freecad}.json
-- geometry: tests/regression/snapshots/gcs_freecad.json
-- anti_corruption: tests/regression/snapshots/acl_freecad.json
-- fossil: tests/regression/snapshots/fossil_brl_cad.json
+- 综合原始报告：docs/zh/计划/baseline_data/h3_pre_norm_{brl_cad,freecad_src}.json
+  其 raw.mlr_violations 实际包含全部前缀（MLR/TPL/SAR/NVR/MPR/GCS/ACL），
+  本脚本按 rule 前缀重新归属引擎，避免把其他引擎误标为 multilang。
+- fossil：tests/regression/snapshots/fossil_brl_cad.json
 
 输出：
 - docs/zh/计划/H4-WP5假阳性抽检样本.json
@@ -30,20 +28,26 @@ PROJECTS = {
     "BRL-CAD": r"D:\opensource\BRL-CAD",
     "FreeCAD": r"D:\opensource\FreeCAD",
 }
-
-SAR_META = {
-    "SAR-001": ("模块化失衡", "MEDIUM", "WARNING"),
-    "SAR-002": ("高耦合", "MEDIUM", "WARNING"),
-    "SAR-003": ("低内聚", "MEDIUM", "WARNING"),
-    "SAR-004": ("高复杂度", "HIGH", "WARNING"),
-    "SAR-005": ("测试覆盖不足", "MEDIUM", "WARNING"),
-    "SAR-006": ("God Class", "HIGH", "WARNING"),
-    "SAR-007": ("Long Method", "MEDIUM", "WARNING"),
-    "SAR-008": ("分层依赖方向违反", "MEDIUM", "WARNING"),
-    "SAR-009": ("接口膨胀", "LOW", "INFO"),
-    "SAR-010": ("文档缺失", "HIGH", "WARNING"),
-    "SAR-011": ("依赖严重过时", "HIGH", "ERROR"),
-    "SAR-012": ("项目不活跃", "HIGH", "ERROR"),
+RAW_FILES = {
+    "BRL-CAD": "docs/zh/计划/baseline_data/h3_pre_norm_brl_cad.json",
+    "FreeCAD": "docs/zh/计划/baseline_data/h3_pre_norm_freecad_src.json",
+}
+PREFIX_ENGINE = {
+    "SAR": "standard",
+    "MLR": "multilang",
+    "TPL": "template",
+    "NVR": "numerical",
+    "MPR": "solver_physics",
+    "GCS": "geometry_consistency",
+    "ACL": "anti_corruption",
+    "HPC": "hpc",
+    "FOS": "fossil",
+}
+ENGINE_NAMES = {
+    "standard": "标准架构", "multilang": "多语言混合依赖", "template": "模板元编程",
+    "numerical": "数值精度", "solver_physics": "求解器物理场",
+    "geometry_consistency": "几何一致性", "anti_corruption": "外部内核防腐",
+    "hpc": "并行异构计算", "fossil": "化石代码",
 }
 
 
@@ -61,17 +65,80 @@ def _core(severity, output_level, confirmed=False):
 def _extract_file(detail):
     if not isinstance(detail, str):
         return None
-    # 常见 detail 形如 "src/foo.tcl: 52 处 ..." 或 "path\file.cpp: ..."
     m = re.match(r"^\s*([^:\n]+?)(?::\s|:\d|\s+\()", detail)
     if m:
         cand = m.group(1).strip()
-        if "." in cand:
+        if "." in cand and not cand.startswith("发现"):
             return cand
     return None
 
 
+def _sample(project, engine, rule, name, severity, output_level, count,
+            detail, unit_type, candidate=False, confirmed=False, file=None,
+            source=""):
+    return {
+        "sample_id": "",
+        "project": project,
+        "project_root": PROJECTS.get(project, ""),
+        "engine": engine,
+        "engine_name": ENGINE_NAMES.get(engine, engine),
+        "rule": rule,
+        "name": name or rule,
+        "severity": severity or "UNKNOWN",
+        "output_level": output_level or "UNKNOWN",
+        "count": int(count or 1),
+        "core_rule": _core(severity, output_level, confirmed),
+        "candidate": bool(candidate),
+        "confirmed": bool(confirmed),
+        "unit_type": unit_type,
+        "file": file,
+        "detail": detail or "",
+        "source": source,
+        "label": None,
+        "reviewer": None,
+        "reason": None,
+    }
+
+
+def _from_raw(project, raw_path, root):
+    path = os.path.join(root, raw_path)
+    raw = _load(path).get("raw", {})
+    out = []
+    for v in raw.get("mlr_violations") or []:
+        rule = str(v.get("rule") or "")
+        prefix = rule.split("-", 1)[0]
+        engine = PREFIX_ENGINE.get(prefix)
+        if not engine:
+            continue
+        detail = str(v.get("detail") or "")
+        file = _extract_file(detail)
+        out.append(_sample(
+            project, engine, rule, v.get("name"), v.get("severity"),
+            v.get("output_level", "WARNING"), v.get("count", 1), detail,
+            "violation_detail" if file else "rule_project",
+            candidate=bool(v.get("candidate")), confirmed=bool(v.get("confirmed")),
+            file=file, source=raw_path,
+        ))
+    return out
+
+
+def _from_fossil(project, root):
+    path = os.path.join(root, "tests/regression/snapshots/fossil_brl_cad.json")
+    d = _load(path)
+    out = []
+    for v in d.get("violations") or []:
+        out.append(_sample(
+            project, "fossil", v.get("rule"), v.get("rule"), v.get("severity", "UNKNOWN"),
+            v.get("output_level"), v.get("count", 1),
+            f"{v.get('rule')} aggregate count={v.get('count', 1)}（规则级快照）",
+            "rule_project", candidate=bool(v.get("candidate")),
+            confirmed=bool(v.get("confirmed")),
+            source="tests/regression/snapshots/fossil_brl_cad.json",
+        ))
+    return out
+
+
 def _rr_select(items, limit, rng):
-    """按 rule 分组轮转抽样，尽量覆盖不同规则。"""
     if len(items) <= limit:
         return list(items)
     core = [x for x in items if x.get("core_rule")]
@@ -99,145 +166,40 @@ def _rr_select(items, limit, rng):
     return chosen
 
 
-def _sample(project, engine, rule, name, severity, output_level, count,
-            detail, unit_type, core=None, candidate=False, confirmed=False,
-            file=None):
-    return {
-        "sample_id": "",
-        "project": project,
-        "project_root": PROJECTS.get(project, ""),
-        "engine": engine,
-        "rule": rule,
-        "name": name or rule,
-        "severity": severity or "UNKNOWN",
-        "output_level": output_level or "UNKNOWN",
-        "count": int(count or 1),
-        "core_rule": _core(severity, output_level, confirmed) if core is None else bool(core),
-        "candidate": bool(candidate),
-        "confirmed": bool(confirmed),
-        "unit_type": unit_type,
-        "file": file,
-        "detail": detail or "",
-        "label": None,          # TP / FP / UNCERTAIN，待人工标注
-        "reviewer": None,
-        "reason": None,
-    }
-
-
-def _from_standard(project, snap):
-    d = _load(snap)
-    out = []
-    for rule, count in (d.get("sar_violations") or {}).items():
-        name, sev, outlvl = SAR_META.get(rule, (rule, "UNKNOWN", "UNKNOWN"))
-        out.append(_sample(project, "standard", rule, name, sev, outlvl, count,
-                           f"{rule} aggregate count={count}（规则级快照；人工复核需抽样项目文件）",
-                           "rule_project"))
-    return out
-
-
-def _from_multilang(project, raw_path):
-    d = _load(raw_path).get("raw", {})
-    out = []
-    for v in d.get("mlr_violations") or []:
-        detail = v.get("detail") or ""
-        out.append(_sample(project, "multilang", v.get("rule"), v.get("name"),
-                           v.get("severity"), v.get("output_level", "WARNING"),
-                           v.get("count", 1), detail, "violation_detail",
-                           candidate=bool(v.get("candidate")),
-                           confirmed=bool(v.get("confirmed")),
-                           file=_extract_file(detail)))
-    return out
-
-
-def _from_template(project, snap):
-    d = _load(snap)
-    out = []
-    for key, count in (d.get("mlr_violations") or {}).items():
-        parts = key.split("|")
-        rule = parts[0].split("+")[0]
-        sev = parts[1] if len(parts) > 1 else "UNKNOWN"
-        outlvl = parts[2] if len(parts) > 2 else "UNKNOWN"
-        out.append(_sample(project, "template", rule, rule, sev, outlvl, count,
-                           f"{key} aggregate count={count}（规则级快照；需抽样文件复核）",
-                           "rule_project"))
-    return out
-
-
-def _from_list_snapshot(project, engine, snap, key):
-    d = _load(snap)
-    out = []
-    for v in d.get(key) or []:
-        out.append(_sample(project, engine, v.get("rule"), v.get("name"),
-                           v.get("severity"), v.get("output_level"),
-                           v.get("count", 1), v.get("detail", ""), "rule_project",
-                           candidate=bool(v.get("candidate")),
-                           confirmed=bool(v.get("confirmed"))))
-    return out
-
-
-def _from_fossil(project, snap):
-    d = _load(snap)
-    out = []
-    for v in d.get("violations") or []:
-        out.append(_sample(project, "fossil", v.get("rule"), v.get("rule"),
-                           v.get("severity", "UNKNOWN"), v.get("output_level"),
-                           v.get("count", 1),
-                           f"{v.get('rule')} aggregate count={v.get('count', 1)}（规则级快照）",
-                           "rule_project",
-                           candidate=bool(v.get("candidate")),
-                           confirmed=bool(v.get("confirmed"))))
-    return out
-
-
 def collect(root=ROOT):
-    samples = []
+    raw_samples = []
+    for project, rel in RAW_FILES.items():
+        raw_samples.extend(_from_raw(project, rel, root))
+    raw_samples.extend(_from_fossil("BRL-CAD", root))
+
+    # 可用性矩阵
     availability = []
-
-    def add(project, engine, items):
-        availability.append({"project": project, "engine": engine, "status": "present",
-                             "raw_samples": len(items)})
-        samples.extend(items)
-
-    # standard
-    for project, rel in [("BRL-CAD", "tests/regression/snapshots/standard_brl_cad.json"),
-                         ("FreeCAD", "tests/regression/snapshots/standard_freecad_cam.json")]:
-        add(project, "standard", _from_standard(project, os.path.join(root, rel)))
-    # multilang
-    for project, rel in [("BRL-CAD", "docs/zh/计划/baseline_data/h3_pre_norm_brl_cad.json"),
-                         ("FreeCAD", "docs/zh/计划/baseline_data/h3_pre_norm_freecad_src.json")]:
-        add(project, "multilang", _from_multilang(project, os.path.join(root, rel)))
-    # template
-    for project, rel in [("BRL-CAD", "tests/regression/snapshots/tpl_brl_cad.json"),
-                         ("FreeCAD", "tests/regression/snapshots/tpl_freecad.json")]:
-        add(project, "template", _from_template(project, os.path.join(root, rel)))
-    # geometry / anti (FreeCAD only)
-    add("FreeCAD", "geometry_consistency",
-        _from_list_snapshot("FreeCAD", "geometry_consistency",
-                            os.path.join(root, "tests/regression/snapshots/gcs_freecad.json"),
-                            "gcs_violations"))
-    add("FreeCAD", "anti_corruption",
-        _from_list_snapshot("FreeCAD", "anti_corruption",
-                            os.path.join(root, "tests/regression/snapshots/acl_freecad.json"),
-                            "acl_violations"))
-    # fossil (BRL-CAD only)
-    add("BRL-CAD", "fossil",
-        _from_fossil("BRL-CAD", os.path.join(root, "tests/regression/snapshots/fossil_brl_cad.json")))
-
-    # 缺失/不适用引擎
-    present = {(a["project"], a["engine"]) for a in availability}
+    present = set()
+    by_pe = {}
+    for s in raw_samples:
+        key = (s["project"], s["engine"])
+        by_pe.setdefault(key, []).append(s)
+        present.add(key)
+    all_engines = ["standard", "multilang", "template", "numerical", "solver_physics",
+                   "geometry_consistency", "anti_corruption", "hpc", "fossil"]
     for project in PROJECTS:
-        for engine in ("numerical", "solver_physics", "hpc"):
-            if (project, engine) not in present:
-                availability.append({"project": project, "engine": engine,
-                                     "status": "not_available",
-                                     "reason": "BRL-CAD/FreeCAD 无该引擎参考报告；按 N/A 处理或后续补抽样"})
+        for engine in all_engines:
+            items = by_pe.get((project, engine))
+            if items:
+                availability.append({
+                    "project": project, "engine": engine, "status": "present",
+                    "raw_samples": len(items),
+                    "source": items[0].get("source", ""),
+                })
+            else:
+                availability.append({
+                    "project": project, "engine": engine, "status": "not_available",
+                    "raw_samples": 0,
+                    "reason": "该项目的综合原始报告/快照未产出此引擎违规（按 N/A 处理）",
+                })
 
-    # 每个 project×engine 限 20；rule-level 条目通常全保留
     rng = random.Random(SEED)
     selected = []
-    by_pe = {}
-    for s in samples:
-        by_pe.setdefault((s["project"], s["engine"]), []).append(s)
     for (project, engine), items in sorted(by_pe.items()):
         picked = _rr_select(items, LIMIT_PER_PROJECT_ENGINE, rng)
         for i, s in enumerate(picked, 1):
@@ -249,11 +211,14 @@ def collect(root=ROOT):
         "core_samples": sum(1 for s in selected if s["core_rule"]),
         "by_engine": {},
         "by_project": {},
+        "by_project_engine": {},
         "availability": availability,
     }
     for s in selected:
         summary["by_engine"][s["engine"]] = summary["by_engine"].get(s["engine"], 0) + 1
         summary["by_project"][s["project"]] = summary["by_project"].get(s["project"], 0) + 1
+        key = f"{s['project']}/{s['engine']}"
+        summary["by_project_engine"][key] = summary["by_project_engine"].get(key, 0) + 1
 
     return {
         "generated": datetime.date.today().isoformat(),
@@ -262,6 +227,7 @@ def collect(root=ROOT):
         "core_rule_definition": "severity=HIGH 或 output_level=ERROR 或 confirmed=true",
         "target_fp": "核心规则 FP <= 10%",
         "annotation_status": "pending_human_review",
+        "source_note": "h3_pre_norm 综合原始报告（2026-10-21）按 rule 前缀归属引擎；标准/模板/数值/求解器/几何/防腐均来自该报告；fossil 来自 BRL-CAD 回归快照。",
         "summary": summary,
         "samples": selected,
     }
@@ -277,6 +243,7 @@ def render_md(data):
         f"> 种子：{data['seed']}；每 project×engine 上限：{data['limit_per_project_engine']}",
         f"> 核心规则定义：{data['core_rule_definition']}",
         f"> 目标：{data['target_fp']}；标注状态：{data['annotation_status']}",
+        f"> 来源：{data['source_note']}",
         "",
         "## 1. 样本汇总",
         "",
@@ -287,19 +254,15 @@ def render_md(data):
         "",
         "## 2. 来源可用性",
         "",
-        "| 项目 | 引擎 | 状态 | 原始条目 | 说明 |",
-        "|------|------|------|--------:|------|",
+        "| 项目 | 引擎 | 状态 | 原始条目 | 说明/来源 |",
+        "|------|------|------|--------:|-----------|",
     ]
     for a in s["availability"]:
         lines.append(
             f"| {a['project']} | {a['engine']} | {a['status']} "
-            f"| {a.get('raw_samples', '-')} | {a.get('reason', '')} |"
+            f"| {a.get('raw_samples', '-')} | {a.get('source') or a.get('reason', '')} |"
         )
-    lines += [
-        "",
-        "## 3. 样本列表（按引擎/规则）",
-        "",
-    ]
+    lines += ["", "## 3. 样本列表（按引擎/规则）", ""]
     by_engine = {}
     for x in data["samples"]:
         by_engine.setdefault(x["engine"], []).append(x)
@@ -318,9 +281,9 @@ def render_md(data):
     lines += [
         "## 4. 人工标注说明",
         "",
-        "- 标注文件：在 JSON 的每条 sample 中填写 `label`（TP / FP / UNCERTAIN）、`reviewer`、`reason`；",
+        "- 在 JSON 每条 sample 填写 `label`（TP / FP / UNCERTAIN）、`reviewer`、`reason`；",
         "- 汇总与 FP 计算：`python scripts/wp5_fp_score.py --input <annotated.json>`；",
-        "- 不修改模型/阈值；如 FP >10%，在 `H4-WP5假阳性研究报告.md` 记录校准动作。",
+        "- 不修改模型/阈值；如核心规则 FP >10%，在 `H4-WP5假阳性研究报告.md` 记录校准动作。",
     ]
     return "\n".join(lines) + "\n"
 

@@ -7,10 +7,11 @@
 ## 0. 执行进展（2026-12-22）
 
 - 已生成样本框架：`docs/zh/计划/H4-WP5假阳性抽检样本.json/.md`（`scripts/wp5_fp_sample.py`）；
-- 共 **90** 条（核心规则 **52** 条），覆盖 BRL-CAD/FreeCAD 可用的 6 个引擎：standard 13、multilang 40、template 21、geometry 2、anti_corruption 5、fossil 9；
-- numerical / solver_physics / hpc 无 BRL-CAD/FreeCAD 适用快照，登记 not_available（不伪造样本）；
-- 标注尚未开始：`annotation_status = pending_human_review`；
-- 汇总工具：`scripts/wp5_fp_score.py`（当前 `PENDING`，不声称 FP≤10%）。
+  - 2026-12-22 修正：`h3_pre_norm` 的 `mlr_violations` 实际混有 SAR/TPL/NVR/MPR/GCS/ACL、MLR 多前缀，已按 rule 前缀归属引擎；
+- 共 **115** 条（核心规则 **35** 条），8 个引擎：standard 15、multilang 40、template 38、numerical 2、solver_physics 4、geometry 2、anti_corruption 5、fossil 9；hpc 0（N/A）；
+- numerical / solver_physics 由 raw 前缀归属获得样本；hpc 无 BRL-CAD/FreeCAD 样本，登记 not_available（不伪造样本）；
+- 标注：2026-12-22 **AI 辅助初筛**完成，115/115 有 label（TP/FP/UNCERTAIN）；`reviewer=AI-assisted first pass`，需人工确认；
+- 汇总工具：`scripts/wp5_fp_score.py` → 核心 FP 14/32=**43.75% FAIL**（95% CI 28.2%–60.7%；UNCERTAIN 计入 FP 时 48.57%）；明细见 `H4-WP5假阳性研究报告.md` 与 `H4-WP5假阳性校准记录.md`。
 
 ## 1. 范围
 
