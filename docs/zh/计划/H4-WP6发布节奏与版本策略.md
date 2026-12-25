@@ -28,7 +28,7 @@
 - 基线 tag：`h4-baseline-2026-12-04`；
 - 发布归档：`dist/ARCHQ-2027.1/`（标准包 45 文件）、`dist/ARCHQ-2027.1-complete.zip`（bundle + SHA256，见 `H4发布归档记录.md`）；
 - 已发布 GitHub Release：`h4-closeout-2026-12-24.1`（https://github.com/DevG1000/arch-quality/releases/tag/h4-closeout-2026-12-24.1）；
-- 后续 patch：`ARCHQ-2027.1.1`（CI 培训与 CI 模板整合；2026-12-25；标准版本仍 1.0；`.1` 资产不可覆盖）；
+- 后续 patch：`ARCHQ-2027.1.1`（CI 培训与 CI 模板整合；2026-12-25；标准版本仍 1.0；`.1` 资产不可覆盖；tag `h4-closeout-2026-12-25.1`，https://github.com/DevG1000/arch-quality/releases/tag/h4-closeout-2026-12-25.1）；
 - H4 最终收口 release 需在本轮校验 + 正式评审后：
   1. manifest 已转 `released`（2026-12-24）；最终 tag 待打；
   2. 打 `h4-closeout-YYYY-MM-DD` tag；
