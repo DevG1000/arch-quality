@@ -62,7 +62,7 @@ class TestCIAssets(unittest.TestCase):
         self.assertEqual(fail_cfg["thresholds"]["fail_on"], [{"level": "error"}])
 
     def test_demo_pass_and_fail_exit_codes(self):
-        with tempfile.TemporaryDirectory() as d:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
             demo = os.path.join(d, "ci-demo")
             shutil.copytree(DEMO, demo)
             env = dict(os.environ)

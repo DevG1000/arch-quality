@@ -48,6 +48,13 @@ REQUIRED_FILES = [
     "contributor/ci/aggregate_runtime_checks.py",
 ]
 
+MANUAL_FILES = [
+    "capabilities/08-用户手册/架构智能体用户手册/README.md",
+    "capabilities/08-用户手册/架构智能体用户手册/07-Web操作面板（arch-quality-ui）.md",
+    "capabilities/08-用户手册/架构智能体用户手册/assets/ui-home.png",
+    "capabilities/08-用户手册/架构智能体用户手册/appendices/D-已知限制与KNOWN_HOLES.md",
+]
+
 GATES = [
     "ci_gate_anti_corruption.bat",
     "ci_gate_docs.bat",
@@ -216,6 +223,16 @@ def validate(bundle=None, zip_path=None, skip_zip=False, smoke=False):
         warnings.append("training_version=%r（预期 1.1）" % b.get("training_version"))
     if "workshop-04-CI门禁与流水线" not in str(comp.get("ci", {}).get("training_workshop", "")):
         errors.append("manifest 未登记 Workshop 4 CI 培训")
+    manual_meta = comp.get("user_manual")
+    if manual_meta:
+        for rel in MANUAL_FILES:
+            if not os.path.isfile(os.path.join(bundle, rel)):
+                errors.append("缺少用户手册文件: " + rel)
+        entry = manual_meta.get("entry")
+        if entry and not os.path.isfile(os.path.join(bundle, entry)):
+            errors.append("manifest user_manual.entry 不存在: " + entry)
+    else:
+        warnings.append("bundle 未登记 user_manual（ARCHQ-2027.1.1 及更早 bundle 可忽略；新 bundle 应包含）")
 
     # SHA256SUMS completeness
     sums = {}

@@ -192,6 +192,9 @@ def build(release=None, manifest_path=DEFAULT_MANIFEST, standard_dir=None,
 
     # 2) capabilities (training + skills + prompts + community)
     _copy_tree(os.path.join(ROOT, "docs", "zh", "能力输出"), os.path.join(out, "capabilities"))
+    # 2b) user manual (agent + arch-quality-ui)
+    _copy_tree(os.path.join(ROOT, "docs", "zh", "用户手册"),
+               os.path.join(out, "capabilities", "08-用户手册"))
 
     # 3) tool artifacts (current project version)
     version = _project_version()
@@ -267,6 +270,11 @@ def build(release=None, manifest_path=DEFAULT_MANIFEST, standard_dir=None,
                 "path": "contributor/ci/",
                 "runnable_from_bundle": False,
                 "gates": CONTRIBUTOR_CI_FILES,
+            },
+            "user_manual": {
+                "path": "capabilities/08-用户手册/",
+                "entry": "capabilities/08-用户手册/架构智能体用户手册/README.md",
+                "version": "1.0",
             },
         },
     }
