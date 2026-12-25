@@ -327,7 +327,7 @@
           "dir": null,
           "snapshot": "tests/regression/snapshots/tpl_brl_cad.json",
           "expected": {
-            "overall": 40.03,
+            "overall": 50.93,
             "is_cpp_project": true
           }
         },
@@ -369,7 +369,7 @@
           "dir": null,
           "snapshot": "tests/regression/snapshots/tpl_elmerfem.json",
           "expected": {
-            "overall": 50.02,
+            "overall": 70.02,
             "is_cpp_project": true
           }
         },
@@ -577,7 +577,7 @@
           "dir": null,
           "snapshot": "tests/regression/snapshots/sp_dealii.json",
           "expected": {
-            "overall": 54.0,
+            "overall": 57.25,
             "is_multiphysics": true
           }
         },
@@ -591,7 +591,7 @@
           "dir": null,
           "snapshot": "tests/regression/snapshots/sp_elmerfem.json",
           "expected": {
-            "overall": 56.0,
+            "overall": 54.0,
             "is_multiphysics": true
           }
         },
@@ -619,7 +619,7 @@
           "dir": null,
           "snapshot": "tests/regression/snapshots/sp_kratos.json",
           "expected": {
-            "overall": 69.25,
+            "overall": 75.5,
             "is_multiphysics": true
           }
         },
@@ -661,7 +661,7 @@
           "dir": null,
           "snapshot": "tests/regression/snapshots/sp_openfoam.json",
           "expected": {
-            "overall": 41.0,
+            "overall": 42.25,
             "is_multiphysics": true
           }
         },
@@ -689,7 +689,7 @@
           "dir": null,
           "snapshot": "tests/regression/snapshots/sp_su2.json",
           "expected": {
-            "overall": 64.0,
+            "overall": 66.5,
             "is_multiphysics": true
           }
         }

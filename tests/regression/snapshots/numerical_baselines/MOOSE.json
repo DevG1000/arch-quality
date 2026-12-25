@@ -20,7 +20,7 @@
       "score": 80,
       "detail": {
         "score": 80,
-        "cancellation_sites": 108,
+        "cancellation_sites": 21,
         "has_kahan_summation": true,
         "has_dynamic_tool": true
       }
@@ -71,7 +71,7 @@
     {
       "rule": "NVR-003",
       "output_level": "WARNING",
-      "count": 108
+      "count": 21
     }
   ],
   "dimension_details": {
@@ -83,7 +83,7 @@
       "cfl_ratio": 0.069
     },
     "roundoff_sensitivity": {
-      "cancellation_sites": 108,
+      "cancellation_sites": 21,
       "has_kahan_summation": true,
       "has_dynamic_tool": true
     },

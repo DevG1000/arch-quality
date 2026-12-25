@@ -14,8 +14,8 @@
       "name": "跨模块依赖关系",
       "severity": "MEDIUM",
       "output_level": "ERROR",
-      "count": 10,
-      "detail": "模块依赖图中发现 10 个循环依赖"
+      "count": 5,
+      "detail": "模块依赖图中发现 5 个循环依赖: general → fem → general；fem → linalg → fem"
     },
     {
       "rule": "MPR-012",

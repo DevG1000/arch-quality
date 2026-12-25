@@ -1,0 +1,66 @@
+{
+  "generated": "2026-12-23",
+  "note": "WP-5.3 校准后受影响规则当前输出（仅 TPL-010/MLR-003/MLR-004/MLR-008/NVR-003）",
+  "changed_rules": [
+    "TPL-010",
+    "MLR-003",
+    "MLR-004",
+    "MLR-008",
+    "NVR-003"
+  ],
+  "projects": {
+    "BRL-CAD": {
+      "root": "D:\\opensource\\BRL-CAD",
+      "rules": {
+        "TPL-010": [],
+        "MLR-003": [],
+        "MLR-004": [],
+        "MLR-008": [],
+        "NVR-003": [
+          {
+            "rule": "NVR-003",
+            "name": "相消性损失",
+            "severity": "HIGH",
+            "output_level": "WARNING",
+            "count": 14,
+            "detail": "发现 14 处潜在的相消性损失模式"
+          }
+        ]
+      }
+    },
+    "FreeCAD": {
+      "root": "D:\\opensource\\FreeCAD\\src",
+      "rules": {
+        "TPL-010": [],
+        "MLR-003": [
+          {
+            "rule": "MLR-003",
+            "name": "绑定层签名不匹配",
+            "severity": "HIGH",
+            "count": 3,
+            "detail": "Mod\\CAM\\libarea\\pyarea.cpp: 3 处 .def() 绑定遗漏头文件默认参数: ['On->On', 'OffsetForward->OffsetForward', 'FitArcs->FitArcs']"
+          },
+          {
+            "rule": "MLR-003",
+            "name": "绑定层签名不匹配",
+            "severity": "HIGH",
+            "count": 1,
+            "detail": "Mod\\MeshPart\\App\\MeshFlatteningPy.cpp: 1 处 .def() 绑定遗漏头文件默认参数: ['transform->transform']"
+          }
+        ],
+        "MLR-004": [],
+        "MLR-008": [],
+        "NVR-003": [
+          {
+            "rule": "NVR-003",
+            "name": "相消性损失",
+            "severity": "HIGH",
+            "output_level": "WARNING",
+            "count": 17,
+            "detail": "发现 17 处潜在的相消性损失模式"
+          }
+        ]
+      }
+    }
+  }
+}

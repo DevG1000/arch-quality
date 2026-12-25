@@ -27,9 +27,8 @@
   },
   "mlr_violations": {
     "MLR-001|MEDIUM": 1,
-    "MLR-003|HIGH": 20,
+    "MLR-003|HIGH": 3,
     "MLR-006|MEDIUM": 7,
-    "MLR-008|HIGH": 1,
     "MLR-010|LOW": 1
   },
   "fortran_mapping": {
@@ -45,7 +44,6 @@
   "required_mlr_rules": [
     "MLR-001",
     "MLR-003",
-    "MLR-006",
-    "MLR-008"
+    "MLR-006"
   ]
 }

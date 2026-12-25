@@ -9,7 +9,7 @@ Projects:
   - BRL-CAD: C++/C/Tcl/Fortran/Python/SWIG, MLR-004/010/012
   - FreeCAD-CAM: C++/Python/TypeScript/C, MLR-001/003/006/008
   - FreeCAD-Fem: C++/Python/C/TypeScript, MLR-005/006
-  - ElmerFEM: Fortran/C++/C/Lua/Python/Tcl, MLR-008/010/012
+  - ElmerFEM: Fortran/C++/C/Lua/Python/Tcl, MLR-010/012
 
 Snapshot update: set environment variable ARCH_REGRESSION_UPDATE=1
 
@@ -21,7 +21,7 @@ MLR rule coverage:
   MLR-004b Tcl namespace violation  -> BRL-CAD (Tcl 命名空间)
   MLR-005  callback depth          -> FreeCAD-Fem (depth-2/3)
   MLR-006  hot module               -> OpenFOAM, BRL-CAD, FreeCAD
-  MLR-008  GIL deadlock risk        -> FreeCAD-CAM, ElmerFEM
+  MLR-008  GIL deadlock risk        -> 合成回归 test_mlr_synthetic_projects（线程/释放 GIL + 回调）
   MLR-010  FFI memory ownership    -> BRL-CAD (C malloc), ElmerFEM
   MLR-012  missing ISO_C_BINDING   -> OpenFOAM, BRL-CAD, ElmerFEM
 

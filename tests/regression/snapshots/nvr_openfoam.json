@@ -11,7 +11,7 @@
   },
   "nvr_violations": {
     "NVR-002|HIGH|ERROR": 54,
-    "NVR-003|HIGH|ERROR": 93,
+    "NVR-003|HIGH|ERROR": 13,
     "NVR-010|MEDIUM|WARNING": 1
   },
   "snapshot_date": "2026-06-25",

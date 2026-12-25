@@ -2,7 +2,7 @@
   "project": "ElmerFEM",
   "snapshot_date": "2026-10-13",
   "root_path": "D:\\OPENSOURCE\\ElmerFEM",
-  "template_overall": 50.02,
+  "template_overall": 70.02,
   "is_cpp_project": true,
   "cpp_file_count": 668,
   "file_count": 3232,
@@ -12,14 +12,13 @@
     "header_influence_radius": 90.92,
     "template_nesting_depth": 37,
     "binary_bloat_ratio": 100,
-    "unnecessary_templating": 0
+    "unnecessary_templating": 100.0
   },
   "mlr_violations": {
     "TPL-001|HIGH|WARNING": 60,
     "TPL-002|HIGH|WARNING": 71,
     "TPL-003|MEDIUM|WARNING": 62,
     "TPL-004|MEDIUM|WARNING": 7,
-    "TPL-006|HIGH|WARNING": 49,
     "TPL-007|LOW|INFO": 1,
     "TPL-008|MEDIUM|WARNING": 2,
     "TPL-011+merge_to_TPL-002|MEDIUM|WARNING": 1513,

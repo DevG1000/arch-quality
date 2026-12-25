@@ -577,16 +577,42 @@ class TestExtensionSupport(unittest.TestCase):
             shutil.rmtree(tmp)
 
     def test_project_module_cycle_still_detected(self):
-        """项目自身模块的循环依赖仍应被检测"""
+        """项目自身跨模块循环依赖仍应被检测"""
         tmp = self._make_base_project()
         try:
             _write_tree(tmp, {
-                "src/structural/a.h": "#include \"b.h\"\n",
-                "src/structural/b.h": "#include \"a.h\"\n",
+                "src/structural/a.h": "void a();\n",
+                "src/thermal/b.h": "void b();\n",
+                "src/structural/a.cpp": "#include \"b.h\"\nvoid a() { b(); }\n",
+                "src/thermal/b.cpp": "#include \"a.h\"\nvoid b() { a(); }\n",
             })
             m = SolverPhysicsMetrics(tmp)
             score, detail = m.calc_extension_support()
             self.assertGreater(detail["no_cycles"]["cycle_count"], 0)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_app_dir_module_fallback_not_filename(self):
+        """src/App/* 应归并到 app 模块，不能回退成 application/applicationpy 伪模块。"""
+        from arch_quality.arch_metrics_solver_physics import _module_of_path
+        self.assertEqual(_module_of_path("src/App/Application.cpp"), "app")
+        self.assertEqual(_module_of_path("src/App/ApplicationPy.cpp"), "app")
+        self.assertEqual(_module_of_path("src/Mod/CAM/foo.cpp"), "cam")
+
+    def test_same_module_header_cycle_not_reported(self):
+        """同模块头文件互引用不按跨模块循环报告（MPR-008 校准）"""
+        tmp = self._make_base_project()
+        try:
+            _write_tree(tmp, {
+                "src/structural/a.h": "void a();\n",
+                "src/structural/b.h": "void b();\n",
+                "src/structural/a.cpp": "#include \"b.h\"\nvoid a() { b(); }\n",
+                "src/structural/b.cpp": "#include \"a.h\"\nvoid b() { a(); }\n",
+            })
+            m = SolverPhysicsMetrics(tmp)
+            score, detail = m.calc_extension_support()
+            self.assertEqual(detail["no_cycles"]["cycle_count"], 0)
+            self.assertEqual(detail["no_cycles"]["score"], 25)
         finally:
             shutil.rmtree(tmp)
 
@@ -863,12 +889,32 @@ class TestMPRRules(unittest.TestCase):
         tmp = self._make_multiphysics()
         try:
             _write_tree(tmp, {
-                "src/structural/a.h": "#include \"b.h\"\n",
-                "src/structural/b.h": "#include \"a.h\"\n",
+                "src/structural/a.h": "void a();\n",
+                "src/thermal/b.h": "void b();\n",
+                "src/structural/a.cpp": "#include \"b.h\"\nvoid a() { b(); }\n",
+                "src/thermal/b.cpp": "#include \"a.h\"\nvoid b() { a(); }\n",
+            })
+            m = SolverPhysicsMetrics(tmp)
+            rules = m.check_mpr_rules()
+            mpr008 = [v for v in rules if v["rule"] == "MPR-008"]
+            self.assertEqual(len(mpr008), 1)
+            # 1-2 个循环按 skill 应为 WARNING（校准前实现误为 ERROR）
+            self.assertEqual(mpr008[0]["output_level"], "WARNING")
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_mpr008_same_module_cycle_not_triggered(self):
+        tmp = self._make_multiphysics()
+        try:
+            _write_tree(tmp, {
+                "src/structural/a.h": "void a();\n",
+                "src/structural/b.h": "void b();\n",
+                "src/structural/a.cpp": "#include \"b.h\"\nvoid a() { b(); }\n",
+                "src/structural/b.cpp": "#include \"a.h\"\nvoid b() { a(); }\n",
             })
             m = SolverPhysicsMetrics(tmp)
             rules = [v["rule"] for v in m.check_mpr_rules()]
-            self.assertIn("MPR-008", rules)
+            self.assertNotIn("MPR-008", rules)
         finally:
             shutil.rmtree(tmp)
 

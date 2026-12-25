@@ -20,12 +20,11 @@
     "TPL-003|MEDIUM|WARNING": 886,
     "TPL-004|MEDIUM|WARNING": 57,
     "TPL-005|MEDIUM|WARNING": 1,
-    "TPL-006|HIGH|WARNING": 2844,
     "TPL-008|MEDIUM|WARNING": 150,
     "TPL-009|LOW|INFO": 24,
-    "TPL-010|HIGH|ERROR": 38,
     "TPL-011+merge_to_TPL-002|MEDIUM|WARNING": 2068,
-    "TPL-012|HIGH|ERROR": 16
+    "TPL-012|HIGH|ERROR": 16,
+    "TPL-006|HIGH|WARNING": 223
   },
   "required_mlr_rules": [],
   "forced_merge_rules": []

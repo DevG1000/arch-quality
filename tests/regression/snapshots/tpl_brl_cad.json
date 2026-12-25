@@ -2,7 +2,7 @@
   "project": "BRL-CAD",
   "snapshot_date": "2026-10-13",
   "root_path": "D:\\OPENSOURCE\\BRL-CAD",
-  "template_overall": 40.03,
+  "template_overall": 50.93,
   "is_cpp_project": true,
   "cpp_file_count": 1750,
   "file_count": 3455,
@@ -12,20 +12,19 @@
     "header_influence_radius": 72.41,
     "template_nesting_depth": 25,
     "binary_bloat_ratio": 83.64,
-    "unnecessary_templating": 0
+    "unnecessary_templating": 54.52
   },
   "mlr_violations": {
     "TPL-001|HIGH|WARNING": 256,
     "TPL-002|HIGH|WARNING": 51,
     "TPL-003|MEDIUM|WARNING": 270,
     "TPL-004|MEDIUM|WARNING": 12,
-    "TPL-006|HIGH|WARNING": 567,
     "TPL-007|LOW|INFO": 1,
     "TPL-008|MEDIUM|WARNING": 3,
     "TPL-009|LOW|INFO": 4,
-    "TPL-010|HIGH|ERROR": 4,
     "TPL-011+merge_to_TPL-002|MEDIUM|WARNING": 329,
-    "TPL-012|HIGH|ERROR": 12
+    "TPL-012|HIGH|ERROR": 12,
+    "TPL-006|HIGH|WARNING": 16
   },
   "required_mlr_rules": [],
   "forced_merge_rules": []

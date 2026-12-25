@@ -480,78 +480,192 @@ class TemplateMetaprogrammingMetrics:
         }
 
     def calc_unnecessary_templating(self) -> tuple:
+        """不必要的模板化（虚泛型）。
+
+        校准后只统计项目自身、含类型模板参数的 class/struct 定义：
+        - 跳过第三方路径、前向声明、宏导出名与模板函数/别名；
+        - 按 (文件, 模板名) 去重条件编译/重复定义；
+        - 按模板声明的参数种类区分类型参数与非类型参数，忽略 LEN/N 等
+          非类型实参，并追踪小写模板名的使用；
+        - 显式 extern template 仍按类型模板意图豁免。
+        """
         if not self.is_cpp_project:
             return None, {}
+
+        def _split_top_csv(text: str) -> list:
+            out, cur, depth = [], [], 0
+            for ch in text:
+                if ch in "<([{":
+                    depth += 1
+                elif ch in ">)]}":
+                    depth = max(0, depth - 1)
+                if ch == "," and depth == 0:
+                    out.append("".join(cur).strip())
+                    cur = []
+                else:
+                    cur.append(ch)
+            out.append("".join(cur).strip())
+            return [x for x in out if x]
+
+        def _param_kinds_and_type_only(params: str):
+            parts = _split_top_csv(params)
+            kinds = []
+            for pp in parts:
+                if re.search(r"\b(?:typename|class)\b", pp):
+                    kinds.append("type")
+                else:
+                    kinds.append("non_type")
+            return kinds, bool(kinds) and all(k == "type" for k in kinds)
 
         template_defs = []
         template_usage_types = defaultdict(set)
         type_only_names = set()
         extern_tpl_names = set()
-        _extern_re = re.compile(r'extern\s+template\s+(?:class|struct)\s+(\w+)\s*<')
-
+        param_kinds_by_name = {}
+        param_names_by_name = {}
+        dependent_usage_names = set()
+        seen_defs = set()
+        _extern_re = re.compile(
+            r"extern\s+template\s+(?:class|struct)\s+([A-Za-z_]\w*)\s*<"
+        )
+        # template<...> class/struct Name ... ; 只接受 class/struct 定义；
+        # 可选大写导出宏（如 WM4_FOUNDATION_ITEM）不当作模板名。
         template_decl_pattern = re.compile(
-            r'template\s*<([^>]*)>\s*(?:class|struct|inline\s+)?\s*(\w+)\s*(?:<[^>]*>)?\s*'
+            r"template\s*<((?:[^<>]|<[^<>]*>)*)>\s*"
+            r"(?:class|struct)\s+"
+            r"(?:[A-Z][A-Z0-9_]*\s+)?"
+            r"([A-Za-z_]\w*)\s*"
+            r"(?:<[^;{}]*>)?\s*"
+            r"(?:final\s*)?"
+            r"(?:[:][^{;]*)?"
+            r"([{;])"
         )
+        use_start_re = re.compile(r"\b([A-Za-z_]\w*)\s*<")
 
-        template_use_pattern = re.compile(
-            r'(\w+)\s*<\s*([^>]+)\s*>',
-        )
-
-        std_templates = {'std', 'vector', 'map', 'set', 'string', 'list',
-                         'deque', 'array', 'unordered_map', 'unordered_set',
-                         'shared_ptr', 'unique_ptr', 'weak_ptr', 'optional',
-                         'variant', 'pair', 'tuple', 'function'}
-
+        std_templates = {"std", "vector", "map", "set", "string", "list",
+                         "deque", "array", "unordered_map", "unordered_set",
+                         "shared_ptr", "unique_ptr", "weak_ptr", "optional",
+                         "variant", "pair", "tuple", "function"}
         cpp_keywords = {
-            'void', 'bool', 'char', 'int', 'float', 'double', 'short', 'long',
-            'unsigned', 'signed', 'const', 'volatile', 'static', 'auto',
-            'inline', 'constexpr', 'consteval', 'constinit', 'explicit',
-            'virtual', 'typename', 'class', 'struct', 'union', 'enum',
-            'template', 'return', 'new', 'delete', 'decltype', 'sizeof',
-            'operator', 'and', 'or', 'not', 'this', 'namespace', 'friend',
-            'wchar_t', 'char8_t', 'char16_t', 'char32_t', 'size_t', 'nullptr_t',
-            'true', 'false', 'public', 'private', 'protected', 'static_cast',
-            'reinterpret_cast', 'const_cast', 'dynamic_cast', 'noexcept',
-            'override', 'final', 'mutable', 'register', 'thread_local',
+            "void", "bool", "char", "int", "float", "double", "short", "long",
+            "unsigned", "signed", "const", "volatile", "static", "auto",
+            "inline", "constexpr", "consteval", "constinit", "explicit",
+            "virtual", "typename", "class", "struct", "union", "enum",
+            "template", "return", "new", "delete", "decltype", "sizeof",
+            "operator", "and", "or", "not", "this", "namespace", "friend",
+            "wchar_t", "char8_t", "char16_t", "char32_t", "size_t", "nullptr_t",
+            "true", "false", "public", "private", "protected", "static_cast",
+            "reinterpret_cast", "const_cast", "dynamic_cast", "noexcept",
+            "override", "final", "mutable", "register", "thread_local",
         }
 
+        _TPL_VENDOR_SEGS = {
+            "geogram", "gte", "quickhull", "detria", "earcut",
+            "lru-cache", "fastsignals", "3dconnexion", "salomesmesh",
+        }
+        selected_files = []
         for f in self.index.files:
             if f["ext"] not in CPP_EXTS and f["ext"] != ".h":
                 continue
+            if _classify_paths([f["path"]]) == "third_party":
+                continue
+            low_path = f["path"].replace("\\", "/").lower()
+            if any(seg in _TPL_VENDOR_SEGS for seg in low_path.split("/")):
+                continue
+            if low_path.endswith(("/quickhull.hpp", "/detria.hpp", "/earcut.hpp")):
+                continue
+            selected_files.append(f)
+
+        # 第一遍：声明/定义；跳过去重、前向声明、纯非类型模板与伪模板名
+        for f in selected_files:
             content = self._read_cached(f)
             if content is None:
                 continue
-
             for mm in _extern_re.finditer(content):
                 extern_tpl_names.add(mm.group(1))
-
             if not TEMPLATE_PATTERN.search(content):
                 continue
-
             for m in template_decl_pattern.finditer(content):
+                if m.group(3) != "{":
+                    continue  # 前向声明/typedef 声明不是定义
                 name = m.group(2)
                 if name in std_templates or name in cpp_keywords:
                     continue
-                if not re.match(r'[A-Za-z_]', name):
+                if not re.match(r"[A-Za-z_]", name):
                     continue
-                template_defs.append(name)
-                params = m.group(1)
-                parts = [pp.strip() for pp in params.split(',') if pp.strip()]
-                if parts and all(
-                    ('class' in pp or 'typename' in pp) and '=' not in pp
-                    for pp in parts
-                ):
+                if re.fullmatch(r"[A-Z][A-Z0-9_]*", name) and len(name) > 1:
+                    continue  # 全大写导出宏/常量
+                if re.fullmatch(r"[A-Z]\d*", name):
+                    continue  # T/T1 等模板参数伪模板名
+                kinds, type_only = _param_kinds_and_type_only(m.group(1))
+                if "type" not in kinds:
+                    continue  # 纯非类型参数模板（如 template<int LEN>）
+                pnames = set()
+                for pp in _split_top_csv(m.group(1)):
+                    mmn = re.search(r"([A-Za-z_]\w*)\s*(?:=[^=]*)?$", pp.strip())
+                    if mmn:
+                        pnames.add(mmn.group(1))
+                key = (f["path"], name)
+                if key in seen_defs:
+                    continue
+                seen_defs.add(key)
+                line_no = content.count("\n", 0, m.start()) + 1
+                template_defs.append({
+                    "name": name, "kinds": kinds, "file": f["path"],
+                    "line": line_no,
+                })
+                param_kinds_by_name.setdefault(name, kinds)
+                param_names_by_name.setdefault(name, pnames)
+                if type_only:
                     type_only_names.add(name)
 
-            for m in template_use_pattern.finditer(content):
+        # 第二遍：使用类型解析（支持嵌套实参、非类型参数过滤、小写模板）
+        declared_names = set(param_kinds_by_name)
+        for f in selected_files:
+            content = self._read_cached(f)
+            if content is None or not declared_names:
+                continue
+            for m in use_start_re.finditer(content):
                 name = m.group(1)
-                params = m.group(2).strip()
-                if name in std_templates:
+                if name not in declared_names:
                     continue
-                if name[0].isupper() or '_' in name:
-                    param_types = [p.strip().split()[-1] for p in params.split(',') if p.strip()]
-                    for pt in param_types:
-                        template_usage_types[name].add(pt)
+                start = m.end() - 1
+                depth = 0
+                end_pos = None
+                limit = min(len(content), start + 600)
+                for j in range(start, limit):
+                    ch = content[j]
+                    if ch == "<":
+                        depth += 1
+                    elif ch == ">":
+                        depth -= 1
+                        if depth == 0:
+                            end_pos = j
+                            break
+                if end_pos is None:
+                    continue
+                args = _split_top_csv(content[start + 1:end_pos])
+                kinds = param_kinds_by_name.get(name) or []
+                for idx, arg in enumerate(args):
+                    kind = kinds[idx] if idx < len(kinds) else (
+                        kinds[-1] if kinds and kinds[-1] == "type" else "non_type"
+                    )
+                    if kind != "type":
+                        continue
+                    tok = arg.strip()
+                    if not tok:
+                        continue
+                    if re.fullmatch(
+                        r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?[uUlLfF]*", tok
+                    ):
+                        continue
+                    if tok in ("true", "false", "nullptr"):
+                        continue
+                    # 依赖模板自身参数名（如 T/Real/Scalar）不是具体实例化类型
+                    if tok in param_names_by_name.get(name, set()):
+                        dependent_usage_names.add(name)
+                        continue
+                    template_usage_types[name].add(tok)
 
         total_templates = len(template_defs)
         if total_templates == 0:
@@ -559,22 +673,29 @@ class TemplateMetaprogrammingMetrics:
                 "total_templates": 0,
                 "unnecessary_templates": 0,
                 "ratio": 0,
+                "details": [],
             }
 
         unnecessary = 0
         unnecessary_details = []
         exempted_by_intent = 0
-        for name in template_defs:
+        for d in template_defs:
+            name = d["name"]
             if name in type_only_names and name in extern_tpl_names:
                 exempted_by_intent += 1
                 continue
             types_used = template_usage_types.get(name, set())
+            if name in dependent_usage_names and len(types_used) <= 1:
+                # 只看到依赖/模板参数使用，无法判断具体实例化数量，避免误报
+                continue
             if len(types_used) <= 1:
                 unnecessary += 1
                 unnecessary_details.append({
                     "name": name,
-                    "types_used": list(types_used) if types_used else [],
+                    "types_used": sorted(types_used) if types_used else [],
                     "issue": "only_one_type" if types_used else "never_instantiated",
+                    "file": d["file"],
+                    "line": d["line"],
                 })
 
         ratio = unnecessary / total_templates if total_templates > 0 else 0
@@ -964,25 +1085,39 @@ class TemplateMetaprogrammingMetrics:
                 })
 
         # TPL-010: 递归模板导致实例化爆炸
-        # 匹配模式: struct Name<...> : Name<...>
-        # 使用 (?!\w) 确保类名完整，避免 \w+ 回溯产生的假阳性
+        # 仅匹配类定义头部“直接、无限定地继承自身模板特化”：
+        #   template<class T> struct X : X<T> {};
+        # 排除 std::/命名空间限定基类、跨前向声明的误配、字符串/注释中的文本；
+        # 带有显式/偏特化终止条件的有界 trait（如 priority_tag<N-1> + priority_tag<0>、
+        # UnaryLambdaTraits<...>）不构成无限实例化爆炸。
         recursive_pattern = re.compile(
-            r'(?:class|struct)\s+'
-            r'(\w+)(?!\w)'                                   # capture full class name
-            r'[^{]*?:\s*(?:public|private|protected\s+)?'    # optional base access
-            r'\s*\1\s*<',                                     # same name followed by <
+            r'\b(?:class|struct)\s+(\w+)(?!\w)'          # capture class name
+            r'\s*(?:final\s*)?:\s*'                     # inheritance colon (same head)
+            r'(?:(?:public|private|protected|virtual)\s+)*'
+            r'\1\s*<',                                   # unqualified same-name base
             re.MULTILINE
         )
-        # 预处理：去掉行注释和块注释，避免在注释/字符串中误匹配
         comment_re = re.compile(r'//[^\n]*|/\*.*?\*/', re.DOTALL)
+        string_re = re.compile(
+            r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',
+            re.DOTALL,
+        )
         for f in self.index.files:
             if f["ext"] not in CPP_EXTS and f["ext"] != ".h":
                 continue
             content = self._read_cached(f)
             if content is None:
                 continue
-            clean = comment_re.sub('', content)
-            if recursive_pattern.search(clean):
+            clean = string_re.sub('""', comment_re.sub('', content))
+            unbounded_hit = False
+            for match in recursive_pattern.finditer(clean):
+                cls = match.group(1)
+                # 显式/偏特化（class/struct Name<...>）为递归提供终止条件，视为有界 trait
+                if re.search(r'\b(?:struct|class)\s+' + re.escape(cls) + r'\s*<', clean):
+                    continue
+                unbounded_hit = True
+                break
+            if unbounded_hit:
                 info = self._template_info.get(f["path"], {})
                 depth = info.get("max_nesting_depth", 0)
                 mlr_results.append({

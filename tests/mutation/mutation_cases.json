@@ -29,7 +29,9 @@
     "expected": {
       "overall_change": "no_assert",
       "nvr_rules_changed": [],
-      "dimension_change": {"numerical_stability": "no_assert"}
+      "dimension_change": {
+        "numerical_stability": "no_assert"
+      }
     }
   },
   {
@@ -66,7 +68,9 @@
     ],
     "expected": {
       "overall_change": "no_assert",
-      "nvr_rules_changed": ["NVR-002"]
+      "nvr_rules_changed": [
+        "NVR-002"
+      ]
     }
   },
   {
@@ -100,8 +104,12 @@
     ],
     "expected": {
       "overall_change": "no_assert",
-      "nvr_rules_changed": ["NVR-005"],
-      "dimension_change": {"mms_verification": "drop_to_zero"}
+      "nvr_rules_changed": [
+        "NVR-005"
+      ],
+      "dimension_change": {
+        "mms_verification": "drop_to_zero"
+      }
     }
   },
   {
@@ -129,12 +137,12 @@
   {
     "id": "MUT-006",
     "name": "引入浮点相消",
-    "description": "在 solver.cpp 中新增 a-b 相消模式（仅单字母变量以命中 CANCELLATION_PATTERN）",
+    "description": "在 solver.cpp 中新增高置信浮点相消模式（sqrt/exp 差、平方差、聚合量差）",
     "target_file": "src/solver.cpp",
     "mutations": [
       {
         "original": "    // p_obs should be ~2.0 for second-order scheme",
-        "mutated": "    // p_obs should be ~2.0 for second-order scheme\n    double c = a - b;\n    double e = c - d;\n    double g = f - h;\n    double i = j - k;\n    double l = m - n;\n    double o = p - q;\n    double r = s - t;\n    double u = v - w;\n    double x = y - z;\n    double a2 = b2 - c2;",
+        "mutated": "    // p_obs should be ~2.0 for second-order scheme\n    double c = sqrt(a) - sqrt(b);\n    double e = c * c - d * d;\n    double g = exp(f) - exp(h);\n    double i = sum - total;\n    double a2 = a2 * a2 - b2 * b2;",
         "action": "replace_line"
       }
     ],

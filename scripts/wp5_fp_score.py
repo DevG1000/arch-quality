@@ -85,7 +85,7 @@ def score(data):
     core_unc = sum(1 for s in core_all if s.get("_label") == "UNCERTAIN")
     core_pending = sum(1 for s in core_all if s.get("_label") not in VALID_LABELS)
     core_rate = _rate(core_tp, core_fp)
-    core_unc_rate = _rate(core_fp + core_unc, core_tp + core_fp + core_unc)
+    core_unc_rate = _rate(core_tp, core_fp + core_unc)
     if core_tp + core_fp == 0:
         status = "PENDING" if core_pending else "NO_CORE_LABELED"
     elif core_rate is not None and core_rate <= TARGET_FP and core_pending == 0:
@@ -120,8 +120,13 @@ def score(data):
 def render_md(res, input_path):
     c = res["counts"]
     core = res["core"]
-    status_note = ("AI 辅助初筛（需人工确认）" if "ai" in str(res.get("annotation_status", "")).lower()
-                   else ("人工标注已完成" if res.get("human_confirmed") else "尚未人工标注"))
+    _status = str(res.get("annotation_status", "")).lower()
+    if "deep_review_by_guo" in _status:
+        status_note = "Guo 已人工确认 5 条核心 UNCERTAIN；其余沿用 AI 辅助初筛（待全量人工确认）"
+    elif "ai" in _status:
+        status_note = "AI 辅助初筛（需人工确认）"
+    else:
+        status_note = "人工标注已完成" if res.get("human_confirmed") else "尚未人工标注"
     lines = [
         "# H4 WP-5.3 假阳性研究报告",
         "",
@@ -168,13 +173,15 @@ def main(argv=None):
     ap.add_argument("--input", default=os.path.join(ROOT, "docs", "zh", "计划",
                                                     "H4-WP5假阳性抽检样本.json"))
     ap.add_argument("--out-dir", default=os.path.join(ROOT, "docs", "zh", "计划"))
+    ap.add_argument("--prefix", default="H4-WP5假阳性研究报告",
+                    help="输出文件名前缀（默认 H4-WP5假阳性研究报告）")
     args = ap.parse_args(argv)
     with open(args.input, encoding="utf-8") as f:
         data = json.load(f)
     res = score(data)
     os.makedirs(args.out_dir, exist_ok=True)
-    jp = os.path.join(args.out_dir, "H4-WP5假阳性研究报告.json")
-    mp = os.path.join(args.out_dir, "H4-WP5假阳性研究报告.md")
+    jp = os.path.join(args.out_dir, args.prefix + ".json")
+    mp = os.path.join(args.out_dir, args.prefix + ".md")
     with open(jp, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=2)
         f.write("\n")

@@ -323,6 +323,101 @@ class TestUnnecessaryTemplating(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_pure_non_type_template_excluded(self):
+        tmp = self._make_fixture({
+            "include/buf.hpp": (
+                "template<int LEN> struct Buffer { int data[LEN]; };\n"
+                "template<size_t N> struct Fixed { int x[N]; };\n"
+            ),
+            "src/use.cpp": "int main() { return 0; }\n",
+        })
+        try:
+            metrics = TemplateMetaprogrammingMetrics(tmp)
+            score, detail = metrics.calc_unnecessary_templating()
+            self.assertEqual(detail.get("total_templates"), 0)
+            self.assertEqual(score, 100)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_forward_and_duplicate_definitions_deduplicated(self):
+        tmp = self._make_fixture({
+            "include/dup.hpp": (
+                "template <class T> class Dup;\n"
+                "template <class T> class Dup { T value; };\n"
+                "#ifdef ALT\n"
+                "template <class T> class Dup { T value; };\n"
+                "#endif\n"
+            ),
+            "src/use.cpp": "int main() { return 0; }\n",
+        })
+        try:
+            metrics = TemplateMetaprogrammingMetrics(tmp)
+            score, detail = metrics.calc_unnecessary_templating()
+            self.assertEqual(detail.get("total_templates"), 1)
+            self.assertEqual(detail.get("unnecessary_templates"), 1)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_lowercase_template_usage_tracked(self):
+        tmp = self._make_fixture({
+            "include/vec.hpp": "template<class T> class vec { T v; };\n",
+            "src/use.cpp": (
+                "#include \"vec.hpp\"\n"
+                "vec<int> a;\nvec<double> b;\n"
+                "int main() { return 0; }\n"
+            ),
+        })
+        try:
+            metrics = TemplateMetaprogrammingMetrics(tmp)
+            score, detail = metrics.calc_unnecessary_templating()
+            # vec 使用 int 与 double 两种类型，不应判 unnecessary
+            self.assertEqual(detail.get("unnecessary_templates"), 0)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_third_party_templates_excluded(self):
+        tmp = self._make_fixture({
+            "3rdParty/lib/foo.hpp": "template<class T> class Foo { T v; };\n",
+            "src/use.cpp": "int main() { return 0; }\n",
+        })
+        try:
+            metrics = TemplateMetaprogrammingMetrics(tmp)
+            score, detail = metrics.calc_unnecessary_templating()
+            self.assertEqual(detail.get("total_templates"), 0)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_dependent_type_param_usage_not_single_concrete_type(self):
+        tmp = self._make_fixture({
+            "include/holder.hpp": (
+                "template<class T> class Holder { T value; };\n"
+                "template<class T> class Outer { Holder<T> h; };\n"
+            ),
+            "src/use.cpp": "int main() { return 0; }\n",
+        })
+        try:
+            metrics = TemplateMetaprogrammingMetrics(tmp)
+            score, detail = metrics.calc_unnecessary_templating()
+            names = {d["name"] for d in detail.get("details", [])}
+            self.assertNotIn("Holder", names)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_vendored_template_dirs_excluded(self):
+        tmp = self._make_fixture({
+            "src/libbg/geogram/basic/memory.h": (
+                "template<class T> struct Vec { T v; };\n"
+            ),
+            "src/libbg/QuickHull.hpp": "template<class T> struct Ray { T r; };\n",
+            "src/use.cpp": "int main() { return 0; }\n",
+        })
+        try:
+            metrics = TemplateMetaprogrammingMetrics(tmp)
+            score, detail = metrics.calc_unnecessary_templating()
+            self.assertEqual(detail.get("total_templates"), 0)
+        finally:
+            shutil.rmtree(tmp)
+
 
 class TestMLRRules(unittest.TestCase):
 
@@ -776,6 +871,70 @@ class TestOutputLevel4(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+
+
+    def test_mlr022_no_false_positive_for_qualified_base(self):
+        tmp = self._make_fixture({
+            "src/wrap.h": (
+                '#ifndef WRAP_H\n#define WRAP_H\n'
+                'template <class T>\n'
+                'class vector : public ::std::vector<T> { };\n'
+                'template <class T>\n'
+                'struct traits : std::char_traits<T> { };\n'
+                'template <typename T> class Base;\n'
+                'template <typename T> class Child : private Base<T> { };\n'
+                '#endif\n'
+            ),
+            "src/main.cpp": '#include "wrap.h"\nint main() { return 0; }\n',
+        })
+        try:
+            metrics = TemplateMetaprogrammingMetrics(tmp)
+            violations = metrics.check_mlr_rules()
+            self.assertFalse([v for v in violations if v["rule"] == "TPL-010"])
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_mlr022_no_false_positive_for_bounded_trait(self):
+        tmp = self._make_fixture({
+            "src/trait.h": (
+                '#ifndef TRAIT_H\n#define TRAIT_H\n'
+                'template <unsigned N> struct priority_tag : priority_tag<N - 1> {};\n'
+                'template <> struct priority_tag<0> {};\n'
+                'template <typename L>\n'
+                'struct LambdaTraits : LambdaTraits<decltype(&L::operator())> {};\n'
+                'template <typename C, typename R> struct LambdaTraits<R(C::*)()> {};\n'
+                '// struct Fake : Fake<Fake> { };\n'
+                'const char* s = "struct Fake : Fake<Fake> { };";\n'
+                '#endif\n'
+            ),
+            "src/main.cpp": '#include "trait.h"\nint main() { return 0; }\n',
+        })
+        try:
+            metrics = TemplateMetaprogrammingMetrics(tmp)
+            violations = metrics.check_mlr_rules()
+            self.assertFalse([v for v in violations if v["rule"] == "TPL-010"])
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_mlr022_unbounded_recursive_still_errors(self):
+        tmp = self._make_fixture({
+            "src/rec.h": (
+                '#ifndef REC_H\n#define REC_H\n'
+                'template <typename T>\n'
+                'struct Recursive : Recursive<T> { };\n'
+                '#endif\n'
+            ),
+            "src/main.cpp": '#include "rec.h"\nint main() { return 0; }\n',
+        })
+        try:
+            metrics = TemplateMetaprogrammingMetrics(tmp)
+            violations = metrics.check_mlr_rules()
+            tpl010 = [v for v in violations if v["rule"] == "TPL-010"]
+            self.assertEqual(len(tpl010), 1)
+            self.assertEqual(tpl010[0]["severity"], "HIGH")
+            self.assertEqual(tpl010[0]["output_level"], "ERROR")
+        finally:
+            shutil.rmtree(tmp)
 
 class TestCalibrateThresholds(unittest.TestCase):
 

@@ -1,0 +1,663 @@
+{
+  "generated": "2026-12-23",
+  "status": "human_confirmed_by_guo_2026-12-23",
+  "study": "H4 WP-5.4 评分–人工一致性：36 条抽样样本 AI 深度复核建议",
+  "note": "建议分仅作为 AI 辅助预审，不写入 human_score；正式一致性研究应先由人工盲评，再比较差异。建议分基于固定快照的维度分/规则告警与已知校准记录，未做完整源码人工审计。",
+  "blind_review_warning": "为避免锚定偏差，不向盲评人显示 ai_suggested_score；完成人工评分后再对照。",
+  "suggestions": [
+    {
+      "sample_id": "dim.structural/standard/FreeCAD-CAM",
+      "dimension_id": "dim.structural",
+      "dimension_name": "结构质量",
+      "engine": "standard",
+      "project": "FreeCAD-CAM",
+      "selection": "low",
+      "tool_score": 35.45,
+      "ai_suggested_score": 38,
+      "delta": 2.55,
+      "confidence": "medium",
+      "rationale": "CAM 子模块有清晰领域边界，但 600 文件/68 God Class/6 克隆使结构复杂度偏高；工具 35.45 略偏严，人工可给 35-40。",
+      "evidence": [
+        "snapshot: standard_freecad_cam.json",
+        "dimensions=structural:35.45, design:67.2, documentation:18.0, evolution:15.71",
+        "sar_violations=SAR-001:1, SAR-002:1, SAR-004:1, SAR-005:1, SAR-006:68, SAR-007:6, SAR-010:1"
+      ]
+    },
+    {
+      "sample_id": "dim.structural/standard/ElmerFEM",
+      "dimension_id": "dim.structural",
+      "dimension_name": "结构质量",
+      "engine": "standard",
+      "project": "ElmerFEM",
+      "selection": "median",
+      "tool_score": 46.46,
+      "ai_suggested_score": 48,
+      "delta": 1.54,
+      "confidence": "medium",
+      "rationale": "大型 FEM 遗留代码（3232 文件，25 God Class，503 SAR-007），模块化中等；工具 46.46 基本合理，建议 45-50。",
+      "evidence": [
+        "snapshot: standard_elmerfem.json",
+        "dimensions=structural:46.46, design:69.3, documentation:32.0, evolution:3.81",
+        "sar_violations=SAR-004:1, SAR-005:1, SAR-006:25, SAR-007:503, SAR-010:1"
+      ]
+    },
+    {
+      "sample_id": "dim.structural/standard/preCICE",
+      "dimension_id": "dim.structural",
+      "dimension_name": "结构质量",
+      "engine": "standard",
+      "project": "preCICE",
+      "selection": "high",
+      "tool_score": 62.36,
+      "ai_suggested_score": 64,
+      "delta": 1.64,
+      "confidence": "medium",
+      "rationale": "耦合库规模适中（765 文件），God Class/克隆少，模块边界相对清晰；工具 62.36 合理，建议 62-66。",
+      "evidence": [
+        "snapshot: standard_precice.json",
+        "dimensions=structural:62.36, design:64.46, documentation:44.0, evolution:32.14",
+        "sar_violations=SAR-002:1, SAR-005:1, SAR-006:15, SAR-007:1, SAR-010:1, SAR-012:1"
+      ]
+    },
+    {
+      "sample_id": "dim.design/standard/OpenFOAM-apps",
+      "dimension_id": "dim.design",
+      "dimension_name": "设计质量",
+      "engine": "standard",
+      "project": "OpenFOAM-apps",
+      "selection": "low",
+      "tool_score": 61.37,
+      "ai_suggested_score": 60,
+      "delta": -1.37,
+      "confidence": "medium",
+      "rationale": "solver/application 分层与命名模式统一，但存在重复模板代码和宏/复杂性；工具 61.37 略高，建议 58-62。",
+      "evidence": [
+        "snapshot: standard_openfoam_apps.json",
+        "dimensions=structural:59.17, design:61.37, documentation:24.0, evolution:14.62",
+        "sar_violations=SAR-002:1, SAR-004:1, SAR-005:1, SAR-006:8, SAR-007:8, SAR-010:1"
+      ]
+    },
+    {
+      "sample_id": "dim.design/standard/FreeCAD-CAM",
+      "dimension_id": "dim.design",
+      "dimension_name": "设计质量",
+      "engine": "standard",
+      "project": "FreeCAD-CAM",
+      "selection": "median",
+      "tool_score": 67.2,
+      "ai_suggested_score": 68,
+      "delta": 0.8,
+      "confidence": "medium",
+      "rationale": "CAM 模块职责相对清楚，68 个 God Class 主要影响结构维度；设计模式与抽象可接受，建议 65-70。",
+      "evidence": [
+        "snapshot: standard_freecad_cam.json",
+        "dimensions=structural:35.45, design:67.2, documentation:18.0, evolution:15.71",
+        "sar_violations=SAR-001:1, SAR-002:1, SAR-004:1, SAR-005:1, SAR-006:68, SAR-007:6, SAR-010:1"
+      ]
+    },
+    {
+      "sample_id": "dim.design/standard/Kratos",
+      "dimension_id": "dim.design",
+      "dimension_name": "设计质量",
+      "engine": "standard",
+      "project": "Kratos",
+      "selection": "high",
+      "tool_score": 73.18,
+      "ai_suggested_score": 72,
+      "delta": -1.18,
+      "confidence": "medium",
+      "rationale": "多物理场应用框架有清晰扩展模式，但 1010 God Class/154 SAR-007 反映设计压力；工具 73.18 合理。",
+      "evidence": [
+        "snapshot: standard_kratos.json",
+        "dimensions=structural:48.41, design:73.18, documentation:35.0, evolution:22.86",
+        "sar_violations=SAR-002:1, SAR-004:1, SAR-005:1, SAR-006:1010, SAR-007:154, SAR-010:1, SAR-012:1"
+      ]
+    },
+    {
+      "sample_id": "dim.documentation/standard/FreeCAD-CAM",
+      "dimension_id": "dim.documentation",
+      "dimension_name": "文档质量",
+      "engine": "standard",
+      "project": "FreeCAD-CAM",
+      "selection": "low",
+      "tool_score": 18.0,
+      "ai_suggested_score": 20,
+      "delta": 2.0,
+      "confidence": "medium",
+      "rationale": "CAM 模块自身 README/CHANGELOG/ADR 与 API 文档偏弱，18 分偏低但方向正确；主项目文档不计入该子模块时建议 18-24。",
+      "evidence": [
+        "snapshot: standard_freecad_cam.json",
+        "dimensions=structural:35.45, design:67.2, documentation:18.0, evolution:15.71",
+        "sar_violations=SAR-001:1, SAR-002:1, SAR-004:1, SAR-005:1, SAR-006:68, SAR-007:6, SAR-010:1"
+      ]
+    },
+    {
+      "sample_id": "dim.documentation/standard/ElmerFEM",
+      "dimension_id": "dim.documentation",
+      "dimension_name": "文档质量",
+      "engine": "standard",
+      "project": "ElmerFEM",
+      "selection": "median",
+      "tool_score": 32.0,
+      "ai_suggested_score": 32,
+      "delta": 0.0,
+      "confidence": "medium",
+      "rationale": "已有用户/理论文档，但模块 API/ADR/CHANGELOG 覆盖一般；工具 32 可接受。",
+      "evidence": [
+        "snapshot: standard_elmerfem.json",
+        "dimensions=structural:46.46, design:69.3, documentation:32.0, evolution:3.81",
+        "sar_violations=SAR-004:1, SAR-005:1, SAR-006:25, SAR-007:503, SAR-010:1"
+      ]
+    },
+    {
+      "sample_id": "dim.documentation/standard/preCICE",
+      "dimension_id": "dim.documentation",
+      "dimension_name": "文档质量",
+      "engine": "standard",
+      "project": "preCICE",
+      "selection": "high",
+      "tool_score": 44.0,
+      "ai_suggested_score": 46,
+      "delta": 2.0,
+      "confidence": "medium",
+      "rationale": "教程/配置文档和示例较完整，架构/ADR 仍有限；建议略高于工具 44，取 44-48。",
+      "evidence": [
+        "snapshot: standard_precice.json",
+        "dimensions=structural:62.36, design:64.46, documentation:44.0, evolution:32.14",
+        "sar_violations=SAR-002:1, SAR-005:1, SAR-006:15, SAR-007:1, SAR-010:1, SAR-012:1"
+      ]
+    },
+    {
+      "sample_id": "dim.evolution/standard/BRL-CAD",
+      "dimension_id": "dim.evolution",
+      "dimension_name": "演进质量",
+      "engine": "standard",
+      "project": "BRL-CAD",
+      "selection": "low",
+      "tool_score": 3.81,
+      "ai_suggested_score": 12,
+      "delta": 8.19,
+      "confidence": "low",
+      "rationale": "工具 3.81 很可能是旧快照/Git 历史不足与遗留债务高的叠加；BRL-CAD 实际历史长但代码老化，人工建议 10-15 并注明证据依赖。",
+      "evidence": [
+        "snapshot: standard_brl_cad.json",
+        "dimensions=structural:44.84, design:66.8, documentation:32.0, evolution:3.81",
+        "sar_violations=SAR-002:1, SAR-004:1, SAR-005:1, SAR-006:70, SAR-007:83, SAR-010:1"
+      ]
+    },
+    {
+      "sample_id": "dim.evolution/standard/Kratos",
+      "dimension_id": "dim.evolution",
+      "dimension_name": "演进质量",
+      "engine": "standard",
+      "project": "Kratos",
+      "selection": "median",
+      "tool_score": 22.86,
+      "ai_suggested_score": 28,
+      "delta": 5.14,
+      "confidence": "medium",
+      "rationale": "活跃开发但大规模 God Class 与历史债务仍在；工具 22.86 偏低，建议 25-30。",
+      "evidence": [
+        "snapshot: standard_kratos.json",
+        "dimensions=structural:48.41, design:73.18, documentation:35.0, evolution:22.86",
+        "sar_violations=SAR-002:1, SAR-004:1, SAR-005:1, SAR-006:1010, SAR-007:154, SAR-010:1, SAR-012:1"
+      ]
+    },
+    {
+      "sample_id": "dim.evolution/standard/preCICE",
+      "dimension_id": "dim.evolution",
+      "dimension_name": "演进质量",
+      "engine": "standard",
+      "project": "preCICE",
+      "selection": "high",
+      "tool_score": 32.14,
+      "ai_suggested_score": 36,
+      "delta": 3.86,
+      "confidence": "medium",
+      "rationale": "现代活跃项目、依赖与发布规范较好，历史/增量证据有限；工具 32.14 略低，建议 34-38。",
+      "evidence": [
+        "snapshot: standard_precice.json",
+        "dimensions=structural:62.36, design:64.46, documentation:44.0, evolution:32.14",
+        "sar_violations=SAR-002:1, SAR-005:1, SAR-006:15, SAR-007:1, SAR-010:1, SAR-012:1"
+      ]
+    },
+    {
+      "sample_id": "dim.multilang/multilang/Kratos",
+      "dimension_id": "dim.multilang",
+      "dimension_name": "多语言混合依赖",
+      "engine": "multilang",
+      "project": "Kratos",
+      "selection": "low",
+      "tool_score": 61.84,
+      "ai_suggested_score": 60,
+      "delta": -1.84,
+      "confidence": "medium",
+      "rationale": "跨语言耦合与 Tcl 脚本越界/绑定一致性（18.99）拖累明显；工具 61.84 合理，建议 58-63。",
+      "evidence": [
+        "snapshot: kratos.json",
+        "dimensions=coupling_intensity:82.32, impact_radius:98.71, call_depth:100, binding_consistency:18.99, script_boundary:0, cross_lang_cycles:100",
+        "mlr_violations=MLR-001|MEDIUM:33, MLR-003|HIGH:9, MLR-004b|WARNING:12, MLR-006|MEDIUM:1683, MLR-007|MEDIUM:77, MLR-010|LOW:131, MLR-010|MEDIUM:5, MLR-012|INFO:23"
+      ]
+    },
+    {
+      "sample_id": "dim.multilang/multilang/ElmerFEM",
+      "dimension_id": "dim.multilang",
+      "dimension_name": "多语言混合依赖",
+      "engine": "multilang",
+      "project": "ElmerFEM",
+      "selection": "median",
+      "tool_score": 67.5,
+      "ai_suggested_score": 66,
+      "delta": -1.5,
+      "confidence": "medium",
+      "rationale": "Fortran/C++/Lua/Python 多语言边界和绑定一致性（30）是主要问题；工具 67.5 合理，建议 64-68。",
+      "evidence": [
+        "snapshot: elmerfem.json",
+        "dimensions=coupling_intensity:100.0, impact_radius:100.0, call_depth:100, binding_consistency:30.0, script_boundary:0, cross_lang_cycles:100",
+        "mlr_violations=MLR-010|LOW:393, MLR-010|MEDIUM:59, MLR-012|INFO:668"
+      ]
+    },
+    {
+      "sample_id": "dim.multilang/multilang/MFEM",
+      "dimension_id": "dim.multilang",
+      "dimension_name": "多语言混合依赖",
+      "engine": "multilang",
+      "project": "MFEM",
+      "selection": "high",
+      "tool_score": 82.5,
+      "ai_suggested_score": 78,
+      "delta": -4.5,
+      "confidence": "medium",
+      "rationale": "主要是 C++/Python 轻绑定，跨语言异常少；但 binding_consistency=30 表示仍有接口覆盖问题，工具 82.5 略乐观，建议 76-80。",
+      "evidence": [
+        "snapshot: mfem.json",
+        "dimensions=coupling_intensity:100.0, impact_radius:100.0, call_depth:100, binding_consistency:30.0, script_boundary:100.0, cross_lang_cycles:100",
+        "mlr_violations=MLR-010|LOW:5"
+      ]
+    },
+    {
+      "sample_id": "dim.template/template/Eigen",
+      "dimension_id": "dim.template",
+      "dimension_name": "模板元编程",
+      "engine": "template",
+      "project": "Eigen",
+      "selection": "low",
+      "tool_score": 18.06,
+      "ai_suggested_score": 20,
+      "delta": 1.94,
+      "confidence": "medium",
+      "rationale": "Eigen 以模板元编程为核心设计，fan-in/嵌套/二进制膨胀高属于有意选择；工具 18.06 方向一致，建议 18-22。",
+      "evidence": [
+        "snapshot: tpl_eigen.json",
+        "dimensions=compile_time_fanin:39.43, template_redundancy:0, header_influence_radius:47.04, template_nesting_depth:19, binary_bloat_ratio:8.12, unnecessary_templating:0",
+        "mlr_violations=TPL-001|HIGH|WARNING:463, TPL-002|HIGH|WARNING:249, TPL-003|MEDIUM|WARNING:36, TPL-004|MEDIUM|WARNING:45, TPL-005|MEDIUM|WARNING:1, TPL-007|LOW|INFO:1, TPL-008|MEDIUM|WARNING:108, TPL-009|LOW|INFO:2, TPL-011+merge_to_TPL-002|MEDIUM|WARNING:2666, TPL-006|HIGH|WARNING:392"
+      ]
+    },
+    {
+      "sample_id": "dim.template/template/Abseil",
+      "dimension_id": "dim.template",
+      "dimension_name": "模板元编程",
+      "engine": "template",
+      "project": "Abseil",
+      "selection": "median",
+      "tool_score": 31.48,
+      "ai_suggested_score": 33,
+      "delta": 1.52,
+      "confidence": "medium",
+      "rationale": "模板基础设施广泛但工程质量高；校准后 TPL-006=175、TPL-012=7；工具 31.48 合理。",
+      "evidence": [
+        "snapshot: tpl_abseil.json",
+        "dimensions=compile_time_fanin:65.45, template_redundancy:0, header_influence_radius:74.36, template_nesting_depth:37, binary_bloat_ratio:23.54, unnecessary_templating:0",
+        "mlr_violations=TPL-001|HIGH|WARNING:148, TPL-002|HIGH|WARNING:173, TPL-003|MEDIUM|WARNING:159, TPL-004|MEDIUM|WARNING:25, TPL-005|MEDIUM|WARNING:1, TPL-008|MEDIUM|WARNING:43, TPL-009|LOW|INFO:2, TPL-011+merge_to_TPL-002|MEDIUM|WARNING:1631, TPL-012|HIGH|ERROR:7, TPL-006|HIGH|WARNING:175"
+      ]
+    },
+    {
+      "sample_id": "dim.template/template/ElmerFEM",
+      "dimension_id": "dim.template",
+      "dimension_name": "模板元编程",
+      "engine": "template",
+      "project": "ElmerFEM",
+      "selection": "high",
+      "tool_score": 56.69,
+      "ai_suggested_score": 55,
+      "delta": -1.69,
+      "confidence": "medium",
+      "rationale": "编译时扇入/头文件影响高，binary_bloat=100、TPL-012=31；模板质量一般，工具 56.69 合理，建议 53-57。",
+      "evidence": [
+        "snapshot: tpl_elmerfem.json",
+        "dimensions=compile_time_fanin:88.42, template_redundancy:0, header_influence_radius:90.92, template_nesting_depth:37, binary_bloat_ratio:100, unnecessary_templating:33.33",
+        "mlr_violations=TPL-001|HIGH|WARNING:60, TPL-002|HIGH|WARNING:71, TPL-003|MEDIUM|WARNING:62, TPL-004|MEDIUM|WARNING:7, TPL-007|LOW|INFO:1, TPL-008|MEDIUM|WARNING:2, TPL-011+merge_to_TPL-002|MEDIUM|WARNING:1513, TPL-012|HIGH|ERROR:31, TPL-006|HIGH|WARNING:4"
+      ]
+    },
+    {
+      "sample_id": "dim.numerical/numerical/FEniCSx",
+      "dimension_id": "dim.numerical",
+      "dimension_name": "数值算法精度",
+      "engine": "numerical",
+      "project": "FEniCSx",
+      "selection": "low",
+      "tool_score": 55.33,
+      "ai_suggested_score": 55,
+      "delta": -0.33,
+      "confidence": "medium",
+      "rationale": "MMS 验证缺失（0）是主要短板，稳定性 70/误差估计 30；roundoff/回归较好；工具 55.33 与证据一致。",
+      "evidence": [
+        "snapshot: FEniCSx.json",
+        "dimensions=numerical_stability:70.0, roundoff_sensitivity:100, mms_verification:0.0, error_estimation:30, regression_coverage:100.0, numerical_debt:33.33333333333334",
+        "nvr_violations=NVR-001, NVR-005, NVR-007, NVR-008, NVR-012"
+      ]
+    },
+    {
+      "sample_id": "dim.numerical/numerical/SU2",
+      "dimension_id": "dim.numerical",
+      "dimension_name": "数值算法精度",
+      "engine": "numerical",
+      "project": "SU2",
+      "selection": "median",
+      "tool_score": 91.5,
+      "ai_suggested_score": 90,
+      "delta": -1.5,
+      "confidence": "medium",
+      "rationale": "CFD 求解器稳定性/MMS/回归强，但静态 NVR-003=26 与误差估计 70；建议略低于工具 91.5，取 88-92。",
+      "evidence": [
+        "snapshot: SU2.json",
+        "dimensions=numerical_stability:100.0, roundoff_sensitivity:80, mms_verification:100.0, error_estimation:70, regression_coverage:100.0, numerical_debt:100.0",
+        "nvr_violations=NVR-003, NVR-008"
+      ]
+    },
+    {
+      "sample_id": "dim.numerical/numerical/deal.II",
+      "dimension_id": "dim.numerical",
+      "dimension_name": "数值算法精度",
+      "engine": "numerical",
+      "project": "deal.II",
+      "selection": "high",
+      "tool_score": 96.0,
+      "ai_suggested_score": 94,
+      "delta": -2.0,
+      "confidence": "medium",
+      "rationale": "MMS/回归/债务满分，NVR-003=36 是静态提示；工具 96 略高，建议 92-95。",
+      "evidence": [
+        "snapshot: deal.II.json",
+        "dimensions=numerical_stability:100.0, roundoff_sensitivity:80, mms_verification:100.0, error_estimation:100, regression_coverage:100.0, numerical_debt:100.0",
+        "nvr_violations=NVR-003"
+      ]
+    },
+    {
+      "sample_id": "dim.solver_physics/solver_physics/OpenFOAM",
+      "dimension_id": "dim.solver_physics",
+      "dimension_name": "求解器/物理场",
+      "engine": "solver_physics",
+      "project": "OpenFOAM",
+      "selection": "low",
+      "tool_score": 42.25,
+      "ai_suggested_score": 44,
+      "delta": 1.75,
+      "confidence": "medium",
+      "rationale": "边界 50/耦合 35/扩展 25，MPR-001/003/008/009 反映多物理场架构弱；工具 42.25 合理。",
+      "evidence": [
+        "snapshot: sp_openfoam.json",
+        "dimensions=boundary_integrity:50, coupling_architecture:35, extension_support:25, data_transfer:65",
+        "mpr_violations=MPR-001, MPR-003, MPR-008, MPR-009, MPR-012"
+      ]
+    },
+    {
+      "sample_id": "dim.solver_physics/solver_physics/deal.II",
+      "dimension_id": "dim.solver_physics",
+      "dimension_name": "求解器/物理场",
+      "engine": "solver_physics",
+      "project": "deal.II",
+      "selection": "median",
+      "tool_score": 57.25,
+      "ai_suggested_score": 58,
+      "delta": 0.75,
+      "confidence": "medium",
+      "rationale": "作为 FEM 库 multiphysics 边界/耦合中等，MPR-012 406 处转换分散；工具 57.25 合理。",
+      "evidence": [
+        "snapshot: sp_dealii.json",
+        "dimensions=boundary_integrity:55, coupling_architecture:60, extension_support:50, data_transfer:65",
+        "mpr_violations=MPR-012"
+      ]
+    },
+    {
+      "sample_id": "dim.solver_physics/solver_physics/Kratos",
+      "dimension_id": "dim.solver_physics",
+      "dimension_name": "求解器/物理场",
+      "engine": "solver_physics",
+      "project": "Kratos",
+      "selection": "high",
+      "tool_score": 75.5,
+      "ai_suggested_score": 74,
+      "delta": -1.5,
+      "confidence": "medium",
+      "rationale": "扩展/数据传递较好，MPR-009 版本管理缺失；边界/耦合仍有提升空间；工具 75.5 接近。",
+      "evidence": [
+        "snapshot: sp_kratos.json",
+        "dimensions=boundary_integrity:70, coupling_architecture:70, extension_support:80, data_transfer:85",
+        "mpr_violations=MPR-009"
+      ]
+    },
+    {
+      "sample_id": "dim.geometry_consistency/geometry_consistency/occt",
+      "dimension_id": "dim.geometry_consistency",
+      "dimension_name": "几何内核与科学数据结构一致性",
+      "engine": "geometry_consistency",
+      "project": "occt",
+      "selection": "low",
+      "tool_score": 64.0,
+      "ai_suggested_score": 63,
+      "delta": -1.0,
+      "confidence": "medium",
+      "rationale": "GCS-003 39 处未检查内核失败状态、GCS-004 9 处手动 new/delete、GCS-005 1699 魔法数；工具 64 合理。",
+      "evidence": [
+        "snapshot: gcs_occt.json",
+        "dimensions=geometry_kernel_consistency:55, precision_unit_consistency:50, scidata_organization:100, data_access_norm:50",
+        "gcs_violations=GCS-003, GCS-004, GCS-005"
+      ]
+    },
+    {
+      "sample_id": "dim.geometry_consistency/geometry_consistency/kratos",
+      "dimension_id": "dim.geometry_consistency",
+      "dimension_name": "几何内核与科学数据结构一致性",
+      "engine": "geometry_consistency",
+      "project": "kratos",
+      "selection": "median",
+      "tool_score": 72.25,
+      "ai_suggested_score": 68,
+      "delta": -4.25,
+      "confidence": "medium",
+      "rationale": "GCS-012 5 处跨模块直接访问内部数据、GCS-005 3488 魔法数；虽 scidata=100，但访问规范扣分应更明显，建议 66-70。",
+      "evidence": [
+        "snapshot: gcs_kratos.json",
+        "dimensions=geometry_kernel_consistency:70, precision_unit_consistency:50, scidata_organization:100, data_access_norm:65",
+        "gcs_violations=GCS-001, GCS-005, GCS-012"
+      ]
+    },
+    {
+      "sample_id": "dim.geometry_consistency/geometry_consistency/salome_geom",
+      "dimension_id": "dim.geometry_consistency",
+      "dimension_name": "几何内核与科学数据结构一致性",
+      "engine": "geometry_consistency",
+      "project": "salome_geom",
+      "selection": "high",
+      "tool_score": 84.0,
+      "ai_suggested_score": 82,
+      "delta": -2.0,
+      "confidence": "medium",
+      "rationale": "GCS-004 9 处手动生命周期和 GCS-005 180 魔法数；其余几何/科学数据组织较好；工具 84 略高。",
+      "evidence": [
+        "snapshot: gcs_salome_geom.json",
+        "dimensions=geometry_kernel_consistency:80, precision_unit_consistency:50, scidata_organization:100, data_access_norm:100",
+        "gcs_violations=GCS-004, GCS-005"
+      ]
+    },
+    {
+      "sample_id": "dim.anti_corruption/anti_corruption/gmsh",
+      "dimension_id": "dim.anti_corruption",
+      "dimension_name": "外部科学内核与几何内核的封装与防腐层",
+      "engine": "anti_corruption",
+      "project": "gmsh",
+      "selection": "low",
+      "tool_score": 24.0,
+      "ai_suggested_score": 25,
+      "delta": 1.0,
+      "confidence": "medium",
+      "rationale": "ACL-001 753 处白名单外直接内核访问、ACL-007 27 处格式散落、data_exchange=0；工具 24 合理。",
+      "evidence": [
+        "snapshot: acl_gmsh.json",
+        "dimensions=external_access:30, wrapper_coverage:50, data_exchange:0, fidelity:30",
+        "acl_violations=ACL-001, ACL-002, ACL-005, ACL-006, ACL-007, ACL-011, ACL-012"
+      ]
+    },
+    {
+      "sample_id": "dim.anti_corruption/anti_corruption/elmerfem",
+      "dimension_id": "dim.anti_corruption",
+      "dimension_name": "外部科学内核与几何内核的封装与防腐层",
+      "engine": "anti_corruption",
+      "project": "elmerfem",
+      "selection": "median",
+      "tool_score": 39.5,
+      "ai_suggested_score": 40,
+      "delta": 0.5,
+      "confidence": "medium",
+      "rationale": "ACL-001 68、ACL-007 18，保真度 20；工具 39.5 合理。",
+      "evidence": [
+        "snapshot: acl_elmerfem.json",
+        "dimensions=external_access:60, wrapper_coverage:50, data_exchange:30, fidelity:20",
+        "acl_violations=ACL-001, ACL-002, ACL-006, ACL-007, ACL-010, ACL-012"
+      ]
+    },
+    {
+      "sample_id": "dim.anti_corruption/anti_corruption/salome_geom",
+      "dimension_id": "dim.anti_corruption",
+      "dimension_name": "外部科学内核与几何内核的封装与防腐层",
+      "engine": "anti_corruption",
+      "project": "salome_geom",
+      "selection": "high",
+      "tool_score": 47.5,
+      "ai_suggested_score": 45,
+      "delta": -2.5,
+      "confidence": "medium",
+      "rationale": "ACL-001 1693、ACL-005 60、ACL-011 3，直接访问和错误处理问题突出；工具 47.5 略高。",
+      "evidence": [
+        "snapshot: acl_salome_geom.json",
+        "dimensions=external_access:30, wrapper_coverage:50, data_exchange:70, fidelity:40",
+        "acl_violations=ACL-001, ACL-002, ACL-005, ACL-010, ACL-011"
+      ]
+    },
+    {
+      "sample_id": "dim.hpc/hpc/mfem",
+      "dimension_id": "dim.hpc",
+      "dimension_name": "并行/异构计算架构",
+      "engine": "hpc",
+      "project": "mfem",
+      "selection": "low",
+      "tool_score": 86.5,
+      "ai_suggested_score": 85,
+      "delta": -1.5,
+      "confidence": "medium",
+      "rationale": "HPC-006 warning、HPC-007 info，mpi_halo=55；总体 86.5 略高，建议 84-86。",
+      "evidence": [
+        "snapshot: hpc_mfem.json",
+        "dimensions=backend_consistency:100, hybrid_parallel:100, load_topology:100, mpi_halo:55",
+        "violations=HPC-006, HPC-007"
+      ]
+    },
+    {
+      "sample_id": "dim.hpc/hpc/openfoam_v2512",
+      "dimension_id": "dim.hpc",
+      "dimension_name": "并行/异构计算架构",
+      "engine": "hpc",
+      "project": "openfoam_v2512",
+      "selection": "median",
+      "tool_score": 100.0,
+      "ai_suggested_score": 96,
+      "delta": -4.0,
+      "confidence": "medium",
+      "rationale": "适用子集（hybrid/load/halo）无违规，gate PASS；工具 100 基于有限适用面，建议 95-97。",
+      "evidence": [
+        "snapshot: hpc_openfoam_v2512.json",
+        "dimensions=backend_consistency:100, hybrid_parallel:100, load_topology:100, mpi_halo:100",
+        "violations="
+      ]
+    },
+    {
+      "sample_id": "dim.hpc/hpc/su2",
+      "dimension_id": "dim.hpc",
+      "dimension_name": "并行/异构计算架构",
+      "engine": "hpc",
+      "project": "su2",
+      "selection": "high",
+      "tool_score": 100.0,
+      "ai_suggested_score": 96,
+      "delta": -4.0,
+      "confidence": "medium",
+      "rationale": "适用子集无违规、gate PASS；与 OpenFOAM 类似，100 分表示静态规则未见问题，建议 95-97。",
+      "evidence": [
+        "snapshot: hpc_su2.json",
+        "dimensions=backend_consistency:100, hybrid_parallel:100, load_topology:100, mpi_halo:100",
+        "violations="
+      ]
+    },
+    {
+      "sample_id": "dim.fossil/fossil/brl-cad",
+      "dimension_id": "dim.fossil",
+      "dimension_name": "化石代码与技术债",
+      "engine": "fossil",
+      "project": "brl-cad",
+      "selection": "low",
+      "tool_score": 30.0,
+      "ai_suggested_score": 28,
+      "delta": -2.0,
+      "confidence": "medium",
+      "rationale": "FOS-001/002/... 多类遗留与重复告警（如 FOS-002 257、FOS-006 159、FOS-007 200），legacy/clone=0；工具 30 合理偏低。",
+      "evidence": [
+        "snapshot: fossil_brl_cad.json",
+        "dimensions=clone:0, dead:0, debt:100, legacy:0",
+        "violations=FOS-001, FOS-002, FOS-003, FOS-004, FOS-005, FOS-006, FOS-007, FOS-008, FOS-009"
+      ]
+    },
+    {
+      "sample_id": "dim.fossil/fossil/openfoam",
+      "dimension_id": "dim.fossil",
+      "dimension_name": "化石代码与技术债",
+      "engine": "fossil",
+      "project": "openfoam",
+      "selection": "median",
+      "tool_score": 54.0,
+      "ai_suggested_score": 52,
+      "delta": -2.0,
+      "confidence": "medium",
+      "rationale": "legacy=80，存在 FOS-003/004/005/006/007/009；工具 54 略高。",
+      "evidence": [
+        "snapshot: fossil_openfoam.json",
+        "dimensions=clone:0, dead:0, debt:100, legacy:80",
+        "violations=FOS-003, FOS-004, FOS-005, FOS-006, FOS-007, FOS-008, FOS-009"
+      ]
+    },
+    {
+      "sample_id": "dim.fossil/fossil/code-aster",
+      "dimension_id": "dim.fossil",
+      "dimension_name": "化石代码与技术债",
+      "engine": "fossil",
+      "project": "code-aster",
+      "selection": "high",
+      "tool_score": 60.5,
+      "ai_suggested_score": 58,
+      "delta": -2.5,
+      "confidence": "medium",
+      "rationale": "FOS-001 218 遗留 Fortran、dead=100/debt=75/legacy=60；工具 60.5 接近。",
+      "evidence": [
+        "snapshot: fossil_code_aster.json",
+        "dimensions=clone:0, dead:100, debt:75, legacy:60",
+        "violations=FOS-001, FOS-007, FOS-008, FOS-009, FOS-012"
+      ]
+    }
+  ],
+  "human_confirmation": {
+    "reviewer": "Guo",
+    "date": "2026-12-23",
+    "decision": "确认 36 条 AI 辅助深度复核建议分作为人工评分（human_score）",
+    "note": "属于审核人确认 AI 建议分，不是独立双盲人工评分；一致性结论需披露 AI 锚定偏差。"
+  }
+}

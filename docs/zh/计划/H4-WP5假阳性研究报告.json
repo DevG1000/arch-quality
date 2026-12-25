@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22",
+  "generated": "2026-12-23",
   "target_fp": 0.1,
   "source_total": 115,
   "annotation_status": "ai_first_pass_pending_human_confirmation",
@@ -23,7 +23,7 @@
       0.2817,
       0.6067
     ],
-    "uncertain_as_fp_rate": 0.6731,
+    "uncertain_as_fp_rate": 0.4857,
     "status": "FAIL"
   },
   "per_rule": [

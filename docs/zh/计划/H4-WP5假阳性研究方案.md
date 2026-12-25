@@ -12,6 +12,7 @@
 - numerical / solver_physics 由 raw 前缀归属获得样本；hpc 无 BRL-CAD/FreeCAD 样本，登记 not_available（不伪造样本）；
 - 标注：2026-12-22 **AI 辅助初筛**完成，115/115 有 label（TP/FP/UNCERTAIN）；`reviewer=AI-assisted first pass`，需人工确认；
 - 汇总工具：`scripts/wp5_fp_score.py` → 核心 FP 14/32=**43.75% FAIL**（95% CI 28.2%–60.7%；UNCERTAIN 计入 FP 时 48.57%）；明细见 `H4-WP5假阳性研究报告.md` 与 `H4-WP5假阳性校准记录.md`。
+- 2026-12-23：完成第一轮校准（TPL-010/NVR-003/MLR-003/MLR-004/MLR-008），配对复核 105 条、核心 25（TP20/FP0/UNCERTAIN5）；Guo 人工确认 5 条核心 UNCERTAIN（NVR-003×2 TP、MPR-008×1 FP、TPL-006×2 FP），复评核心 TP22/FP3/UNCERTAIN0=12% FAIL；随后完成第二轮规则校准（TPL-006 去重/类型参数/小写模板/第三方排除；MPR-008 模块聚合/source-only 依赖/1-2 循环 WARNING）与配对复核：核心 24 条 TP22/FP2/UNCERTAIN0，主口径 8.33% PASS（Wilson 95% CI 2.32%–25.85%）；残留 2 条 TPL-006 FP 及未全量人工确认仍需注明；详见 `H4-WP5假阳性校准记录.md` §5.5–5.6。
 
 ## 1. 范围
 

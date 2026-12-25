@@ -1,11 +1,11 @@
 {
   "project": "SU2",
-  "overall": 64.0,
+  "overall": 66.5,
   "is_multiphysics": true,
   "dimensions": {
     "boundary_integrity": 70,
     "coupling_architecture": 70,
-    "extension_support": 50,
+    "extension_support": 60,
     "data_transfer": 65
   },
   "mpr_violations": [
@@ -13,9 +13,9 @@
       "rule": "MPR-008",
       "name": "跨模块依赖关系",
       "severity": "MEDIUM",
-      "output_level": "ERROR",
-      "count": 5,
-      "detail": "模块依赖图中发现 5 个循环依赖"
+      "output_level": "WARNING",
+      "count": 1,
+      "detail": "模块依赖图中发现 1 个循环依赖: common → su2_cfd → common"
     },
     {
       "rule": "MPR-009",

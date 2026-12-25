@@ -30,7 +30,6 @@
     "cross_lang_cycles": 100
   },
   "mlr_violations": {
-    "MLR-008|HIGH": 1,
     "MLR-010|LOW": 393,
     "MLR-010|MEDIUM": 59,
     "MLR-012|INFO": 668
@@ -46,7 +45,6 @@
     "call_hit_rate": 0.9963
   },
   "required_mlr_rules": [
-    "MLR-008",
     "MLR-010",
     "MLR-012"
   ]

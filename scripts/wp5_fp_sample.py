@@ -138,7 +138,7 @@ def _from_fossil(project, root):
     return out
 
 
-def _rr_select(items, limit, rng):
+def _rr_select(items, limit, rng, include_all_core=False):
     if len(items) <= limit:
         return list(items)
     core = [x for x in items if x.get("core_rule")]
@@ -153,6 +153,29 @@ def _rr_select(items, limit, rng):
             rng.shuffle(g)
         return [out[k] for k in sorted(out)]
 
+    if include_all_core:
+        # fresh/最终复核：所有核心规则 finding 全量纳入；非核心按 limit 剩余额度补足
+        gs_core = groups(core)
+        idx = 0
+        while any(idx < len(g) for g in gs_core):
+            for g in gs_core:
+                if idx < len(g):
+                    chosen.append(g[idx])
+            idx += 1
+        remaining = max(0, limit - len(chosen))
+        if remaining > 0 and other:
+            gs_other = groups(other)
+            idx = 0
+            while remaining > 0 and any(idx < len(g) for g in gs_other):
+                for g in gs_other:
+                    if remaining <= 0:
+                        break
+                    if idx < len(g):
+                        chosen.append(g[idx])
+                        remaining -= 1
+                idx += 1
+        return chosen
+
     for pool in (core, other):
         gs = groups(pool)
         idx = 0
@@ -166,11 +189,15 @@ def _rr_select(items, limit, rng):
     return chosen
 
 
-def collect(root=ROOT):
+def collect(root=ROOT, seed=SEED, raw_files=None, limit=LIMIT_PER_PROJECT_ENGINE,
+            include_all_core=False):
+    raw_files = raw_files or RAW_FILES
     raw_samples = []
-    for project, rel in RAW_FILES.items():
+    for project, rel in raw_files.items():
         raw_samples.extend(_from_raw(project, rel, root))
-    raw_samples.extend(_from_fossil("BRL-CAD", root))
+    # 旧 h3 基线不含 FOS；若当前全量报告已包含 FOS 则不重复追加快照
+    if not any(x.get("engine") == "fossil" for x in raw_samples):
+        raw_samples.extend(_from_fossil("BRL-CAD", root))
 
     # 可用性矩阵
     availability = []
@@ -198,10 +225,10 @@ def collect(root=ROOT):
                     "reason": "该项目的综合原始报告/快照未产出此引擎违规（按 N/A 处理）",
                 })
 
-    rng = random.Random(SEED)
+    rng = random.Random(seed)
     selected = []
     for (project, engine), items in sorted(by_pe.items()):
-        picked = _rr_select(items, LIMIT_PER_PROJECT_ENGINE, rng)
+        picked = _rr_select(items, limit, rng, include_all_core=include_all_core)
         for i, s in enumerate(picked, 1):
             s["sample_id"] = f"{project}/{engine}/{s['rule']}/{i:02d}"
             selected.append(s)
@@ -222,12 +249,18 @@ def collect(root=ROOT):
 
     return {
         "generated": datetime.date.today().isoformat(),
-        "seed": SEED,
-        "limit_per_project_engine": LIMIT_PER_PROJECT_ENGINE,
+        "seed": seed,
+        "limit_per_project_engine": limit,
+        "all_core": bool(include_all_core),
         "core_rule_definition": "severity=HIGH 或 output_level=ERROR 或 confirmed=true",
         "target_fp": "核心规则 FP <= 10%",
         "annotation_status": "pending_human_review",
-        "source_note": "h3_pre_norm 综合原始报告（2026-10-21）按 rule 前缀归属引擎；标准/模板/数值/求解器/几何/防腐均来自该报告；fossil 来自 BRL-CAD 回归快照。",
+        "source_note": (
+            f"输入原始报告：{', '.join(raw_files.values())}；按 rule 前缀归属引擎；"
+            + ("核心规则全量纳入（all_core=true）；" if include_all_core else "")
+            + ("fossil 来自 BRL-CAD 回归快照。" if not any(
+                x.get("engine") == "fossil" for x in raw_samples) else "fossil 来自当前综合原始报告。")
+        ),
         "summary": summary,
         "samples": selected,
     }
@@ -240,7 +273,7 @@ def render_md(data):
         "",
         f"> 生成日期：{data['generated']}",
         "> 脚本：`scripts/wp5_fp_sample.py`",
-        f"> 种子：{data['seed']}；每 project×engine 上限：{data['limit_per_project_engine']}",
+        f"> 种子：{data['seed']}；每 project×engine 上限：{data['limit_per_project_engine']}；核心全量：{data.get('all_core', False)}",
         f"> 核心规则定义：{data['core_rule_definition']}",
         f"> 目标：{data['target_fp']}；标注状态：{data['annotation_status']}",
         f"> 来源：{data['source_note']}",
@@ -291,11 +324,27 @@ def render_md(data):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Generate WP-5.3 FP sample frame")
     ap.add_argument("--out-dir", default=os.path.join(ROOT, "docs", "zh", "计划"))
+    ap.add_argument("--seed", type=int, default=SEED)
+    ap.add_argument("--limit", type=int, default=LIMIT_PER_PROJECT_ENGINE)
+    ap.add_argument("--raw-prefix", default="",
+                    help="baseline_data 中原始报告前缀；例 h4_wp53_final -> h4_wp53_final_brl_cad.json")
+    ap.add_argument("--out-prefix", default="H4-WP5假阳性抽检样本",
+                    help="输出文件前缀，默认旧行为 H4-WP5假阳性抽检样本")
+    ap.add_argument("--all-core", action="store_true",
+                    help="核心规则 finding 全量纳入，不受每 project×engine limit 截断")
     args = ap.parse_args(argv)
-    data = collect()
+    raw_files = None
+    if args.raw_prefix:
+        pfx = args.raw_prefix
+        raw_files = {
+            "BRL-CAD": f"docs/zh/计划/baseline_data/{pfx}_brl_cad.json",
+            "FreeCAD": f"docs/zh/计划/baseline_data/{pfx}_freecad_src.json",
+        }
+    data = collect(root=ROOT, seed=args.seed, raw_files=raw_files,
+                   limit=args.limit, include_all_core=args.all_core)
     os.makedirs(args.out_dir, exist_ok=True)
-    jp = os.path.join(args.out_dir, "H4-WP5假阳性抽检样本.json")
-    mp = os.path.join(args.out_dir, "H4-WP5假阳性抽检样本.md")
+    jp = os.path.join(args.out_dir, args.out_prefix + ".json")
+    mp = os.path.join(args.out_dir, args.out_prefix + ".md")
     with open(jp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")

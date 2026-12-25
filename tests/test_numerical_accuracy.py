@@ -548,6 +548,77 @@ class TestNVR009(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+class TestNvr003Calibration(unittest.TestCase):
+    """NVR-003 校准：高置信相消形态正例 / 普通索引坐标负例。"""
+
+    def _make(self, files):
+        tmp = tempfile.mkdtemp()
+        for path, content in files.items():
+            full = os.path.join(tmp, path)
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            with open(full, "w", encoding="utf-8") as f:
+                f.write(content)
+        return tmp
+
+    def test_strong_cancellation_sites_trigger(self):
+        tmp = self._make({
+            "src/solver.cpp": (
+                "// solver\n"
+                "double c = sqrt(a) - sqrt(b);\n"
+                "double d = sum - total;\n"
+                "double e = a*a - b*b;\n"
+            ),
+        })
+        try:
+            m = NumericalAccuracyMetrics(tmp)
+            rules = m.check_nvr_rules()
+            hits = [r for r in rules if r["rule"] == "NVR-003"]
+            self.assertTrue(hits, "高置信相消形态应触发 NVR-003")
+            self.assertGreaterEqual(hits[0]["count"], 3)
+            self.assertEqual(hits[0]["output_level"], "ERROR")
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_plain_single_letter_subtraction_no_trigger(self):
+        tmp = self._make({
+            "src/solver.cpp": (
+                "// solver, index/coordinate subtraction should not trigger\n"
+                "for (int i = 0; i < 10; i++) { int j = i - 1; int k = j - 2; }\n"
+                "double dx = x - b.x;\n"
+                "double dy = y - b.y;\n"
+                "const char* s = \"double bad = sqrt(a) - sqrt(b);\";\n"
+                "/* double worse = exp(x) - exp(y); */\n"
+            ),
+        })
+        try:
+            m = NumericalAccuracyMetrics(tmp)
+            rules = m.check_nvr_rules()
+            self.assertFalse([r for r in rules if r["rule"] == "NVR-003"],
+                             "普通减法/注释/字符串不应触发 NVR-003")
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_sites_counted_not_files(self):
+        tmp = self._make({
+            "src/a.cpp": (
+                "// solver\n"
+                "double a1 = sqrt(x) - sqrt(y);\n"
+                "double a2 = sum - total;\n"
+            ),
+            "src/b.cpp": (
+                "// solver\n"
+                "double b1 = exp(x) - exp(y);\n"
+                "double b2 = p*p - q*q;\n"
+            ),
+        })
+        try:
+            m = NumericalAccuracyMetrics(tmp)
+            score, detail = m.calc_roundoff_sensitivity()
+            self.assertEqual(detail["cancellation_sites"], 4)
+        finally:
+            shutil.rmtree(tmp)
+
+
 
 if __name__ == "__main__":
     unittest.main()

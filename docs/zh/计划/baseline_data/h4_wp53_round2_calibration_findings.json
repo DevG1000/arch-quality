@@ -1,0 +1,101 @@
+{
+  "generated": "2026-12-23",
+  "note": "WP-5.3 规则校准后受影响规则当前输出（TPL-006/TPL-010/MLR-003/MLR-004/MLR-008/NVR-003/MPR-008）",
+  "changed_rules": [
+    "TPL-006",
+    "TPL-010",
+    "MLR-003",
+    "MLR-004",
+    "MLR-008",
+    "NVR-003",
+    "MPR-008"
+  ],
+  "projects": {
+    "BRL-CAD": {
+      "root": "D:\\opensource\\BRL-CAD",
+      "rules": {
+        "TPL-006": [
+          {
+            "rule": "TPL-006",
+            "name": "虚泛型（镀金模板）",
+            "severity": "HIGH",
+            "output_level": "WARNING",
+            "count": 80,
+            "detail": "80/244 个模板仅使用一种类型或未实例化（未实例化: 3）",
+            "waivable": true
+          }
+        ],
+        "TPL-010": [],
+        "MLR-003": [],
+        "MLR-004": [],
+        "MLR-008": [],
+        "NVR-003": [
+          {
+            "rule": "NVR-003",
+            "name": "相消性损失",
+            "severity": "HIGH",
+            "output_level": "WARNING",
+            "count": 14,
+            "detail": "发现 14 处潜在的相消性损失模式"
+          }
+        ],
+        "MPR-008": []
+      }
+    },
+    "FreeCAD": {
+      "root": "D:\\opensource\\FreeCAD\\src",
+      "rules": {
+        "TPL-006": [
+          {
+            "rule": "TPL-006",
+            "name": "虚泛型（镀金模板）",
+            "severity": "HIGH",
+            "output_level": "WARNING",
+            "count": 42,
+            "detail": "42/175 个模板仅使用一种类型或未实例化（未实例化: 4）",
+            "waivable": true
+          }
+        ],
+        "TPL-010": [],
+        "MLR-003": [
+          {
+            "rule": "MLR-003",
+            "name": "绑定层签名不匹配",
+            "severity": "HIGH",
+            "count": 3,
+            "detail": "Mod\\CAM\\libarea\\pyarea.cpp: 3 处 .def() 绑定遗漏头文件默认参数: ['On->On', 'OffsetForward->OffsetForward', 'FitArcs->FitArcs']"
+          },
+          {
+            "rule": "MLR-003",
+            "name": "绑定层签名不匹配",
+            "severity": "HIGH",
+            "count": 1,
+            "detail": "Mod\\MeshPart\\App\\MeshFlatteningPy.cpp: 1 处 .def() 绑定遗漏头文件默认参数: ['transform->transform']"
+          }
+        ],
+        "MLR-004": [],
+        "MLR-008": [],
+        "NVR-003": [
+          {
+            "rule": "NVR-003",
+            "name": "相消性损失",
+            "severity": "HIGH",
+            "output_level": "WARNING",
+            "count": 17,
+            "detail": "发现 17 处潜在的相消性损失模式"
+          }
+        ],
+        "MPR-008": [
+          {
+            "rule": "MPR-008",
+            "name": "跨模块依赖关系",
+            "severity": "MEDIUM",
+            "output_level": "ERROR",
+            "count": 30,
+            "detail": "模块依赖图中发现 30 个循环依赖: application → applicationpy → application；application → applicationpy → documentobserverpython → application"
+          }
+        ]
+      }
+    }
+  }
+}

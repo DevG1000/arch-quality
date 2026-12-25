@@ -45,6 +45,23 @@ class TestWP5FPStudy(unittest.TestCase):
             self.assertEqual(rep["core"]["status"], "PENDING")
             self.assertEqual(rep["labeled"], 0)
 
+    def test_uncertain_as_fp_sensitivity(self):
+        """敏感性口径 = (FP+UNCERTAIN)/(TP+FP+UNCERTAIN)，不能取倒数。"""
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from wp5_fp_score import score
+        data = {"annotation_status": "ai_first_pass_pending_human_confirmation",
+                "samples": [
+                    {"engine": "template", "rule": "TPL-001", "core_rule": True, "label": "TP"},
+                    {"engine": "template", "rule": "TPL-002", "core_rule": True, "label": "UNCERTAIN"},
+                    {"engine": "template", "rule": "TPL-003", "core_rule": True, "label": "FP"},
+                ]}
+        res = score(data)
+        self.assertEqual(res["core"]["tp"], 1)
+        self.assertEqual(res["core"]["fp"], 1)
+        self.assertEqual(res["core"]["uncertain"], 1)
+        self.assertAlmostEqual(res["core"]["fp_rate"], 0.5, places=4)
+        self.assertAlmostEqual(res["core"]["uncertain_as_fp_rate"], 2 / 3, places=4)
+
     def test_annotated_pass_and_fail_scoring(self):
         with tempfile.TemporaryDirectory() as tmp:
             r = subprocess.run(

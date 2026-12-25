@@ -3,6 +3,18 @@
 > 发布号：ARCHQ-2027.1
 > 维护：arch-quality
 
+## [0.4] - 2026-12-24
+
+### Changed
+- `RELEASE_MANIFEST.json`：`status: draft` → `released`，发布日期更新为 2026-12-24；
+- 发布元数据与 `reference_dataset.json`（第二轮规则校准后 expected 同步）、回归快照一致。
+
+### Added
+- H4 WP-6 发布节奏/版本策略、季度评审记录、采用度基线看板、H4→H5 移交清单。
+
+### Known
+- 最终 `h4-closeout-*` tag、外部三方评审签署与外部采用度采集仍待完成。
+
 ## [0.3] - 2026-12-21
 
 ### Added

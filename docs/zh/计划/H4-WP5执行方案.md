@@ -75,18 +75,32 @@
   - `H4-WP5假阳性抽检明细.json`（或 csv）
   - 校准/降级记录（若 FP >10%）
 - 验收：**核心规则 FP ≤10%**。
+- 2026-12-24 进展：按 WP-5.3 收口 ① 生成当前版本全量原始报告（不覆盖冻结 h3 基线）：
+  - `baseline_data/h4_wp53_final_brl_cad.json`（BRL-CAD，360s 级，overall 53.71）
+  - `baseline_data/h4_wp53_final_freecad_src.json`（FreeCAD/src，overall 49.19）
+  - 下一步 ②：以新固定 seed 从这两份当前原始报告做 fresh random resample，核心规则全量纳入。
+  - 2026-12-24 已完成 ②：`scripts/wp5_fp_sample.py` 增加 `--seed/--raw-prefix/--out-prefix/--all-core`；以 seed=20261224 生成 `H4-WP5最终假阳性抽检样本.json/.md`（总 124、核心 27；核心全量纳入；fossil/MPR-008/TPL-006 等均覆盖）；下一步 ③：AI 初筛 + Guo 人工确认。
+
+- 2026-12-24 fresh sample FAIL 后修复并重做：
+  - 规则：MPR-008 `_module_of_path` 全通用目录回退到最后通用目录（`src/App/* -> app`，不再按文件名拆伪模块）；TPL-006 排除 geogram/GTE/QuickHull/detria/earcut 等 vendored 路径，并跳过依赖模板自身参数名（T/Real/Scalar 等）的类型使用；
+  - 当前全量原始报告：`baseline_data/h4_wp53_final2_{brl_cad,freecad_src}.json`；
+  - 新 fresh sample（seed=20261225）：`H4-WP5最终假阳性抽检样本-v2.json/.md`（123 条，核心 26；MPR-008 已消失；TPL-006 降为 BRL 16/155、FreeCAD 34/175）；
+  - AI 初筛 123/123：核心 TP24/FP2（FP 7.69%，Wilson 2.14%–24.14%）PASS，待 Guo 人工确认；
+  - 模板/求解器回归快照已刷新。
 
 ### 5.4 评分–人工一致性
 - 方法：见 `H4-WP5一致性与效度研究方案.md`；
+- 2026-12-23 已建立 `scripts/wp5_consistency.py`；2026-12-24 按下一步动作将抽样框扩为 12 维 × 目标 5 项 = 60 条（`H4-WP5评分一致性抽样.json/.md`，保留原 36 条已确认样本并新增 24 条非端点随机构成；HPC/fossil 纳入参考合成样本）；原 36 条报告存档为 `H4-WP5评分一致性报告-36样本-AI确认.md`，2026-12-24 Guo 确认新增 24 条（真实样本同 AI 建议分，synthetic 样本 AI 建议分-2）后，60/60 已评分；运行 `wp5_consistency.py` 得到 12/12 维度 PASS（Spearman 0.8721–1.0、±10=100%、ICC 0.8807–0.9929、MAE 0.90–6.10）；仍属 AI 锚定/非盲确认口径；
 - 按维度抽样人工评分 vs 工具评分；
 - 统计 Spearman / Kendall / ICC 与 ±10 分一致率；
 - 输出：`H4-WP5评分一致性报告.md`；
-- 验收：达到约定系数阈值；未达标维度登记原因与改进行动。
+- 验收：达到约定系数阈值；未达标维度登记原因与改进动作；原 36 条由 Guo 确认 AI 建议分作为人工评分，36 样本报告为 PASS 12/12；扩样后 60/60 已评分（原 36 条 + 新增 24 条），报告 PASS 12/12；注意全部 human_score 仍为 Guo 确认 AI 建议分（synthetic 减 2），属 AI 锚定/非盲确认。
 
 ### 5.5 威胁效度研究
 - 覆盖构念效度、内部效度、外部效度、结论效度；
+- 2026-12-23 已完成初版 `H4-WP5威胁效度报告.md`（四类效度威胁 × 证据 × 缓解 × 残余风险；10 项 KNOWN_HOLES）；
 - 输出：`H4-WP5威胁效度报告.md`；
-- 验收：列出主要威胁、证据、缓解措施与 KNOWN_HOLES。
+- 验收：列出主要威胁、证据、缓解措施与 KNOWN_HOLES；2026-12-23 已纳入 WP-5.4 评分结果与 AI 锚定限制；后续随独立盲评与重抽更新。
 
 ## 4. 时间安排（建议 6 周）
 
@@ -116,3 +130,9 @@
 | fossil 适用样本少 | 已补 2 个阳性合成样本，达到 9 适用；保留阴性排除记录 |
 | FP 超 10% | 阈值校准/降级 candidate/KNOWN_HOLE 登记，不掩盖 |
 | 一致性系数不达标 | 按维度分析原因，区分规则误报与人工评分主观性 |
+
+### 5.3 最终收口结果（2026-12-24）
+- 规则修复后 final2 原始报告 + v2 fresh sample（seed=20261225，123 条、核心 26）；
+- Guo 确认 v2 AI 初筛 123/123，核心 `TP=24/FP=2/UNCERTAIN=0`，`FP=2/26=7.69%`（Wilson 95% CI `2.14%–24.14%`）→ **PASS**；
+- 残余 2 条核心 FP 为 TPL-006（BRL 16/155、FreeCAD 34/175），登记 KH-01；
+- **WP-5.3 收口 PASS（点估计）；CI 上限仍 >10%，保留 KNOWN_HOLE 与后续独立盲评建议。**

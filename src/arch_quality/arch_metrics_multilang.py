@@ -108,6 +108,33 @@ _SUBROUTINE_DECL_RE = re.compile(
 )
 
 
+# 系统库/Python 运行时库：ctypes 用于这些库时不是“访问引擎内部符号”
+_SYSTEM_CTYPES_LIBS = (
+    "coretext", "corefoundation", "coregraphics", "cocoa", "appkit",
+    "libc", "libm", "libdl", "libpthread", "librt", "libsystem",
+    "kernel32", "user32", "gdi32", "advapi32", "ole32", "oleaut32",
+    "shell32", "ws2_32", "ntdll", "pythonapi", "libpython",
+)
+
+
+def _ctypes_targets_internal_library(content: str) -> bool:
+    """ctypes.CDLL 是否指向非系统/非 Python API 库（MLR-004 精确化）。"""
+    if not content:
+        return False
+    # 只看 CDLL 调用实参；裸 c_void_p/c_char_p 由 MLR-009 负责
+    calls = re.findall(r"ctypes\.CDLL\s*\(([^)]*)\)", content)
+    if not calls:
+        return False
+    for arg in calls:
+        low = arg.lower()
+        # 系统库/Python API 白名单：CoreText/CoreFoundation、libc、pythonapi 等
+        if any(lib in low for lib in _SYSTEM_CTYPES_LIBS):
+            continue
+        # 相对路径或项目/本地库名（如 ./mathlib.so、libnative.so）视为内部访问
+        return True
+    return False
+
+
 class MultilangMetrics:
     """多语言混合依赖 6 维指标 + 12 MLR 规则检测"""
 
@@ -422,9 +449,13 @@ class MultilangMetrics:
                         self.graph.add_edge(node_id, hdr_path)
 
                 # ctypes.CDLL / ctypes.c_void_p (原有 MLR 标记)
-                if re.search(r"ctypes\.(CDLL|c_void_p|c_char_p)", content):
+                # MLR-004 仅标记加载非系统库的 ctypes.CDLL；排除 CoreText/CoreFoundation
+                # 等系统库与 ctypes.pythonapi，避免把系统/Python API 当成引擎内部访问。
+                if re.search(r"ctypes\.(CDLL|c_void_p|c_char_p)", content) or "ctypes.pythonapi" in content:
+                    if re.search(r"ctypes\.(CDLL|c_void_p|c_char_p)", content):
+                        self.mlr_hits.setdefault("MLR-009", []).append(f["path"])
+                if _ctypes_targets_internal_library(content):
                     self.mlr_hits.setdefault("MLR-004", []).append(f["path"])
-                    self.mlr_hits.setdefault("MLR-009", []).append(f["path"])
 
             # ── C++: #include + pybind11 .def ──
             elif f["ext"] in (".cpp", ".hpp"):
@@ -1128,6 +1159,69 @@ class MultilangMetrics:
         self._header_functions = header_functions
         return header_functions
 
+    def _build_header_default_functions(self):
+        """构建头文件默认实参索引（MLR-003 精确匹配用）。
+
+        返回 ``{"free": {func,...}, "class": {ClassName: {method,...}}}``。
+        对 ``&Class::method`` 绑定按类名作用域匹配，避免把其他同名类/模块的
+        默认参数错误归因给当前绑定。
+        """
+        if hasattr(self, '_header_default_functions'):
+            return self._header_default_functions
+        free_defaults = set()
+        class_defaults = {}
+        comment_re = re.compile(r"//[^\n]*|/\*.*?\*/", re.DOTALL)
+        string_re = re.compile(
+            r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', re.DOTALL
+        )
+        ctrl = {"if", "for", "while", "switch", "catch", "return",
+                "sizeof", "alignof", "decltype", "static_assert", "operator"}
+        decl_re = re.compile(
+            r"\b([A-Za-z_]\w*)\s*\(([^(){};]*=[^(){};]*)\)"
+            r"\s*(?:const\b|noexcept\b|override\b|final\b|[;=])"
+        )
+
+        for f in self.index.files:
+            if f["ext"] not in (".h", ".hpp"):
+                continue
+            try:
+                content = self._read_text(f["abs_path"])
+            except Exception:
+                continue
+            clean = string_re.sub('""', comment_re.sub("", content))
+            # 逐个 class/struct 定义提取类体
+            for cm in re.finditer(r"\b(?:class|struct)\s+([A-Za-z_]\w*)[^;{]*\{", clean):
+                cls_name = cm.group(1)
+                brace = cm.end() - 1
+                depth = 0
+                body_end = None
+                for i in range(brace, len(clean)):
+                    ch = clean[i]
+                    if ch == "{":
+                        depth += 1
+                    elif ch == "}":
+                        depth -= 1
+                        if depth == 0:
+                            body_end = i
+                            break
+                if body_end is None:
+                    continue
+                body = clean[brace + 1:body_end]
+                for dm in decl_re.finditer(body):
+                    name = dm.group(1)
+                    if name in ctrl or name == cls_name:
+                        continue
+                    class_defaults.setdefault(cls_name, set()).add(name)
+            # 自由函数/其余声明（用于非限定 &func）；类名作用域优先
+            for dm in decl_re.finditer(clean):
+                name = dm.group(1)
+                if name in ctrl:
+                    continue
+                free_defaults.add(name)
+        result = {"free": free_defaults, "class": class_defaults}
+        self._header_default_functions = result
+        return result
+
     def calc_binding_consistency(self) -> tuple:
         """维度4: 绑定层接口一致性
 
@@ -1409,7 +1503,26 @@ class MultilangMetrics:
                 })
 
         # MLR-003: 绑定层签名不匹配（pybind11 + SWIG）
-        # pybind11 .def() 签名检测
+        # pybind11 .def() 签名检测：只有在 C++ 头文件中同名函数确实声明了
+        # 默认参数、而 .def(...) 调用未提供 py::arg(...)=... 时才报告。
+        header_default_functions = self._build_header_default_functions()
+        comment_re = re.compile(r"//[^\n]*|/\*.*?\*/", re.DOTALL)
+
+        def _def_call_tail(text: str, start: int) -> str:
+            """从 .def( 的 ( 位置截取到配对右括号（简单文本扫描）。"""
+            i = text.find("(", start)
+            if i < 0:
+                return ""
+            depth = 0
+            for j in range(i, len(text)):
+                if text[j] == "(":
+                    depth += 1
+                elif text[j] == ")":
+                    depth -= 1
+                    if depth == 0:
+                        return text[i:j + 1]
+            return text[i:i + 400]
+
         for f in self.index.files:
             if f["ext"] != ".cpp":
                 continue
@@ -1417,13 +1530,32 @@ class MultilangMetrics:
                 content = self._read_text(f["abs_path"])
             except Exception:
                 continue
-            missing_defaults = re.findall(r"\.def\s*\(\s*[\"'\x60](\w+)[\"'\x60]\s*,\s*&\w+\s*\)", content)
+            clean = comment_re.sub("", content)
+            missing_defaults = []
+            for m in re.finditer(
+                    r"\.def\s*\(\s*[\"'\x60](\w+)[\"'\x60]\s*,\s*&([\w:]+)",
+                    clean):
+                binding_name = m.group(1)
+                qualified = m.group(2)
+                parts = [p for p in qualified.split("::") if p]
+                func_name = parts[-1] if parts else qualified
+                if len(parts) >= 2:
+                    cls_name = parts[-2]
+                    has_default = func_name in header_default_functions["class"].get(cls_name, set())
+                else:
+                    has_default = func_name in header_default_functions["free"]
+                if not has_default:
+                    continue
+                call = _def_call_tail(clean, m.start())
+                if "py::arg" in call:
+                    continue
+                missing_defaults.append(f"{binding_name}->{func_name}")
             if missing_defaults:
                 mlr_results.append({
                     "rule": "MLR-003", "name": "绑定层签名不匹配",
                     "severity": "HIGH",
                     "count": len(missing_defaults),
-                    "detail": f"{f['path']}: {len(missing_defaults)} 处 .def() 可能缺少默认参数定义: {missing_defaults[:5]}",
+                    "detail": f"{f['path']}: {len(missing_defaults)} 处 .def() 绑定遗漏头文件默认参数: {missing_defaults[:5]}",
                 })
 
         # SWIG 绑定签名检测
@@ -1607,7 +1739,10 @@ class MultilangMetrics:
                 "detail": f"{len(tnt_modules)} 个模块影响半径 > {radius_threshold}: {tnt_modules[:10]}",
             })
 
-        # MLR-008: GIL死锁风险 (v2 — 增加 pybind11/CPython 上下文前置条件)
+        # MLR-008: GIL 死锁风险
+        # 仅在“线程/异步或显式释放 GIL 的交接 + Python 回调/对象 API”同时出现，
+        # 且没有 PyGILState_Ensure / gil_scoped_acquire 重新获取 GIL 时报告。
+        # 普通 pybind11 绑定体内持有 GIL 调用 py::object/.attr() 不是死锁风险。
         from arch_quality.arch_python_ast import has_pybind11_context
         for f in self.index.files:
             if f["ext"] not in (".cpp", ".cxx", ".cc", ".h", ".hpp"):
@@ -1618,16 +1753,36 @@ class MultilangMetrics:
                 continue
             if not has_pybind11_context(content):
                 continue
-            if "py::gil_scoped_release" in content or "gil_scoped_release" in content:
+            clean = re.sub(r"//[^\n]*|/\*.*?\*/", "", content, flags=re.DOTALL)
+            has_callback = bool(re.search(
+                r"PyObject_Call|PyEval_CallObject|PyObject_CallObject|"
+                r"PyRun_SimpleString|PyRun_String|"
+                r"py::function|py::object\b|\.attr\s*\(",
+                clean
+            ))
+            if not has_callback:
                 continue
-            if re.search(r"py::object|\.attr\(|\.call\(", content):
-                mlr_results.append({
-                    "rule": "MLR-008", "name": "GIL死锁风险",
-                    "severity": "HIGH",
-                    "count": 1,
-                    "detail": f"{f['path']}: C++ 代码调用 Python 回调但未显式释放 GIL",
-                })
-                break
+            has_thread_or_release = bool(re.search(
+                r"std::thread|std::async|pthread_create|CreateThread|"
+                r"boost::thread|Py_BEGIN_ALLOW_THREADS|"
+                r"gil_scoped_release|call_guard\s*<[^>]*gil_scoped_release",
+                clean
+            ))
+            if not has_thread_or_release:
+                continue
+            has_gil_acquire = bool(re.search(
+                r"PyGILState_Ensure|py::gil_scoped_acquire|gil_scoped_acquire",
+                clean
+            ))
+            if has_gil_acquire:
+                continue
+            mlr_results.append({
+                "rule": "MLR-008", "name": "GIL死锁风险",
+                "severity": "HIGH",
+                "count": 1,
+                "detail": f"{f['path']}: 检测到线程/释放 GIL 路径调用 Python 回调且未重新获取 GIL",
+            })
+            break
 
         # MLR-009: 绑定层使用通用类型（在 _build_cross_lang_graph 中收集）
         for fpath in self.mlr_hits.get("MLR-009", []):

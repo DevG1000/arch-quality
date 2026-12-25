@@ -1,6 +1,5 @@
 {
   "project": "MOOSE",
-  "path": "D:\\opensource\\MOOSE",
   "overall": 70.5,
   "is_multiphysics": true,
   "dimensions": {
@@ -15,8 +14,8 @@
       "name": "数据格式转换统一性",
       "severity": "LOW",
       "output_level": "INFO",
-      "count": 97,
-      "detail": "数据格式转换函数分散在 97 个位置，建议集中管理"
+      "count": 58,
+      "detail": "数据格式转换函数分散在 58 个位置，建议集中管理"
     }
   ]
 }

@@ -112,11 +112,64 @@ COND_MONITOR_PATTERN = re.compile(
     re.MULTILINE
 )
 
-# NVR-003: 浮点相消 (a - b 模式) + 动态检测工具
+# NVR-003: 浮点相消 + 动态检测工具
+# 不再把所有单字母 a-b 当作相消；仅识别高置信的灾难性相消形态：
+#   1) 平方差: a*a - b*b / a**2 - b**2（需同一行有浮点上下文）
+#   2) 非线性函数差: sqrt(a) - sqrt(b) / exp(x) - exp(y) 等
+#   3) 聚合量差: sum - total / norm - energy（需浮点上下文）
+# 注释/字符串先剥离，计数改为“处”而不是“命中文件数”。
 CANCELLATION_PATTERN = re.compile(
-    r'\b[a-z]\s*-\s*[a-z]\b',
+    r'\b([A-Za-z_]\w*)\s*\*\s*\1\s*-\s*([A-Za-z_]\w*)\s*\*\s*\2\b'
+    r'|\b([A-Za-z_]\w*)\s*\*\*\s*2\s*-\s*([A-Za-z_]\w*)\s*\*\*\s*2\b'
+    r'|\b(?:sqrt|exp|log|log10|log2|sin|cos|tan|asin|acos|atan|atan2|'
+    r'sinh|cosh|tanh|pow|hypot)\s*\([^()\n;]*\)\s*-\s*'
+    r'(?:sqrt|exp|log|log10|log2|sin|cos|tan|asin|acos|atan|atan2|'
+    r'sinh|cosh|tanh|pow|hypot)\s*\([^()\n;]*\)'
+    r'|\b(?:sum|total|accum|acc|norm|energy|dot|prod|variance|mean)\w*'
+    r'\s*-\s*(?:sum|total|accum|acc|norm|energy|dot|prod|variance|mean)\w*\b',
     re.MULTILINE
 )
+CANCELLATION_FLOAT_CONTEXT = re.compile(
+    r'\b(?:double|float|long\s+double|real|Real|scalar|Scalar|'
+    r'PetscScalar|float32|float64|f32|f64|mpf_class|autodiff)\b'
+    r'|\d+\.\d+|\d+(?:\.\d+)?[eE][+-]?\d+'
+)
+_CANCEL_SQUARE_RE = re.compile(
+    r'\b([A-Za-z_]\w*)\s*\*\s*\1\s*-\s*([A-Za-z_]\w*)\s*\*\s*\2\b'
+    r'|\b([A-Za-z_]\w*)\s*\*\*\s*2\s*-\s*([A-Za-z_]\w*)\s*\*\*\s*2\b'
+)
+_CANCEL_FUNC_RE = re.compile(
+    r'\b(?:sqrt|exp|log|log10|log2|sin|cos|tan|asin|acos|atan|atan2|'
+    r'sinh|cosh|tanh|pow|hypot)\s*\([^()\n;]*\)\s*-\s*'
+    r'(?:sqrt|exp|log|log10|log2|sin|cos|tan|asin|acos|atan|atan2|'
+    r'sinh|cosh|tanh|pow|hypot)\s*\([^()\n;]*\)'
+)
+_CANCEL_AGG_RE = re.compile(
+    r'\b(?:sum|total|accum|acc|norm|energy|dot|prod|variance|mean)\w*'
+    r'\s*-\s*(?:sum|total|accum|acc|norm|energy|dot|prod|variance|mean)\w*\b'
+)
+
+
+def _strip_cpp_comments_strings(content: str, ext: str = "") -> str:
+    """剥离 C/C++/Fortran 注释与字符串，避免文档/字面量触发 NVR-003。"""
+    no_block = re.sub(r'/\*.*?\*/', '', content, flags=re.DOTALL)
+    no_line = re.sub(r'//[^\n]*', '', no_block)
+    if ext.lower() in (".f", ".f90", ".f95", ".f03", ".f08", ".for"):
+        no_line = re.sub(r'![^\n]*', '', no_line)
+    return re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', '""', no_line, flags=re.DOTALL)
+
+
+def _count_cancellation_sites(content: str, ext: str = "") -> int:
+    """统计高置信浮点相消处数（按出现次数，不按文件数）。"""
+    clean = _strip_cpp_comments_strings(content, ext)
+    sites = 0
+    for line in clean.splitlines():
+        func_hits = len(_CANCEL_FUNC_RE.findall(line))
+        sites += func_hits
+        if CANCELLATION_FLOAT_CONTEXT.search(line):
+            sites += len(_CANCEL_SQUARE_RE.findall(line))
+            sites += len(_CANCEL_AGG_RE.findall(line))
+    return sites
 DYNAMIC_TOOL_PATTERN = re.compile(
     r'\b(Verrou|CADNA|Verificarlo|valgrind|float.overflow|fp.error)\b',
     re.MULTILINE
@@ -339,8 +392,9 @@ class NumericalAccuracyMetrics:
         total_files = len(self._all_contents)
 
         for path, content in self._all_contents.items():
-            if CANCELLATION_PATTERN.search(content):
-                cancellation_count += 1
+            cancellation_count += _count_cancellation_sites(
+                content, os.path.splitext(path)[1]
+            )
             if KAHAN_PATTERN.search(content):
                 has_kahan = True
             if DYNAMIC_TOOL_PATTERN.search(content):

@@ -29,11 +29,10 @@
   },
   "mlr_violations": {
     "MLR-001|MEDIUM": 33,
-    "MLR-003|HIGH": 11,
+    "MLR-003|HIGH": 9,
     "MLR-004b|WARNING": 12,
     "MLR-006|MEDIUM": 1683,
     "MLR-007|MEDIUM": 77,
-    "MLR-008|HIGH": 1,
     "MLR-010|LOW": 131,
     "MLR-010|MEDIUM": 5,
     "MLR-012|INFO": 23
@@ -54,7 +53,6 @@
     "MLR-004b",
     "MLR-006",
     "MLR-007",
-    "MLR-008",
     "MLR-010",
     "MLR-012"
   ]

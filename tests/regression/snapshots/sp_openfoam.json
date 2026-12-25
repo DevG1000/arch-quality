@@ -1,11 +1,11 @@
 {
   "project": "OpenFOAM",
-  "overall": 41.0,
+  "overall": 42.25,
   "is_multiphysics": true,
   "dimensions": {
     "boundary_integrity": 50,
     "coupling_architecture": 35,
-    "extension_support": 20,
+    "extension_support": 25,
     "data_transfer": 65
   },
   "mpr_violations": [
@@ -29,9 +29,9 @@
       "rule": "MPR-008",
       "name": "跨模块依赖关系",
       "severity": "MEDIUM",
-      "output_level": "ERROR",
-      "count": 70,
-      "detail": "模块依赖图中发现 70 个循环依赖"
+      "output_level": "WARNING",
+      "count": 1,
+      "detail": "模块依赖图中发现 1 个循环依赖: openfoam → osspecific → openfoam"
     },
     {
       "rule": "MPR-009",

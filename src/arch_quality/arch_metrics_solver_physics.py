@@ -227,6 +227,38 @@ def _grep_files(file_index: FileIndex, ext_filter: set) -> list:
     return [f for f in file_index.files if f["ext"] in ext_filter]
 
 
+# 模块聚合辅助：用于 MPR-008 把文件级 include 图收敛到架构模块图
+_GENERIC_MODULE_DIRS = {
+    "src", "source", "sources", "include", "includes", "lib", "libs",
+    "code", "modules", "module", "applications", "application",
+    "apps", "app", "mod", "projects", "project", "components", "component",
+}
+
+
+def _module_of_path(path: str) -> str:
+    """从项目相对路径推导模块名（保守、无需构建系统）。
+
+    例：include/rt/tree.h -> rt；src/Mod/Sketcher/App/Sketch.cpp -> sketcher；
+    src/structural/a.h -> structural；根目录文件 -> __root__。
+    """
+    parts = [p for p in Path(str(path).replace("\\", "/")).parts
+             if p not in ("", ".")]
+    dirs = parts[:-1] if len(parts) > 1 else []
+    last_generic = None
+    for seg in dirs:
+        low = seg.lower()
+        if low in _GENERIC_MODULE_DIRS:
+            last_generic = low
+            continue
+        # src/libbg / include/bg 归一为同一模块名 bg
+        if low.startswith("lib") and len(low) > 3:
+            low = low[3:]
+        return low
+    # 只有通用目录时回退到最后一个通用目录（例如 src/App/* -> app），
+    # 不能回退到文件名，否则同目录文件会被拆成 application/applicationpy 等伪模块。
+    return last_generic or "__root__"
+
+
 class SolverPhysicsMetrics:
     """求解器和物理场模块化架构模式识别评估
 
@@ -1077,34 +1109,58 @@ class SolverPhysicsMetrics:
                                               "has_dependency_decl": has_dep_decl}
 
         # ── 子项 3：无循环依赖（25 分）──
+        # 模块级依赖图：先按路径归并到模块，再检测跨模块环；
+        # 同模块头文件互引用（如 include/rt/tree.h ↔ resource.h）不作为
+        # “跨模块循环依赖”报告。
         graph = DepGraph()
         node_by_basename = defaultdict(list)
         # 仅使用项目自身文件（排除第三方依赖目录，如 umfpack）
         project_files = [f for f in self.index.files if self._is_project_file(f)]
+        abs_to_node = {}
         for f in project_files:
-            graph.add_node(f["path"], f["lang"])
             node_by_basename[os.path.basename(f["path"])].append(f["path"])
+            abs_to_node[f["abs_path"]] = f["path"]
+            mod = _module_of_path(f["path"])
+            if mod not in graph.nodes:
+                graph.add_node(mod, "module")
         for abs_path, content in self._all_contents.items():
-            for f in project_files:
-                if f["abs_path"] == abs_path:
-                    node_id = f["path"]
-                    break
-            else:
+            node_id = abs_to_node.get(abs_path)
+            if not node_id:
                 continue
+            # 头文件是模块内部/公共 API 细节；模块间依赖只从实现文件
+            # (.c/.cpp/.f90/.py) 的 include/import 边推断，避免公共
+            # umbrella 头文件互引制造伪跨模块环。
+            if os.path.splitext(node_id)[1].lower() in (
+                    ".h", ".hpp", ".hxx", ".hh", ".txx", ".inl"):
+                continue
+            src_mod = _module_of_path(node_id)
             for m in re.finditer(r'#include\s+[<"](.+?)[>"]', content):
                 inc_base = os.path.basename(m.group(1))
                 candidates = node_by_basename.get(inc_base, [])
-                for target in candidates:
-                    if target != node_id:
-                        graph.add_edge(node_id, target)
-                        break
+                if not candidates:
+                    continue
+                # 同名头文件优先同模块，避免跨模块同名误连
+                same_mod = [t for t in candidates
+                            if t != node_id and _module_of_path(t) == src_mod]
+                target = same_mod[0] if same_mod else next(
+                    (t for t in candidates if t != node_id), None)
+                if target:
+                    tgt_mod = _module_of_path(target)
+                    if tgt_mod != src_mod:
+                        graph.add_edge(src_mod, tgt_mod)
             for m in re.finditer(r'from\s+(\S+)\s+import', content):
                 import_base = m.group(1).split(".")[0]
                 candidates = node_by_basename.get(import_base, [])
-                for target in candidates:
-                    if target != node_id:
-                        graph.add_edge(node_id, target)
-                        break
+                if not candidates:
+                    continue
+                same_mod = [t for t in candidates
+                            if t != node_id and _module_of_path(t) == src_mod]
+                target = same_mod[0] if same_mod else next(
+                    (t for t in candidates if t != node_id), None)
+                if target:
+                    tgt_mod = _module_of_path(target)
+                    if tgt_mod != src_mod:
+                        graph.add_edge(src_mod, tgt_mod)
 
         cycles = graph.detect_same_lang_cycles()
         if len(cycles) == 0:
@@ -1114,7 +1170,11 @@ class SolverPhysicsMetrics:
         else:
             s3 = 0
         score += s3
-        detail["no_cycles"] = {"score": s3, "cycle_count": len(cycles)}
+        detail["no_cycles"] = {
+            "score": s3, "cycle_count": len(cycles),
+            "cycles": cycles[:10],
+            "granularity": "module",
+        }
 
         # ── 子项 4：接口版本管理（20 分）──
         has_deprecated = self._any_match(DEPRECATED_PATTERN)
@@ -1364,14 +1424,18 @@ class SolverPhysicsMetrics:
                 "detail": "未检测到统一插件注册机制或接口定义",
             })
 
-        # MPR-008: 跨模块依赖关系
+        # MPR-008: 跨模块依赖关系（1-2 个循环 WARNING，>=3 个 ERROR）
         cycle_count = ext_detail.get("no_cycles", {}).get("cycle_count", 0)
         if cycle_count > 0:
+            cycle_level = "ERROR" if cycle_count >= 3 else "WARNING"
+            cycles = ext_detail.get("no_cycles", {}).get("cycles", [])
+            cycle_hint = "；".join(" → ".join(c[:4]) for c in cycles[:2])
             results.append({
                 "rule": "MPR-008", "name": "跨模块依赖关系",
-                "severity": "MEDIUM", "output_level": "ERROR",
+                "severity": "MEDIUM", "output_level": cycle_level,
                 "count": cycle_count,
-                "detail": f"模块依赖图中发现 {cycle_count} 个循环依赖",
+                "detail": f"模块依赖图中发现 {cycle_count} 个循环依赖"
+                          + (f": {cycle_hint}" if cycle_hint else ""),
             })
 
         # MPR-009: 接口版本管理

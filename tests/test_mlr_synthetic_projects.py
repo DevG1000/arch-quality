@@ -11,6 +11,7 @@ test_mlr_synthetic_projects.py — WP-2 规则回归补全：合成项目单元�
 
 import os
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
@@ -107,6 +108,91 @@ class TestMlr004ScriptDirectAccess(unittest.TestCase):
         d = m.all_metrics()
         mlr004 = [v for v in d["mlr_violations"] if v["rule"] == "MLR-004"]
         self.assertEqual(len(mlr004), 0)
+
+class TestMlr003004008Calibration(unittest.TestCase):
+    """MLR-003/004/008 假阳性校准回归：仅对真实缺陷触发。"""
+
+    def _run(self, files):
+        with tempfile.TemporaryDirectory() as td:
+            for rel, content in files.items():
+                full = os.path.join(td, rel)
+                os.makedirs(os.path.dirname(full), exist_ok=True)
+                with open(full, "w", encoding="utf-8") as f:
+                    f.write(content)
+            return MultilangMetrics(td).all_metrics()
+
+    def test_mlr003_only_when_header_has_default(self):
+        d = self._run({
+            "include/a.h": "double add(double x, double y = 1.0);\n",
+            "src/bind.cpp": (
+                "#include <pybind11/pybind11.h>\n#include \"a.h\"\n"
+                "PYBIND11_MODULE(m, mod) { mod.def(\"add\", &add); }\n"
+            ),
+            "py/use.py": "import m\nprint(m.add(1))\n",
+        })
+        hits = [v for v in d["mlr_violations"] if v["rule"] == "MLR-003"]
+        self.assertEqual(len(hits), 1)
+        self.assertIn("add->add", hits[0]["detail"])
+
+    def test_mlr003_no_trigger_without_default_or_with_pyarg(self):
+        for header, bind in [
+            ("double add(double x, double y);\n", 'mod.def("add", &add);'),
+            ("double add(double x, double y = 1.0);\n",
+             'mod.def("add", &add, py::arg("x"), py::arg("y") = 1.0);'),
+        ]:
+            d = self._run({
+                "include/a.h": header,
+                "src/bind.cpp": (
+                    "#include <pybind11/pybind11.h>\n#include \"a.h\"\n"
+                    f"PYBIND11_MODULE(m, mod) {{ {bind} }}\n"
+                ),
+                "py/use.py": "import m\nprint(m.add(1, 2))\n",
+            })
+            self.assertFalse([v for v in d["mlr_violations"] if v["rule"] == "MLR-003"])
+
+    def test_mlr004_system_and_python_api_excluded(self):
+        d = self._run({
+            "include/a.h": "int f();\n",
+            "src/a.c": '#include "a.h"\nint f(){return 0;}\n',
+            "py/sys.py": (
+                "import ctypes\n"
+                "ct = ctypes.CDLL(ctypes.util.find_library('CoreText'))\n"
+                "api = ctypes.pythonapi\n"
+                "v = ctypes.c_void_p(0)\n"
+            ),
+        })
+        self.assertFalse([v for v in d["mlr_violations"] if v["rule"] == "MLR-004"])
+
+    def test_mlr004_internal_cdll_still_triggers(self):
+        d = self._run({
+            "include/a.h": "int internal_add(int a, int b);\n",
+            "src/a.c": '#include "a.h"\nint internal_add(int a, int b){return a+b;}\n',
+            "py/bind.py": "import ctypes\nlib = ctypes.CDLL('./mathlib.so')\nlib.internal_add(1, 2)\n",
+        })
+        self.assertEqual(len([v for v in d["mlr_violations"] if v["rule"] == "MLR-004"]), 1)
+
+    def test_mlr008_requires_thread_or_gil_handoff(self):
+        safe = self._run({
+            "include/a.h": "int f();\n",
+            "src/bind.cpp": (
+                "#include <pybind11/pybind11.h>\n"
+                "PYBIND11_MODULE(m, mod) { mod.def(\"f\", [](){ py::object o; o.attr(\"x\"); return 1; }); }\n"
+            ),
+            "py/use.py": "import m\nprint(m.f())\n",
+        })
+        self.assertFalse([v for v in safe["mlr_violations"] if v["rule"] == "MLR-008"])
+
+        risky = self._run({
+            "include/a.h": "int f();\n",
+            "src/bind.cpp": (
+                "#include <pybind11/pybind11.h>\n#include <thread>\n"
+                "void f(){ py::object o; std::thread t([&]{ o.attr(\"x\"); }); t.join(); }\n"
+                "PYBIND11_MODULE(m, mod) { mod.def(\"f\", &f); }\n"
+            ),
+            "py/use.py": "import m\nprint(m.f())\n",
+        })
+        self.assertEqual(len([v for v in risky["mlr_violations"] if v["rule"] == "MLR-008"]), 1)
+
 
 
 if __name__ == "__main__":

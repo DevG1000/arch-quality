@@ -1,9 +1,9 @@
 {
-  "nvr_overall": 71.67,
+  "nvr_overall": 76.67,
   "is_numerical": true,
   "dimensions": {
     "numerical_stability": 80.0,
-    "roundoff_sensitivity": 55,
+    "roundoff_sensitivity": 80,
     "mms_verification": 80.0,
     "error_estimation": 100,
     "regression_coverage": 30.0,
@@ -11,7 +11,7 @@
   },
   "nvr_violations": {
     "NVR-002|HIGH|ERROR": 56,
-    "NVR-003|HIGH|ERROR": 30
+    "NVR-003|HIGH|ERROR": 2
   },
   "snapshot_date": "2026-06-25",
   "root_path": "D:\\OPENSOURCE\\CalculiX\\CalculiX\\ccx_2.23"

@@ -72,6 +72,8 @@ def main():
     ap.add_argument("--list", action="store_true", help="仅列出默认项目")
     ap.add_argument("--base", default=None, help="样本根目录（默认 $ARCH_OPENSOURCE 或 D:\\OPENSOURCE）")
     ap.add_argument("--json", action="store_true", help="仅打印 JSON 摘要，不写文件")
+    ap.add_argument("--out-prefix", default="h3_pre_norm",
+                    help="输出文件名前缀（默认 h3_pre_norm；用于 WP-5.3 新原始报告避免覆盖冻结基线）")
     args = ap.parse_args()
 
     if args.list:
@@ -120,7 +122,7 @@ def main():
         summaries[slug] = {k: rec[k] for k in ("overall", "dimensions", "elapsed_s", "output_level_summary", "files")}
         print("  overall=%s dims=%s (%.1fs)" % (rec["overall"], rec["dimensions"], rec["elapsed_s"]), flush=True)
         if not args.json:
-            path = out_dir / ("h3_pre_norm_%s.json" % slug)
+            path = out_dir / ("%s_%s.json" % (args.out_prefix, slug))
             path.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
             print("  已写入: %s" % path, flush=True)
 
