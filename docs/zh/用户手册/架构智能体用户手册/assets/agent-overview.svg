@@ -1,0 +1,26 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-label="architecture-quality 智能体概览">
+  <rect width="900" height="420" fill="#f8fafc"/>
+  <text x="450" y="34" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="bold" fill="#0f172a">architecture-quality 智能体</text>
+  <rect x="80" y="70" width="220" height="95" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="190" y="103" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="bold" fill="#0c4a6e">用户意图 / 提示词</text>
+  <text x="190" y="127" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#0c4a6e">选择维度 / 项目路径</text>
+  <text x="190" y="146" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#0c4a6e">说明输出要求</text>
+  <path d="M300 117 L380 117" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="390" y="70" width="220" height="95" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="500" y="103" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="bold" fill="#4c1d95">Skills / 编排</text>
+  <text x="500" y="127" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#4c1d95">选命令、参数、引擎</text>
+  <text x="500" y="146" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#4c1d95">遵守权限与只读边界</text>
+  <path d="M610 117 L690 117" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="700" y="70" width="140" height="95" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="770" y="108" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="bold" fill="#92400e">CLI 执行</text>
+  <text x="770" y="132" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#92400e">报告生成</text>
+  <path d="M770 165 L770 210 L300 210 L300 290" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="90" y="300" width="300" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="240" y="332" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="bold" fill="#166534">读取报告</text>
+  <text x="240" y="355" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#166534">MD / JSON / SARIF</text>
+  <path d="M390 340 L460 340" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="470" y="300" width="320" height="80" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+  <text x="630" y="332" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="bold" fill="#831843">解释与建议</text>
+  <text x="630" y="355" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#831843">引用规则/文件；不改分数/代码</text>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+</svg>

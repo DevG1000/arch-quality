@@ -1,0 +1,32 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="architecture-quality 智能体、arch-quality-ui 与 CLI 三种入口关系">
+  <rect width="960" height="520" fill="#f7f9fc"/>
+  <text x="480" y="36" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="bold" fill="#1f2937">三种使用入口与统一评估链路</text>
+  <rect x="50" y="80" width="230" height="100" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="165" y="115" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#0c4a6e">architecture-quality 智能体</text>
+  <text x="165" y="140" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#0c4a6e">意图 / 选命令 / 读报告 / 解释</text>
+  <text x="165" y="160" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#0c4a6e">不修改分数与代码</text>
+
+  <rect x="365" y="80" width="230" height="100" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="480" y="112" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#166534">arch-quality-ui 面板</text>
+  <text x="480" y="137" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#166534">选命令 / 参数 / 日志</text>
+  <text x="480" y="157" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#166534">报告预览 / 收藏历史</text>
+
+  <rect x="680" y="80" width="230" height="100" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="795" y="112" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#92400e">CLI / CI</text>
+  <text x="795" y="137" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#92400e">arch-quality / 单引擎</text>
+  <text x="795" y="157" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#92400e">fail_on / 退出码 / SARIF</text>
+
+  <path d="M165 180 L165 250 L400 250 L400 290" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M480 180 L480 290" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M795 180 L795 290" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="160" y="300" width="640" height="70" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="480" y="330" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#4c1d95">CLI / 评估引擎（确定性扫描与评分）</text>
+  <text x="480" y="352" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#4c1d95">标准 4 维 + 8 个增强引擎（当前 9 引擎 / 12 维 / 108 规则）</text>
+
+  <path d="M480 370 L480 410" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="160" y="420" width="640" height="65" rx="12" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+  <text x="480" y="448" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#831843">Markdown / JSON / SARIF 报告</text>
+  <text x="480" y="470" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#831843">供用户、评审人、Web 预览与 CI 消费</text>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+</svg>

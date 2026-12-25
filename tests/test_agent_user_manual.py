@@ -1,0 +1,107 @@
+﻿# -*- coding: utf-8 -*-
+"""架构智能体用户手册结构与链接测试。"""
+import os
+import re
+import unittest
+import xml.etree.ElementTree as ET
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MANUAL = os.path.join(ROOT, "docs", "zh", "用户手册", "架构智能体用户手册")
+
+REQUIRED = [
+    "README.md",
+    "00-封面与阅读约定.md",
+    "01-产品概览.md",
+    "02-安装与首次配置.md",
+    "03-快速开始.md",
+    "04-核心概念与边界.md",
+    "05-典型工作流.md",
+    "06-报告与结果解释.md",
+    "07-Web操作面板（arch-quality-ui）.md",
+    "08-配置与CI门禁.md",
+    "09-安全权限与合规.md",
+    "10-故障排查与维护.md",
+    "11-最佳实践与FAQ.md",
+    "12-命令与文件参考.md",
+    "13-反馈与支持.md",
+    "appendices/A-术语表.md",
+    "appendices/B-提示词模板索引.md",
+    "appendices/C-版本兼容与修订记录.md",
+    "appendices/D-已知限制与KNOWN_HOLES.md",
+]
+
+ASSETS = [
+    "assets/three-entrypoints.svg",
+    "assets/agent-overview.svg",
+    "assets/agent-workflow.svg",
+    "assets/permission-model.svg",
+    "assets/ui-layout.svg",
+    "assets/ui-home.png",
+]
+
+
+class TestAgentUserManual(unittest.TestCase):
+    def test_required_files_and_assets_exist(self):
+        for rel in REQUIRED + ASSETS:
+            self.assertTrue(os.path.isfile(os.path.join(MANUAL, rel)), rel)
+
+    def test_manual_links_resolve(self):
+        link_re = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+        missing = []
+        for dp, _, fs in os.walk(MANUAL):
+            for fn in fs:
+                if not fn.endswith(".md"):
+                    continue
+                path = os.path.join(dp, fn)
+                text = open(path, encoding="utf-8-sig").read()
+                for raw in link_re.findall(text):
+                    target = raw.strip().split("#")[0]
+                    if not target or target.startswith(("http://", "https://", "mailto:")):
+                        continue
+                    full = os.path.normpath(os.path.join(dp, target))
+                    if not os.path.exists(full):
+                        missing.append("%s -> %s" % (os.path.relpath(path, ROOT), raw))
+        self.assertFalse(missing, "broken links: " + "; ".join(missing[:20]))
+
+    def test_readme_and_scopes(self):
+        readme = open(os.path.join(MANUAL, "README.md"), encoding="utf-8-sig").read()
+        for needle in ("ARCHQ-2027.1.1", "architecture-quality", "arch-quality-ui", "9 引擎", "108"):
+            self.assertIn(needle, readme)
+        self.assertIn("07-Web操作面板（arch-quality-ui）.md", readme)
+
+    def test_ui_chapter_has_usage_and_security(self):
+        text = open(os.path.join(MANUAL, "07-Web操作面板（arch-quality-ui）.md"), encoding="utf-8-sig").read()
+        for needle in (
+            "arch-quality-ui", "127.0.0.1", "8765", "--no-browser", "--host", "--port",
+            "--token", "ARCHQ_UI_TOKEN", "--allow-root", "--max-runs", "--timeout",
+            "/api/health", "实时日志", "报告预览", "收藏", "历史", "Flask",
+            "9 引擎", "fail_on", "candidate", "confirmed",
+        ):
+            self.assertIn(needle, text)
+        for cmd in ("综合评估报告", "标准评估", "多语言评估", "模板元编程", "数值精度",
+                    "求解器物理场", "几何一致性", "防腐层评估", "化石代码评估"):
+            self.assertIn(cmd, text)
+
+    def test_manual_mentions_agent_and_ci_essentials(self):
+        text = open(os.path.join(MANUAL, "README.md"), encoding="utf-8-sig").read()
+        joined = text
+        for rel in REQUIRED:
+            joined += "\n" + open(os.path.join(MANUAL, rel), encoding="utf-8-sig").read()
+        for needle in ("fail_on", "SARIF", "candidate", "KNOWN_HOLES", "arch-quality-opencode",
+                       "level: error", "不构成"):
+            self.assertIn(needle, joined)
+        self.assertIn("prompt injection", joined.lower())
+        self.assertNotIn("8 引擎 / 96 规则", joined)
+
+    def test_svg_and_png_assets_are_valid(self):
+        for rel in ASSETS:
+            path = os.path.join(MANUAL, rel)
+            if rel.endswith(".svg"):
+                ET.parse(path)
+            elif rel.endswith(".png"):
+                with open(path, "rb") as f:
+                    self.assertEqual(f.read(8), b"\x89PNG\r\n\x1a\n")
+
+
+if __name__ == "__main__":
+    unittest.main()

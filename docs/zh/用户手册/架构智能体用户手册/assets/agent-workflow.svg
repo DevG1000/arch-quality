@@ -1,0 +1,25 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-label="智能体评估工作流">
+  <rect width="900" height="260" fill="#f8fafc"/>
+  <text x="450" y="34" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="bold" fill="#0f172a">智能体工作流：先运行工具，再基于报告解释</text>
+  <rect x="30" y="95" width="145" height="75" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="102" y="127" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#0c4a6e">1 明确范围</text>
+  <text x="102" y="147" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#0c4a6e">项目/维度/配置</text>
+  <path d="M175 132 L210 132" stroke="#64748b" stroke-width="2" marker-end="url(#f)"/>
+  <rect x="215" y="95" width="145" height="75" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="287" y="127" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#4c1d95">2 运行 CLI</text>
+  <text x="287" y="147" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#4c1d95">确定性扫描/评分</text>
+  <path d="M360 132 L395 132" stroke="#64748b" stroke-width="2" marker-end="url(#f)"/>
+  <rect x="400" y="95" width="145" height="75" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="472" y="127" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#166534">3 读取报告</text>
+  <text x="472" y="147" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#166534">MD/JSON/SARIF</text>
+  <path d="M545 132 L580 132" stroke="#64748b" stroke-width="2" marker-end="url(#f)"/>
+  <rect x="585" y="95" width="145" height="75" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="657" y="127" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#92400e">4 解释与建议</text>
+  <text x="657" y="147" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#92400e">证据/candidate/局限</text>
+  <path d="M730 132 L765 132" stroke="#64748b" stroke-width="2" marker-end="url(#f)"/>
+  <rect x="770" y="95" width="100" height="75" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+  <text x="820" y="127" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#831843">5 人工复核</text>
+  <text x="820" y="147" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#831843">确认/修复</text>
+  <text x="450" y="222" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#475569">智能体不修改分数、不直接改代码；报告路径与版本需留痕</text>
+  <defs><marker id="f" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+</svg>

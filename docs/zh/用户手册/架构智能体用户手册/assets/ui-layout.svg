@@ -1,0 +1,42 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-label="arch-quality-ui 界面结构示意（非截图）">
+  <rect width="1000" height="620" fill="#f1f5f9"/>
+  <rect x="20" y="20" width="960" height="580" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="500" y="52" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="bold" fill="#0f172a">工业软件架构质量评估操作面板</text>
+  <text x="500" y="76" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#64748b">版本 1.0.0 · 本地 Web 操作台（结构示意，非截图）</text>
+  <rect x="40" y="100" width="230" height="95" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="155" y="129" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold" fill="#0c4a6e">1 命令选择</text>
+  <text x="155" y="154" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#0c4a6e">综合 / 标准 / 多语言 / 模板 /</text>
+  <text x="155" y="171" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#0c4a6e">数值 / 求解器 / 几何 / 防腐 / 化石</text>
+  <rect x="290" y="100" width="300" height="95" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="440" y="129" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold" fill="#92400e">2 参数配置</text>
+  <text x="440" y="154" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#92400e">root / build-dir / profile / report-mode /</text>
+  <text x="440" y="171" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#92400e">full / scan / only / md / json / sarif</text>
+  <rect x="610" y="100" width="170" height="95" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="695" y="129" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold" fill="#4c1d95">3 运行控制</text>
+  <text x="695" y="154" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#4c1d95">运行 / 取消</text>
+  <text x="695" y="171" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#4c1d95">保存参数组</text>
+  <rect x="800" y="100" width="160" height="95" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="880" y="129" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold" fill="#166534">4 历史/收藏</text>
+  <text x="880" y="154" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#166534">加载命令参数</text>
+  <text x="880" y="171" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#166534">删除记录</text>
+  <rect x="40" y="220" width="440" height="170" rx="8" fill="#f8fafc" stroke="#64748b"/>
+  <text x="260" y="250" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold" fill="#334155">5 实时日志</text>
+  <text x="60" y="278" font-family="Consolas, monospace" font-size="12" fill="#0f172a">&gt; 启动评估...</text>
+  <text x="60" y="302" font-family="Consolas, monospace" font-size="12" fill="#0f172a">&gt; 扫描项目 / 生成报告</text>
+  <text x="60" y="326" font-family="Consolas, monospace" font-size="12" fill="#0f172a">&gt; JSON report: .../comprehensive-report.json</text>
+  <text x="60" y="350" font-family="Consolas, monospace" font-size="12" fill="#0f172a">&gt; Markdown report: .../comprehensive-report.md</text>
+  <text x="60" y="374" font-family="Consolas, monospace" font-size="12" fill="#0f172a">&gt; SARIF report: .../comprehensive-report.sarif</text>
+  <rect x="500" y="220" width="460" height="170" rx="8" fill="#f8fafc" stroke="#64748b"/>
+  <text x="730" y="250" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold" fill="#334155">6 报告预览</text>
+  <rect x="530" y="266" width="90" height="30" rx="5" fill="#e2e8f0" stroke="#94a3b8"/><text x="575" y="286" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#0f172a">Markdown</text>
+  <rect x="630" y="266" width="70" height="30" rx="5" fill="#e2e8f0" stroke="#94a3b8"/><text x="665" y="286" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#0f172a">JSON</text>
+  <rect x="710" y="266" width="70" height="30" rx="5" fill="#e2e8f0" stroke="#94a3b8"/><text x="745" y="286" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#0f172a">SARIF</text>
+  <text x="530" y="326" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">报告路径输入框 / 自动定位报告路径</text>
+  <text x="530" y="356" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">加载并预览当前报告内容（只读，不重评分）</text>
+  <rect x="40" y="410" width="920" height="150" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4"/>
+  <text x="500" y="442" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold" fill="#334155">7 目录浏览（模态框）</text>
+  <text x="500" y="472" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">上级 / 首页 / 进入子目录 / 选择此目录 / 取消</text>
+  <text x="500" y="498" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">受 --allow-root 约束；选择结果填入参数表单</text>
+  <text x="500" y="540" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#64748b">实际页面以运行版本为准；本图为结构示意，不代表真实截图。</text>
+  <text x="500" y="585" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#64748b">默认访问 http://127.0.0.1:8765；非本机访问需 token</text>
+</svg>

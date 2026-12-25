@@ -39,6 +39,7 @@
 - 公开文档：`docs/zh/能力输出/02-Skill开发指南-v2.md`、`03-插件SDK指南.md`、`07-用户提示词库/README.md`
 - 示例项目：发布包 `ci/examples/ci-demo/`（CI 课程自包含）；源码开发也可用 `tests/mutation/projects/` 或任意本地 Git 项目
 - CI 配置与模板：发布包 `ci/`（`README.md`、`config/`、`templates/`）
+- 用户手册：[架构智能体用户手册](../../用户手册/架构智能体用户手册/README.md)
 
 ## 5. 学习产出
 

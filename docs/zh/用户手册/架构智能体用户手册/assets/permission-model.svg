@@ -1,0 +1,19 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390" role="img" aria-label="智能体与 Web 面板权限模型">
+  <rect width="920" height="390" fill="#f8fafc"/>
+  <text x="460" y="32" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="bold" fill="#0f172a">权限与访问边界</text>
+  <rect x="40" y="70" width="400" height="250" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="240" y="102" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="17" font-weight="bold" fill="#312e81">architecture-quality 智能体</text>
+  <text x="70" y="140" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#1e1b4b">✓ read / glob / grep：允许</text>
+  <text x="70" y="170" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#1e1b4b">✗ edit / write：拒绝</text>
+  <text x="70" y="200" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#1e1b4b">△ bash：白名单允许，其余询问</text>
+  <text x="70" y="230" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#1e1b4b">✓ task / skill：允许</text>
+  <text x="70" y="275" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#4338ca">被测项目内容不可信；防 prompt injection</text>
+  <rect x="480" y="70" width="400" height="250" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="680" y="102" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="17" font-weight="bold" fill="#064e3b">arch-quality-ui 面板</text>
+  <text x="510" y="140" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#064e3b">默认 host：127.0.0.1（仅本机）</text>
+  <text x="510" y="170" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#064e3b">非本机访问：必须 --token / ARCHQ_UI_TOKEN</text>
+  <text x="510" y="200" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#064e3b">--allow-root：访问目录白名单</text>
+  <text x="510" y="230" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#064e3b">--max-runs / --timeout：资源限制</text>
+  <text x="510" y="275" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#065f46">不要直接暴露公网；远程需 TLS + 反向代理 + 访问控制</text>
+  <text x="460" y="355" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#475569">无论哪个入口，评估结果为技术参考，不构成认证；candidate 需人工复核</text>
+</svg>
