@@ -31,6 +31,17 @@
 - OpenCode 包：`arch_quality_opencode-1.0.0-py3-none-any.whl`
 - CLI、SARIF 2.1.0、`.archquality.yml`、豁免审批、插件 SDK、Web 面板
 
+### 能力输出与培训
+完整发布 bundle 的 `capabilities/` 目录包含 H4 WP-4 能力输出（`docs/zh/能力输出/`）：
+- 培训包：培训师指南、3 个 workshop、认证/考核材料；
+- Skill 开发指南 v2；
+- 插件 SDK 指南与 demo 说明；
+- 架构质量智能体指南；
+- 用户提示词库（9 维度提示词 + 综合/插件/通用模板）；
+- 社区治理文档（README、CONTRIBUTING、CoC、GOVERNANCE）。
+
+> 标准发布包 `dist/ARCHQ-2027.1/` 仍保持“标准/测量规程”范围；完整发布 bundle/zip 才包含 `capabilities/`。
+
 ### 验证证据
 - `validate_standard_release.py --strict`：PASS（0 error / 0 warning，9 packages）
 - 规则覆盖矩阵：108/108
