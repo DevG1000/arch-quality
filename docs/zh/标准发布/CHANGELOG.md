@@ -1,7 +1,25 @@
 ﻿# CHANGELOG — ARCHQ 标准发布
 
-> 发布号：ARCHQ-2027.1
+> 发布号：ARCHQ-2027.1.1
 > 维护：arch-quality
+
+## [0.5] - 2026-12-25（ARCHQ-2027.1.1 patch）
+
+### Added
+- `ci/`：对外 CI README、`archquality.example.yml`、GitHub Actions/GitLab CI/通用 shell 模板、`ci-demo` 示例（pass/fail `fail_on`）；
+- 培训包 v1.1：`Workshop 4：CI 门禁与流水线`（2 小时），更新培训 README、讲师指南、认证草案；
+- `contributor/ci/`：源码仓库 CI 参考（8 个 `ci_gate_*.bat` + `aggregate_runtime_checks.py`），明确标记不可从 bundle 直接运行；
+- `scripts/build_complete_bundle.py`、`scripts/validate_complete_bundle.py` 与 CI/bundle 测试。
+
+### Changed
+- `RELEASE_MANIFEST.json`：release 升为 `ARCHQ-2027.1.1`（标准版本仍 1.0），发布日期 2026-12-25；
+- bundle manifest 增加 `bundle.components.ci` / `contributor_ci` / `training_version=1.1`；
+- 文档/笔记明确按 `level: error`（小写）配置 `fail_on`。
+
+### Known
+- 已发布 `ARCHQ-2027.1` / `h4-closeout-2026-12-24.1` 资产不覆盖；
+- CI 模板中的 wheel 路径为占位路径；
+- KPI6 外部采用度与 H5 立项为后续治理/运营项。
 
 ## [0.4] - 2026-12-24
 

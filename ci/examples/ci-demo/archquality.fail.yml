@@ -1,0 +1,4 @@
+﻿# 门禁演示：存在 `error` 级别 finding 时失败
+thresholds:
+  fail_on:
+    - level: error

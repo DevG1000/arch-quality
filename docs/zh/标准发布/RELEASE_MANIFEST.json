@@ -1,8 +1,8 @@
 {
-  "release": "ARCHQ-2027.1",
+  "release": "ARCHQ-2027.1.1",
   "standard_version": "1.0",
   "status": "released",
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "registry_schema": "1.5",
   "counts": {
     "dimensions": 12,
@@ -212,6 +212,7 @@
     "measurement": "docs/zh/标准发布/05-测量规程白皮书.md",
     "reference_dataset_json": "docs/zh/标准发布/reference_dataset.json",
     "standards_reference": "docs/zh/标准发布/附录A-相关标准参考.md",
-    "release_notes": "docs/zh/标准发布/RELEASE_NOTES-ARCHQ-2027.1.md"
-  }
+    "release_notes": "docs/zh/标准发布/RELEASE_NOTES-ARCHQ-2027.1.1.md"
+  },
+  "previous_release": "ARCHQ-2027.1"
 }

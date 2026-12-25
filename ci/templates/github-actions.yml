@@ -1,0 +1,47 @@
+﻿# GitHub Actions CI 模板（复制到 .github/workflows/arch-quality.yml）
+# 占位 wheel 路径请替换为发布包下载/构建后的实际路径。
+name: architecture-quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write   # 仅上传 SARIF 到 GitHub Code Scanning 时使用
+
+jobs:
+  arch-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install arch-quality
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install arch_quality-1.0.0-py3-none-any.whl pyyaml
+
+      - name: Run arch-quality gate
+        run: |
+          arch-quality .             --config .archquality.yml             --json --md --sarif             --report-mode local             --output-dir reports
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arch-quality-reports
+          path: reports/
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: reports/comprehensive-report.sarif
+          category: arch-quality

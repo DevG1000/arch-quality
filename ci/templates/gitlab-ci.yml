@@ -1,0 +1,18 @@
+﻿# GitLab CI 模板（合并到 .gitlab-ci.yml）
+# 占位 wheel 路径请替换为发布包/制品库中的实际路径。
+stages:
+  - quality
+
+arch-quality:
+  stage: quality
+  image: python:3.11-slim
+  script:
+    - python -m pip install --upgrade pip
+    - python -m pip install arch_quality-1.0.0-py3-none-any.whl pyyaml
+    - arch-quality . --config .archquality.yml --json --md --sarif --report-mode local --output-dir reports
+  artifacts:
+    when: always
+    paths:
+      - reports/
+    expire_in: 30 days
+  # 报告模式可设置 allow_failure: true；门禁模式依赖 CLI 非零退出码

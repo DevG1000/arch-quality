@@ -1,0 +1,3 @@
+﻿# 报告模式：不因 findings 返回失败
+thresholds:
+  fail_on: []

@@ -1,0 +1,20 @@
+﻿# arch-quality CI 配置样例
+# 复制到项目根目录并命名为 .archquality.yml，或用 --config 指定。
+# 注意：PyYAML 需要安装（pip install pyyaml）。
+
+output:
+  # 报告格式；也可用 CLI --json/--md/--sarif 显式指定
+  format: [json, md, sarif]
+
+thresholds:
+  # fail_on 为空时只报告、不因 findings 失败。
+  # 示例（按需取消注释并调整）：
+  # - rule: NVR-005
+  #   max: 0
+  # - level: error
+  fail_on: []
+
+ignore:
+  # 按规则/路径忽略时填写；不要用它隐藏应治理的问题
+  rules: []
+  paths: []

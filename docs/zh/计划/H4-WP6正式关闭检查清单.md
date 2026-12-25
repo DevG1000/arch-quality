@@ -10,6 +10,7 @@
 - [x] `RELEASE_MANIFEST.json` status=released（2026-12-24）
 - [x] Release Notes、CHANGELOG、README 更新
 - [x] 标准发布包/完整 bundle（含 capabilities/training）构建
+- [x] 2026-12-25 patch：CI 模板/`ci-demo` 进入 bundle，培训包 v1.1 新增 Workshop 4，contributor CI 参考隔离（`ARCHQ-2027.1.1`）
 - [x] `h4-closeout-2026-12-24.1` tag 推送
 - [x] GitHub Release 发布 + 5 个资产上传
 - [x] `H4closeout报告.md` / 季度评审内部记录 / 采用度基线 / H4→H5 移交清单
