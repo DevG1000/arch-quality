@@ -52,6 +52,45 @@ def collect_repo_metrics(root=ROOT):
     }
 
 
+def _gh_api_json(endpoint):
+    try:
+        r = subprocess.run(["gh", "api", endpoint], capture_output=True,
+                           text=True, encoding="utf-8", errors="replace", timeout=20)
+        if r.returncode != 0:
+            return None
+        return json.loads(r.stdout)
+    except Exception:
+        return None
+
+
+def collect_github_metrics():
+    """可选采集 GitHub 公开可观测指标；不把 star/fork 当外部采用。"""
+    repo_slug = "DevG1000/arch-quality"
+    repo = _gh_api_json(f"repos/{repo_slug}")
+    if not repo:
+        return {"available": False, "repository": repo_slug,
+                "note": "gh CLI 未认证/不可用或网络失败，外部指标保持 pending"}
+    contributors = _gh_api_json(f"repos/{repo_slug}/contributors?per_page=100") or []
+    logins = [c.get("login") for c in contributors if isinstance(c, dict) and c.get("login")]
+    # 维护者 DevG1000；其余为外部贡献者（GitHub contributors 不含匿名）
+    external = [x for x in logins if x.lower() != "devg1000"]
+    return {
+        "available": True,
+        "repository": repo_slug,
+        "url": repo.get("html_url"),
+        "stars": repo.get("stargazers_count"),
+        "forks": repo.get("forks_count"),
+        "watchers": repo.get("subscribers_count"),
+        "open_issues": repo.get("open_issues_count"),
+        "contributors": logins,
+        "external_contributors": external,
+        "external_contributors_count": len(external),
+        "created_at": repo.get("created_at"),
+        "pushed_at": repo.get("pushed_at"),
+        "collected_at": datetime.datetime.now().isoformat(timespec="seconds"),
+    }
+
+
 def collect_metrics(root=ROOT):
     repo = collect_repo_metrics(root)
     # 外部采用指标：默认 0/待采集；可由季度人工登记文件覆盖（不自动编造）
@@ -75,6 +114,7 @@ def collect_metrics(root=ROOT):
         "generated": datetime.date.today().isoformat(),
         "status": "baseline_collected_external_survey_pending",
         "repo": repo,
+        "github": collect_github_metrics(),
         "metrics": {
             "external_adopted_projects": metric(
                 "external_adopted_projects", 3,
@@ -89,6 +129,7 @@ def collect_metrics(root=ROOT):
         "notes": [
             "本看板不做外部指标推断；0 表示尚未采集/未验证，不代表真实为 0 或为负。",
             "Git contributors 为本地仓库作者计数（当前是维护者），不能当作外部社区贡献者。",
+            "GitHub star/fork 是可观测信号，不等于外部采用项目；采用项目/企业仍需季度问卷/登记。",
             "RELEASE_MANIFEST 已转 released；已发布 GitHub Release tag h4-closeout-2026-12-24.1；外部三方评审/采用度采集待补。",
         ],
     }
@@ -118,7 +159,24 @@ def render_md(d):
         lines.append(f"| {labels.get(k, k)} | {v['baseline']} | {v['current']} | {v['target']} | {v['status']} | {v['source']} |")
     lines += [
         "",
-        "## 2. 仓库侧客观基线",
+        "## 2. GitHub 可观测信号",
+        "",
+    ]
+    gh = d.get("github") or {}
+    if gh.get("available"):
+        lines += [
+            f"- 仓库：{gh.get('repository')} ({gh.get('url')})",
+            f"- Stars：{gh.get('stars')}；Forks：{gh.get('forks')}；Watchers：{gh.get('watchers')}；Open issues：{gh.get('open_issues')}",
+            f"- Contributors：{', '.join(gh.get('contributors') or []) or '-'}；外部贡献者：{gh.get('external_contributors_count')}",
+            f"- 采集时间：{gh.get('collected_at')}",
+            "",
+            "> Star/Forks 不等于采用；外部采用项目/企业仍需调查登记。",
+            "",
+        ]
+    else:
+        lines += [f"- 未采集 GitHub 公开信号：{gh.get('note', '-')}", ""]
+    lines += [
+        "## 3. 仓库侧客观基线",
         "",
         f"- Git 提交数：{r.get('commit_count')}",
         f"- Git 作者数（本地维护者）：{r.get('git_contributors')}",
@@ -127,12 +185,12 @@ def render_md(d):
         f"- 最新提交时间：{r.get('latest_commit_at') or '-'}",
         f"- 发布清单：{r.get('release_manifest_version') or '-'} / status={r.get('release_manifest_status') or '-'}",
         "",
-        "## 3. 口径与限制",
+        "## 4. 口径与限制",
         "",
     ] + [f"- {x}" for x in d.get("notes", [])]
     lines += [
         "",
-        "## 4. 复现",
+        "## 5. 复现",
         "",
         "```powershell",
         "python scripts/wp6_adoption_metrics.py",

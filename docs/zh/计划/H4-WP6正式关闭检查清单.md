@@ -1,0 +1,25 @@
+﻿# H4 WP-6 正式关闭检查清单
+
+> **日期**：2026-12-25
+> **当前状态**：技术/发布已完成，正式关闭待外部评审、采用度调查、H5 启动签核
+
+- [x] WP-5.3 v2 假阳性 fresh sample：核心 2/26=7.69% PASS（残 TPL-006×2 登记 KH-01）
+- [x] WP-5.4 评分一致性：60/60、12/12 PASS（AI 锚定/非盲限制已披露）
+- [x] WP-5.5 威胁效度报告：11 项 KNOWN_HOLES
+- [x] WP-5.1/5.2 参考数据集 expected、回归快照同步
+- [x] `RELEASE_MANIFEST.json` status=released（2026-12-24）
+- [x] Release Notes、CHANGELOG、README 更新
+- [x] 标准发布包/完整 bundle（含 capabilities/training）构建
+- [x] `h4-closeout-2026-12-24.1` tag 推送
+- [x] GitHub Release 发布 + 5 个资产上传
+- [x] `H4closeout报告.md` / 季度评审内部记录 / 采用度基线 / H4→H5 移交清单
+- [ ] 外部三方评审签署（`H4-WP6外部三方评审签署表.md`）
+- [ ] 外部采用度调查与看板更新（`H4-WP6采用度调查表.md`）
+- [ ] `H4-WP6采用度数据.json` 填写真实外部数据
+- [ ] H5/E2 正式立项与移交签核
+- [ ] 将 `H4closeout报告.md` 从草稿转为正式 closeout 版本
+
+## 结论口径
+
+- 可以对外宣称：**ARCHQ-2027.1 / H4 技术收口与发布包已发布**；
+- 不应宣称：**H4 已完成外部三方认证/全部 KPI 关闭**，在外部评审、采用调查与 H5 启动前仍需保留上述未勾选项。

@@ -2,7 +2,7 @@
   "generated": "2026-12-25",
   "status": "baseline_collected_external_survey_pending",
   "repo": {
-    "commit_count": 156,
+    "commit_count": 157,
     "git_contributors": 1,
     "git_contributor_list": [
       "DevG1000 <wenxiaoguo@hotmail.com>"
@@ -12,9 +12,26 @@
       "h4-closeout-2026-12-24",
       "h4-closeout-2026-12-24.1"
     ],
-    "latest_commit_at": "2026-12-25T13:02:02+08:00",
+    "latest_commit_at": "2026-12-25T13:18:12+08:00",
     "release_manifest_status": "released",
     "release_manifest_version": "ARCHQ-2027.1"
+  },
+  "github": {
+    "available": true,
+    "repository": "DevG1000/arch-quality",
+    "url": "https://github.com/DevG1000/arch-quality",
+    "stars": 0,
+    "forks": 0,
+    "watchers": 0,
+    "open_issues": 0,
+    "contributors": [
+      "DevG1000"
+    ],
+    "external_contributors": [],
+    "external_contributors_count": 0,
+    "created_at": "2026-06-04T03:38:42Z",
+    "pushed_at": "2026-12-25T05:18:19Z",
+    "collected_at": "2026-12-25T13:22:41"
   },
   "metrics": {
     "external_adopted_projects": {
@@ -42,6 +59,7 @@
   "notes": [
     "本看板不做外部指标推断；0 表示尚未采集/未验证，不代表真实为 0 或为负。",
     "Git contributors 为本地仓库作者计数（当前是维护者），不能当作外部社区贡献者。",
+    "GitHub star/fork 是可观测信号，不等于外部采用项目；采用项目/企业仍需季度问卷/登记。",
     "RELEASE_MANIFEST 已转 released；已发布 GitHub Release tag h4-closeout-2026-12-24.1；外部三方评审/采用度采集待补。"
   ]
 }
