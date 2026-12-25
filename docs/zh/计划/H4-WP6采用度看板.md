@@ -14,18 +14,18 @@
 
 ## 2. 仓库侧客观基线
 
-- Git 提交数：154
+- Git 提交数：156
 - Git 作者数（本地维护者）：1
 - 本地贡献者：DevG1000 <wenxiaoguo@hotmail.com>
-- Tags：h4-baseline-2026-12-04
-- 最新提交时间：2026-12-22T13:33:16+08:00
+- Tags：h4-baseline-2026-12-04, h4-closeout-2026-12-24, h4-closeout-2026-12-24.1
+- 最新提交时间：2026-12-25T13:02:02+08:00
 - 发布清单：ARCHQ-2027.1 / status=released
 
 ## 3. 口径与限制
 
 - 本看板不做外部指标推断；0 表示尚未采集/未验证，不代表真实为 0 或为负。
 - Git contributors 为本地仓库作者计数（当前是维护者），不能当作外部社区贡献者。
-- RELEASE_MANIFEST 已转 released（2026-12-24）；最终 H4 closeout tag 仍待签署。
+- RELEASE_MANIFEST 已转 released；已发布 GitHub Release tag h4-closeout-2026-12-24.1；外部三方评审/采用度采集待补。
 
 ## 4. 复现
 

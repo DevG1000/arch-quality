@@ -89,7 +89,7 @@ def collect_metrics(root=ROOT):
         "notes": [
             "本看板不做外部指标推断；0 表示尚未采集/未验证，不代表真实为 0 或为负。",
             "Git contributors 为本地仓库作者计数（当前是维护者），不能当作外部社区贡献者。",
-            "RELEASE_MANIFEST 已转 released（2026-12-24）；最终 H4 closeout tag 仍待签署。",
+            "RELEASE_MANIFEST 已转 released；已发布 GitHub Release tag h4-closeout-2026-12-24.1；外部三方评审/采用度采集待补。",
         ],
     }
     return out

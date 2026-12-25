@@ -76,7 +76,7 @@
 ## 8. 未完成项 / 正式关闭前置
 
 1. **WP-6.1 季度评审正式化**：组织业务/技术/过程三方评审并存档签署记录；
-2. **WP-6.2 semver 发布节奏**：`RELEASE_MANIFEST.json` 已转 `released`（2026-12-24）；已构建标准发布包/完整 bundle（`H4发布归档记录.md`）；仍需打最终 release tag 与分发；
+2. **WP-6.2 semver 发布节奏**：`RELEASE_MANIFEST.json` 已转 `released`；已构建标准发布包/完整 bundle，并发布 GitHub Release `h4-closeout-2026-12-24.1`（https://github.com/DevG1000/arch-quality/releases/tag/h4-closeout-2026-12-24.1）；
 3. **WP-6.3 采用度指标**：采集外部采用项目数、集成企业数、社区贡献者数并建立基线→目标看板；
 4. **WP-6.4** 知识库/每日报告持续运营；
 5. **WP-6.5 H5 Roadmap / E2 移交**：确认 H5 立项启动与 E2 输入交接（`H5-E2设计输入.md` 已备）；
