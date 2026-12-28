@@ -2,7 +2,7 @@
 test_ui.py — arch-quality Web 操作界面（Flask）单元测试
 
 覆盖：
-1. commands_meta：7 个入口的参数完整性、命令拼接、互斥校验
+1. commands_meta：全部入口的参数完整性、命令拼接、互斥校验
 2. runner：命令构造（参数 → argv）正确性
 3. server：Flask 路由（/api/commands、历史 CRUD、/api/run 校验、/api/browse）
 
@@ -31,11 +31,11 @@ from arch_quality.ui.commands_meta import (
 
 
 class TestCommandsMeta(unittest.TestCase):
-    """7 个入口的参数元数据完整性。"""
+    """全部入口的参数元数据完整性。"""
 
     def test_all_entries_present(self):
         expected = {"comprehensive", "standard", "multilang", "template",
-                    "numerical", "solver", "geometry", "anti_corruption", "fossil"}
+                    "numerical", "solver", "geometry", "anti_corruption", "hpc", "fossil"}
         self.assertEqual(set(COMMANDS.keys()), expected)
 
     def test_all_entries_in_order(self):
@@ -119,6 +119,7 @@ class TestBuildArgv(unittest.TestCase):
             "solver": "mpr_only",
             "geometry": "gcs_only",
             "anti_corruption": "acl_only",
+            "hpc": "hpc_only",
             "fossil": "fossil_only",
         }
         for cid, only in cases.items():
@@ -218,6 +219,7 @@ class TestServer(unittest.TestCase):
         self.assertIn("order", data)
         self.assertIn("commands", data)
         self.assertIn("comprehensive", data["commands"])
+        self.assertIn("hpc", data["commands"])
 
     def test_history_crud(self):
         # 初始为空

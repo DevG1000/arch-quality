@@ -1,4 +1,4 @@
-﻿"""commands_meta.py — 7 个评估 CLI 入口的参数元数据（单一事实源）。
+﻿"""commands_meta.py — 评估 CLI 入口的参数元数据（单一事实源）。
 
 界面据此自动渲染表单，避免硬编码 UI。每个入口定义：
 - entry / module: 命令调用形式（pyproject 命令或 python -m 模块）
@@ -204,6 +204,28 @@ COMMANDS = {
         ],
         "mutex": [["full", "acl_only"]],
     },
+    "hpc": {
+        "entry": "python -m arch_quality.arch_metrics_hpc",
+        "module": "arch_quality.arch_metrics_hpc:main",
+        "label": "并行异构计算",
+        "description": "并行/异构计算架构 4 维 + 12 HPC 规则，输出 Markdown + JSON + SARIF",
+        "params": [
+            {"name": "root", "type": "path", "default": ".", "required": True,
+             "help": "项目根目录"},
+            {"name": "full", "flag": "--full", "type": "bool", "default": True,
+             "help": "完整评估（4 维 + HPC，默认）"},
+            {"name": "scan", "flag": "--scan", "type": "bool",
+             "help": "全量扫描（忽略缓存；默认复用未变更缓存）"},
+            {"name": "hpc_only", "flag": "--hpc-only", "type": "bool", "help": "仅检测 HPC 规则"},
+            {"name": "md", "flag": "--md", "type": "bool", "default": True,
+             "help": "输出 Markdown 报告"},
+            {"name": "json", "flag": "--json", "type": "bool", "default": True,
+             "help": "输出 JSON 报告"},
+            {"name": "sarif", "flag": "--sarif", "type": "bool", "default": True,
+             "help": "输出 SARIF 2.1.0 报告"},
+        ],
+        "mutex": [["full", "hpc_only"]],
+    },
     "fossil": {
         "entry": "python -m arch_quality.arch_metrics_fossil_code",
         "module": "arch_quality.arch_metrics_fossil_code:main",
@@ -230,7 +252,7 @@ COMMANDS = {
 
 # 各命令顺序（界面 Tab 展示顺序）
 COMMAND_ORDER = ["comprehensive", "standard", "multilang", "template",
-                 "numerical", "solver", "geometry", "anti_corruption", "fossil"]
+                 "numerical", "solver", "geometry", "anti_corruption", "hpc", "fossil"]
 
 
 def get_command(cmd_id: str) -> dict:

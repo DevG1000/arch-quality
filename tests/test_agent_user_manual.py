@@ -79,8 +79,9 @@ class TestAgentUserManual(unittest.TestCase):
         ):
             self.assertIn(needle, text)
         for cmd in ("综合评估报告", "标准评估", "多语言评估", "模板元编程", "数值精度",
-                    "求解器物理场", "几何一致性", "防腐层评估", "化石代码评估"):
+                    "求解器物理场", "几何一致性", "防腐层评估", "并行异构计算", "化石代码评估"):
             self.assertIn(cmd, text)
+        self.assertNotIn("没有独立的 HPC 单引擎按钮", text)
 
     def test_manual_mentions_agent_and_ci_essentials(self):
         text = open(os.path.join(MANUAL, "README.md"), encoding="utf-8-sig").read()
