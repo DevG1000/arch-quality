@@ -41,7 +41,7 @@ ASSETS = [
     "assets/ui-home.png",
     "assets/ui-hpc.png",
     "assets/ui-run.png",
-    "架构智能体用户手册-v1.1.pdf",
+    "工业软件架构质量评估智能体用户手册-v1.1.pdf",
 ]
 
 
@@ -74,9 +74,11 @@ class TestAgentUserManual(unittest.TestCase):
 
     def test_readme_and_scopes(self):
         readme = _read("README.md")
-        for needle in ("ARCHQ-2027.1.2", "architecture-quality", "arch-quality-ui", "9 引擎", "108", "1.1", "2026-12-28"):
+        for needle in ("ARCHQ-2027.1.2", "工业软件架构质量评估智能体", "architecture-quality", "arch-quality-ui", "9 引擎", "108", "1.1", "2026-12-28"):
             self.assertIn(needle, readme)
         self.assertIn("07-Web操作面板（arch-quality-ui）.md", readme)
+        self.assertIn("# 工业软件架构质量评估智能体用户手册", readme)
+        self.assertNotIn("# 架构智能体用户手册", readme)
 
     def test_ui_chapter_has_usage_and_security(self):
         text = _read("07-Web操作面板（arch-quality-ui）.md")

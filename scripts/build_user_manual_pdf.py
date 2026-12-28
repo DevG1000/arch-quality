@@ -10,7 +10,7 @@
 
 用法：
   python scripts/build_user_manual_pdf.py
-  python scripts/build_user_manual_pdf.py --out docs/zh/用户手册/架构智能体用户手册/架构智能体用户手册-v1.1.pdf
+  python scripts/build_user_manual_pdf.py --out docs/zh/用户手册/架构智能体用户手册/工业软件架构质量评估智能体用户手册-v1.1.pdf
 """
 import argparse
 import base64
@@ -46,7 +46,7 @@ def _find_edge():
 
 
 EDGE = _find_edge()
-DEFAULT_OUT = MANUAL / "架构智能体用户手册-v1.1.pdf"
+DEFAULT_OUT = MANUAL / "工业软件架构质量评估智能体用户手册-v1.1.pdf"
 VERSION = "1.1"
 RELEASE = "ARCHQ-2027.1.2"
 
@@ -153,7 +153,7 @@ body { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; }
 }
 .cover .accent { position: absolute; top: 0; left: 0; width: 100%; height: 7mm; background: #2563eb; }
 .cover .brand { font-size: 11pt; letter-spacing: 3px; color: #93c5fd; font-weight: 700; }
-.cover h1 { font-size: 38pt; line-height: 1.25; margin: 38mm 0 5mm 0; font-weight: 800; letter-spacing: 1px; }
+.cover h1 { font-size: 32pt; line-height: 1.3; margin: 32mm 0 6mm 0; font-weight: 800; letter-spacing: 1px; }
 .cover .subtitle { font-size: 15pt; color: #bfdbfe; line-height: 1.5; margin: 0 0 16mm 0; }
 .cover .rule { width: 32mm; height: 2.2mm; background: #60a5fa; margin: 0 0 16mm 0; }
 .cover .meta { border-top: 1px solid rgba(191,219,254,.35); border-bottom: 1px solid rgba(191,219,254,.35); padding: 8mm 0; }
@@ -230,8 +230,8 @@ def _cover_html():
 <div class="cover">
   <div class="accent"></div>
   <div class="brand">ARCHQ · ARCHITECTURE QUALITY</div>
-  <h1>架构智能体<br>用户手册</h1>
-  <div class="subtitle">architecture-quality Agent &amp; arch-quality-ui 操作指南<br>CLI / CI · 安全 · 排障 · 参考</div>
+  <h1>工业软件<br>架构质量评估智能体</h1>
+  <div class="subtitle">用户手册<br>architecture-quality Agent &amp; arch-quality-ui 操作指南<br>CLI / CI · 安全 · 排障 · 参考</div>
   <div class="rule"></div>
   <div class="meta">
     <div class="meta-row"><span>手册版本</span><strong>v__VERSION__</strong></div>
@@ -460,9 +460,9 @@ def build(out_path=DEFAULT_OUT, keep_html=False):
         cdp.open_file(cover_html)
         cdp.print_pdf(cover_pdf, display_header_footer=False, margins=(0, 0, 0, 0), prefer_css=True)
         header = ('<div style="width:100%%;font-family:Microsoft YaHei,Segoe UI,sans-serif;font-size:8px;color:#64748b;padding:0 2mm;display:flex;justify-content:space-between;">'
-                  '<span>架构智能体用户手册 · v%s</span><span>%s</span></div>' % (VERSION, RELEASE))
+                  '<span>工业软件架构质量评估智能体用户手册 · v%s</span><span>%s</span></div>' % (VERSION, RELEASE))
         footer = ('<div style="width:100%%;font-family:Microsoft YaHei,Segoe UI,sans-serif;font-size:8px;color:#64748b;padding:0 2mm;display:flex;justify-content:space-between;">'
-                  '<span>arch-quality · architecture-quality / arch-quality-ui</span>'
+                  '<span>arch-quality · 工业软件架构质量评估智能体 / arch-quality-ui</span>'
                   '<span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>')
         page_map = {}
         body_pdf.write_bytes(b"")
@@ -492,10 +492,10 @@ def build(out_path=DEFAULT_OUT, keep_html=False):
             toc.append([1, display, page_map[anchor] + 1])  # +1 for cover page
     out.set_toc(toc)
     out.set_metadata({
-        "title": "架构智能体用户手册 v%s" % VERSION,
+        "title": "工业软件架构质量评估智能体用户手册 v%s" % VERSION,
         "author": "arch-quality contributors",
-        "subject": "architecture-quality 智能体与 arch-quality-ui 操作指南（%s）" % RELEASE,
-        "keywords": "arch-quality, architecture-quality, arch-quality-ui, 用户手册, ARCHQ-2027.1.2",
+        "subject": "工业软件架构质量评估智能体（architecture-quality）与 arch-quality-ui 操作指南（%s）" % RELEASE,
+        "keywords": "arch-quality, architecture-quality, 工业软件架构质量评估智能体, arch-quality-ui, 用户手册, ARCHQ-2027.1.2",
         "creator": "arch-quality build_user_manual_pdf.py",
         "producer": "Edge headless / PyMuPDF",
     })

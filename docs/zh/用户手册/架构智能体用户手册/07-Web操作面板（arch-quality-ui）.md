@@ -216,7 +216,7 @@ arch-quality-ui --host 0.0.0.0 --port 8765 --token "<STRONG_TOKEN>" --allow-root
 
 ```text
 1. arch-quality-ui：启动本地面板，登记项目，运行一次综合评估，确认报告/日志
-2. architecture-quality 智能体：读取同一项目/报告，解释分数、规则、candidate/confirmed
+2. 工业软件架构质量评估智能体（`architecture-quality`）：读取同一项目/报告，解释分数、规则、candidate/confirmed
 3. 人工评审：确认 finding、决定修复/豁免
 4. CLI/CI：对确认后的规则配置 fail_on 做门禁
 ```

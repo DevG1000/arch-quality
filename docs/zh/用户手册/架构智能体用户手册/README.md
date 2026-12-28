@@ -1,25 +1,25 @@
-﻿# 架构智能体用户手册
+﻿# 工业软件架构质量评估智能体用户手册
 
 > **手册版本**：1.1
 > **适用发布**：`ARCHQ-2027.1.2`（兼容 `ARCHQ-2027.1.1`）/ `arch-quality 1.0.0`
 > **更新日期**：2026-12-28
 > **状态**：用户手册（产品操作文档；不是标准正文、开发指南或认证文件）
-> **PDF 版**：[架构智能体用户手册-v1.1.pdf](架构智能体用户手册-v1.1.pdf)（A4 专业排版，含封面、目录、页眉页脚、PDF 书签与真实界面截图）
+> **PDF 版**：[工业软件架构质量评估智能体用户手册-v1.1.pdf](工业软件架构质量评估智能体用户手册-v1.1.pdf)（A4 专业排版，含封面、目录、页眉页脚、PDF 书签与真实界面截图）
 
-本手册面向使用 **architecture-quality 智能体**、**`arch-quality-ui` Web 操作面板**以及相关 CLI/CI 能力的用户。
+本手册面向使用 **工业软件架构质量评估智能体（`architecture-quality`）**、**`arch-quality-ui` Web 操作面板**以及相关 CLI/CI 能力的用户。
 
 ## 1. 三种使用入口
 
 | 入口 | 命令 / 对象 | 适合场景 | 主要职责 |
 |---|---|---|---|
-| 智能体 | `architecture-quality`（OpenCode agent） | 自然语言编排、报告解释、改进建议 | 选命令、读报告、解释证据；不改分数、不改代码 |
+| 工业软件架构质量评估智能体 | `architecture-quality`（OpenCode agent） | 自然语言编排、报告解释、改进建议 | 选命令、读报告、解释证据；不改分数、不改代码 |
 | Web 面板 | `arch-quality-ui` | 本地可视化选择命令、配置参数、运行、预览报告、收藏/历史 | 调起 CLI、展示实时日志与报告 |
 | CLI / CI | `arch-quality` 等命令 | 自动化、脚本、CI 门禁、SARIF | 确定性扫描、评分、报告与退出码 |
 
 三者关系：
 
 ```text
-architecture-quality 智能体
+工业软件架构质量评估智能体（architecture-quality）
         │ 选择并调用
         ▼
 arch-quality CLI / 单引擎 ◄──── arch-quality-ui 操作面板
