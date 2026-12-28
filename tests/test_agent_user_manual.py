@@ -2,6 +2,8 @@
 """架构智能体用户手册结构与链接测试。"""
 import os
 import re
+import subprocess
+import sys
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -37,7 +39,13 @@ ASSETS = [
     "assets/permission-model.svg",
     "assets/ui-layout.svg",
     "assets/ui-home.png",
+    "assets/ui-hpc.png",
+    "assets/ui-run.png",
 ]
+
+
+def _read(rel):
+    return open(os.path.join(MANUAL, rel), encoding="utf-8-sig").read()
 
 
 class TestAgentUserManual(unittest.TestCase):
@@ -64,32 +72,35 @@ class TestAgentUserManual(unittest.TestCase):
         self.assertFalse(missing, "broken links: " + "; ".join(missing[:20]))
 
     def test_readme_and_scopes(self):
-        readme = open(os.path.join(MANUAL, "README.md"), encoding="utf-8-sig").read()
-        for needle in ("ARCHQ-2027.1.1", "architecture-quality", "arch-quality-ui", "9 引擎", "108"):
+        readme = _read("README.md")
+        for needle in ("ARCHQ-2027.1.2", "architecture-quality", "arch-quality-ui", "9 引擎", "108", "1.1", "2026-12-28"):
             self.assertIn(needle, readme)
         self.assertIn("07-Web操作面板（arch-quality-ui）.md", readme)
 
     def test_ui_chapter_has_usage_and_security(self):
-        text = open(os.path.join(MANUAL, "07-Web操作面板（arch-quality-ui）.md"), encoding="utf-8-sig").read()
+        text = _read("07-Web操作面板（arch-quality-ui）.md")
         for needle in (
             "arch-quality-ui", "127.0.0.1", "8765", "--no-browser", "--host", "--port",
             "--token", "ARCHQ_UI_TOKEN", "--allow-root", "--max-runs", "--timeout",
             "/api/health", "实时日志", "报告预览", "收藏", "历史", "Flask",
-            "9 引擎", "fail_on", "candidate", "confirmed",
+            "9 引擎", "fail_on", "candidate", "confirmed", "ui-history.json",
+            "追加允许访问的根目录", "不是排他白名单",
+            "assets/ui-home.png", "assets/ui-hpc.png", "assets/ui-run.png",
         ):
             self.assertIn(needle, text)
+        self.assertNotIn("具体以当前代码", text)
+        self.assertNotIn("按当前实现检查", text)
+        self.assertNotIn("没有独立的 HPC 单引擎按钮", text)
         for cmd in ("综合评估报告", "标准评估", "多语言评估", "模板元编程", "数值精度",
                     "求解器物理场", "几何一致性", "防腐层评估", "并行异构计算", "化石代码评估"):
             self.assertIn(cmd, text)
-        self.assertNotIn("没有独立的 HPC 单引擎按钮", text)
 
     def test_manual_mentions_agent_and_ci_essentials(self):
-        text = open(os.path.join(MANUAL, "README.md"), encoding="utf-8-sig").read()
-        joined = text
+        joined = _read("README.md")
         for rel in REQUIRED:
-            joined += "\n" + open(os.path.join(MANUAL, rel), encoding="utf-8-sig").read()
+            joined += "\n" + _read(rel)
         for needle in ("fail_on", "SARIF", "candidate", "KNOWN_HOLES", "arch-quality-opencode",
-                       "level: error", "不构成"):
+                       "level: error", "不构成", "文档维护与支持"):
             self.assertIn(needle, joined)
         self.assertIn("prompt injection", joined.lower())
         self.assertNotIn("8 引擎 / 96 规则", joined)
@@ -102,6 +113,35 @@ class TestAgentUserManual(unittest.TestCase):
             elif rel.endswith(".png"):
                 with open(path, "rb") as f:
                     self.assertEqual(f.read(8), b"\x89PNG\r\n\x1a\n")
+
+    def test_ui_command_contract_from_source(self):
+        from arch_quality.ui.commands_meta import COMMANDS
+        text = _read("07-Web操作面板（arch-quality-ui）.md")
+        for cid, cmd in COMMANDS.items():
+            self.assertIn(cmd["label"], text, cid)
+
+    def test_profile_contract_from_source(self):
+        from arch_quality.arch_core import PROFILE_ENGINE_MAP
+        text = _read("12-命令与文件参考.md")
+        for profile in PROFILE_ENGINE_MAP:
+            self.assertIn("`%s`" % profile, text, profile)
+
+    def test_standard_cli_help_contract(self):
+        r = subprocess.run(
+            [sys.executable, "-m", "arch_quality.arch_metrics_standard", "--help"],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertNotIn("--full", r.stdout)
+        text = _read("12-命令与文件参考.md")
+        self.assertNotIn("arch_metrics_standard <PROJECT> --scan --full", text)
+        self.assertIn("标准引擎仅支持 `--scan`", text)
+
+    def test_version_and_revision_metadata(self):
+        c = _read("appendices/C-版本兼容与修订记录.md")
+        for needle in ("ARCHQ-2027.1.2", "| 1.1 | 2026-12-28 |", "手册 | 1.1"):
+            self.assertIn(needle, c)
+        self.assertIn("2026-12-28", _read("00-封面与阅读约定.md"))
 
 
 if __name__ == "__main__":
