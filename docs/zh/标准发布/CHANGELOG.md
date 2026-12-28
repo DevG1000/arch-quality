@@ -1,7 +1,19 @@
 ﻿# CHANGELOG — ARCHQ 标准发布
 
-> 发布号：ARCHQ-2027.1.1
+> 发布号：ARCHQ-2027.1.2
 > 维护：arch-quality
+
+## [0.6] - 2026-12-28（ARCHQ-2027.1.2 patch）
+
+### Added
+- 用户手册 v1.0：`docs/zh/用户手册/架构智能体用户手册/`（含智能体、`arch-quality-ui`、CLI/CI、安全、排障、附录；真实 UI 截图与 SVG 图示）；完整 bundle 的 `capabilities/08-用户手册/`；
+- 标准体系元模型 v1.0 草案随包交付：`standards/meta-model/`（草案、使用场景、`meta_model_registry.json`、`standard_meta_model.schema.json`）；
+- `RELEASE_MANIFEST.json` 增加 `meta_model` 元数据；标准发布包增加 `meta-model/` 目录；
+- 打包/校验：`build_standard_release.py`、`build_complete_bundle.py`、`validate_standard_release.py`、`validate_complete_bundle.py` 支持用户手册与元模型文件。
+
+### Changed
+- release 升为 `ARCHQ-2027.1.2`（标准版本仍 1.0；工具版本仍 1.0.0）；
+- 已发布 `ARCHQ-2027.1.1` / `.1` 资产不覆盖。
 
 ## [0.5] - 2026-12-25（ARCHQ-2027.1.1 patch）
 

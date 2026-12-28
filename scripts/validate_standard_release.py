@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """validate_standard_release.py - 校验 ARCHQ 标准发布包清单。
 
@@ -118,6 +118,14 @@ def main(argv=None):
         if rel and not os.path.exists(os.path.join(ROOT, rel)):
             msg = f"documents.{key}: not found: {rel}"
             (errors if args.strict else warnings).append(msg)
+
+    # meta model component (if declared)
+    meta = manifest.get("meta_model") or {}
+    meta_files = meta.get("files") or {}
+    if meta_files:
+        for key, rel in meta_files.items():
+            if not rel or not os.path.exists(os.path.join(ROOT, rel)):
+                errors.append(f"meta_model.{key}: file not found: {rel}")
 
     # glossary coverage (W1.2)
     glossary_rel = (manifest.get("documents") or {}).get("glossary")

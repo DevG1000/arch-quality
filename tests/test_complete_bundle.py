@@ -89,10 +89,21 @@ class TestCompleteBundle(unittest.TestCase):
                 f.write("tampered\n")
             self.assertEqual(VALIDATOR.validate(b, skip_zip=True), 1)
 
+    def test_manifest_meta_model_files_exist(self):
+        import json
+        manifest_path = os.path.join(ROOT, "docs", "zh", "标准发布", "RELEASE_MANIFEST.json")
+        with open(manifest_path, encoding="utf-8-sig") as f:
+            m = json.load(f)
+        meta = m.get("meta_model") or {}
+        files = meta.get("files") or {}
+        self.assertEqual(set(files), {"draft", "usage", "registry", "schema"})
+        for rel in files.values():
+            self.assertTrue(os.path.isfile(os.path.join(ROOT, rel)), rel)
+
     def test_real_bundle_if_present(self):
-        b = os.path.join(ROOT, "dist", "ARCHQ-2027.1.1-bundle")
+        b = os.path.join(ROOT, "dist", "ARCHQ-2027.1.2-bundle")
         if not os.path.isdir(b):
-            self.skipTest("ARCHQ-2027.1.1-bundle not built")
+            self.skipTest("ARCHQ-2027.1.2-bundle not built")
         self.assertEqual(VALIDATOR.validate(b, skip_zip=True), 0)
 
 

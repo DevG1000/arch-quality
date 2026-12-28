@@ -276,6 +276,11 @@ def build(release=None, manifest_path=DEFAULT_MANIFEST, standard_dir=None,
                 "entry": "capabilities/08-用户手册/架构智能体用户手册/README.md",
                 "version": "1.0",
             },
+            "meta_model": {
+                "path": "standards/meta-model/",
+                "files": list((manifest.get("meta_model") or {}).get("files", {}).values()),
+                "version": (manifest.get("meta_model") or {}).get("version"),
+            },
         },
     }
     _write_json(os.path.join(out, "RELEASE_MANIFEST.json"), root_manifest)

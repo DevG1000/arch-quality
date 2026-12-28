@@ -48,6 +48,13 @@ REQUIRED_FILES = [
     "contributor/ci/aggregate_runtime_checks.py",
 ]
 
+META_MODEL_FILES = [
+    "standards/meta-model/标准体系元模型v1.0草案.md",
+    "standards/meta-model/标准体系元模型使用场景.md",
+    "standards/meta-model/meta_model_registry.json",
+    "standards/meta-model/standard_meta_model.schema.json",
+]
+
 MANUAL_FILES = [
     "capabilities/08-用户手册/架构智能体用户手册/README.md",
     "capabilities/08-用户手册/架构智能体用户手册/07-Web操作面板（arch-quality-ui）.md",
@@ -223,6 +230,14 @@ def validate(bundle=None, zip_path=None, skip_zip=False, smoke=False):
         warnings.append("training_version=%r（预期 1.1）" % b.get("training_version"))
     if "workshop-04-CI门禁与流水线" not in str(comp.get("ci", {}).get("training_workshop", "")):
         errors.append("manifest 未登记 Workshop 4 CI 培训")
+    meta_meta = m.get("meta_model") or comp.get("meta_model")
+    if meta_meta:
+        for rel in META_MODEL_FILES:
+            if not os.path.isfile(os.path.join(bundle, rel)):
+                errors.append("缺少元模型文件: " + rel)
+    else:
+        warnings.append("bundle 未登记 meta_model（ARCHQ-2027.1.1 及更早 bundle 可忽略；新 bundle 应包含）")
+
     manual_meta = comp.get("user_manual")
     if manual_meta:
         for rel in MANUAL_FILES:

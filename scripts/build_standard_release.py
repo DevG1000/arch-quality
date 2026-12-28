@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """build_standard_release.py - 生成 ARCHQ 标准发布包（副本 + sha256）。
 
@@ -68,6 +68,25 @@ def main(argv=None):
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copy2(src, dst)
             copied.append(rel)
+
+    # meta model component: copy draft/usage/registry/schema into meta-model/
+    meta = manifest.get("meta_model") or {}
+    meta_files = meta.get("files") or {}
+    if meta_files:
+        meta_sha = meta.setdefault("sha256", {})
+        meta_std = meta.setdefault("standard_paths", {})
+        for key, rel in meta_files.items():
+            src = os.path.join(ROOT, rel)
+            if not os.path.exists(src):
+                missing.append(f"meta_model.{key}: {rel}")
+                continue
+            dst_rel = os.path.join("meta-model", os.path.basename(rel)).replace(os.sep, "/")
+            dst = os.path.join(out, dst_rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+            meta_sha[key] = _sha256(dst)
+            meta_std[key] = dst_rel
+            copied.append(dst_rel)
 
     with open(os.path.join(out, "RELEASE_MANIFEST.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
