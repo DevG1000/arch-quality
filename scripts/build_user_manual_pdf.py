@@ -10,7 +10,7 @@
 
 用法：
   python scripts/build_user_manual_pdf.py
-  python scripts/build_user_manual_pdf.py --out docs/zh/用户手册/架构智能体用户手册/工业软件架构质量评估智能体用户手册-v1.2.pdf
+  python scripts/build_user_manual_pdf.py --out docs/zh/用户手册/架构智能体用户手册/工业软件架构质量评估智能体用户手册-v1.3.pdf
 """
 import argparse
 import base64
@@ -46,8 +46,8 @@ def _find_edge():
 
 
 EDGE = _find_edge()
-DEFAULT_OUT = MANUAL / "工业软件架构质量评估智能体用户手册-v1.2.pdf"
-VERSION = "1.2"
+DEFAULT_OUT = MANUAL / "工业软件架构质量评估智能体用户手册-v1.3.pdf"
+VERSION = "1.3"
 RELEASE = "ARCHQ-2027.1.2"
 
 CHAPTERS = [

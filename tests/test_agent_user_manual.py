@@ -52,7 +52,7 @@ ASSETS = [
     "assets/ui-home.png",
     "assets/ui-hpc.png",
     "assets/ui-run.png",
-    "工业软件架构质量评估智能体用户手册-v1.2.pdf",
+    "工业软件架构质量评估智能体用户手册-v1.3.pdf",
 ]
 
 
@@ -85,7 +85,7 @@ class TestAgentUserManual(unittest.TestCase):
 
     def test_readme_and_scopes(self):
         readme = _read("README.md")
-        for needle in ("ARCHQ-2027.1.2", "工业软件架构质量评估智能体", "architecture-quality", "arch-quality-ui", "9 引擎", "108", "1.2", "2026-12-28"):
+        for needle in ("ARCHQ-2027.1.2", "工业软件架构质量评估智能体", "architecture-quality", "arch-quality-ui", "9 引擎", "108", "1.3", "2026-12-28"):
             self.assertIn(needle, readme)
         self.assertIn("07-Web操作面板（arch-quality-ui）.md", readme)
         self.assertIn("# 工业软件架构质量评估智能体用户手册", readme)
@@ -167,7 +167,10 @@ class TestAgentUserManual(unittest.TestCase):
         hpc = _read("23-HPC与异构计算场景.md")
         for needle in ("HPC-S1", "HPC-S2", "HPC-S3", "HPC-S4", "HPC-S5", "backend_consistency",
                        "mpi_halo", "load_topology", "hybrid_parallel", "HPC-001", "HPC-012",
-                       "--hpc-only", "applicability_set", "candidate", "confirmed"):
+                       "--hpc-only", "applicability_set", "candidate", "confirmed",
+                       "HPC-V1", "MFEM", "86.5", "951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5",
+                       "hpc_mfem.json", "hpc_cv_healthy_mfem.json", "linalg/hypre.cpp",
+                       "HPC-006", "HPC-007", "test_hpc_regression.py"):
             self.assertIn(needle, hpc)
         index = _read("14-场景索引与角色路径.md")
         for needle in ("架构师", "架构评估师", "HPC/异构计算", "并行异构计算", "场景模板"):
@@ -175,7 +178,7 @@ class TestAgentUserManual(unittest.TestCase):
 
     def test_version_and_revision_metadata(self):
         c = _read("appendices/C-版本兼容与修订记录.md")
-        for needle in ("ARCHQ-2027.1.2", "| 1.2 | 2026-12-28 |", "手册 | 1.2"):
+        for needle in ("ARCHQ-2027.1.2", "| 1.3 | 2026-12-28 |", "手册 | 1.3"):
             self.assertIn(needle, c)
         self.assertIn("2026-12-28", _read("00-封面与阅读约定.md"))
 

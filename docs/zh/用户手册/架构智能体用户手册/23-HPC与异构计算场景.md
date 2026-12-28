@@ -12,6 +12,7 @@
 | HPC-S3 | halo 交换与通信正确性专项 | 并行开发、评估师 | MPI halo：HPC-005/006/007 |
 | HPC-S4 | 混合并行与负载拓扑专项 | 性能架构师 | 混合并行/负载：HPC-008~012 |
 | HPC-S5 | 扩展性与运行期验证规划 | 评估师、测试负责人 | HPC-013/014 KNOWN_HOLES |
+| HPC-V1 | 已验证真实项目案例：MFEM（完整流程） | 架构师、评估师 | 基线 86.5 + 本案例流程 |
 
 ### 4 个子维（权重）
 
@@ -114,6 +115,185 @@ python -m arch_quality.arch_metrics_hpc <PROJECT_PATH> ^
 | P0 | HPC-005 halo 配对/宽度、HPC-012 并行域嵌套、HPC-010 线程安全 MPI | 多进程/多线程运行、死锁复现、回归测试 |
 | P1 | HPC-002 设备守卫、HPC-001 双实现一致性、HPC-004 数据搬运 | 设备不可用场景、CPU/GPU 结果对照、profiling |
 | P2 | HPC-003 launch 硬编码、HPC-007 通信/计算重叠、HPC-009 拓扑隔离 | benchmark、配置化改造、通信分析 |
+
+## HPC-V1：已验证真实项目案例（MFEM）
+
+> **验证状态**：基线已验证；本次环境复现通过
+> **记录日期**：2026-12-28
+> **适用发布**：`ARCHQ-2027.1.2` / `arch-quality 1.0.0`
+
+### 1. 案例元数据
+
+| 项目 | 内容 |
+|---|---|
+| 案例 ID | HPC-V1 |
+| 场景 | HPC-S1（MPI/GPU 求解器并行架构体检） |
+| 角色 | 架构师、架构评估师 |
+| 项目 | MFEM |
+| 仓库 | `https://github.com/mfem/mfem.git` |
+| 固定 ref | `951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5` |
+| 主快照 | [tests/regression/snapshots/hpc_mfem.json](../../../../tests/regression/snapshots/hpc_mfem.json) |
+| 交叉验证快照 | [hpc_cv_healthy_mfem.json](../../../../tests/regression/snapshots/hpc_cv/hpc_cv_healthy_mfem.json) |
+| 参考数据集 | [reference_dataset.json](../../标准发布/reference_dataset.json)（`hpc/mfem`） |
+| 期望基线 | `overall = 86.5`，`is_hpc = true` |
+| 回归测试 | [test_hpc_regression.py](../../../../tests/regression/test_hpc_regression.py)（`-k mfem`） |
+
+> 说明：MFEM 是 `reference_dataset.json` 中 `kind=real` 的验证项目；上表 ref、快照和基线值来自仓库已有验证资产，不使用合成样本冒充实际项目。
+
+### 2. 验证目的
+
+通过已验证的真实 HPC 项目，展示 HPC-S1 完整流程：
+
+1. 固定项目版本，避免扫描漂移；
+2. 运行 HPC 单引擎并读取报告；
+3. 与已有快照/期望值对照；
+4. 使用智能体解释报告，但以 CLI 报告为事实源；
+5. 人工复核 `candidate`/`confirmed` 与 KNOWN_HOLES；
+6. 给出可验证的行动建议并留痕。
+
+### 3. 复现步骤
+
+#### 步骤 1：固定项目版本
+
+```powershell
+git clone https://github.com/mfem/mfem.git <MFEM_PATH>
+git -C <MFEM_PATH> checkout 951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5
+```
+
+#### 步骤 2：运行 HPC 单引擎
+
+```powershell
+python -m arch_quality.arch_metrics_hpc <MFEM_PATH> ^
+  --scan --full --json --md --sarif
+```
+
+> 本次验证环境实际执行了 `--scan --full --json --md`；如需 SARIF 可追加 `--sarif`。报告路径以命令日志中的 `Report saved:` / `JSON report:` 为准；本次示例位于 `<MFEM_PATH>/.opencode/arch-reports/<date>/hpc-architecture-metrics.*`。
+
+#### 步骤 3：读取并记录关键字段
+
+从 `hpc-architecture-metrics.json` 读取：
+
+```text
+is_hpc
+overall
+applicability_set
+score_scope
+gate_status
+dimensions.backend_consistency / mpi_halo / load_topology / hybrid_parallel
+hpc_violations（rule、count、severity、output_level、candidate、confirmed、files、detail）
+version_info / scan
+```
+
+#### 步骤 4：基线对照
+
+与以下快照/期望对照：
+
+- `tests/regression/snapshots/hpc_mfem.json`
+- `tests/regression/snapshots/hpc_cv/hpc_cv_healthy_mfem.json`
+- `docs/zh/标准发布/reference_dataset.json` 中 `hpc/mfem`
+
+预期基线：`overall=86.5`、`is_hpc=true`。
+
+#### 步骤 5：运行回归测试
+
+```powershell
+python -m pytest tests/regression/test_hpc_regression.py -q -k mfem
+```
+
+本次复核结果：`1 passed, 4 deselected`。
+
+### 4. 实际验证结果
+
+本次复现（2026-12-28，`arch-quality 1.0.0`）与仓库快照一致：
+
+| 字段 | 实际值/内容 |
+|---|---|
+| `is_hpc` | `true` |
+| `overall` | `86.5` |
+| `score_scope` | `subset` |
+| `gate_status` | `PASS` |
+| `applicability_set` | `backend_consistency`、`mpi_halo`、`load_topology`、`hybrid_parallel` |
+| `backend_consistency` | 100 |
+| `mpi_halo` | 55（唯一失分子维，`detail.penalty=45`） |
+| `load_topology` | 100 |
+| `hybrid_parallel` | 100 |
+| `hpc_violations` | HPC-006（count=1，WARNING，candidate=true，confirmed=false）；HPC-007（count=2，INFO，candidate=false，confirmed=false） |
+| `version_info` | guide 0.8 / skill 1.0 |
+| `scan` | `mode=full`、`cache_hit=false` |
+
+#### 发现证据
+
+| 规则 | 维度 | 级别 | 状态 | 证据 |
+|---|---|---|---|---|
+| HPC-006 热循环集合通信滥用 | `mpi_halo` | WARNING / MEDIUM | candidate=true，confirmed=false | 文件 `linalg/hypre.cpp`；detail：元素循环变量 `j` 内集合通信可局部化；count=1 |
+| HPC-007 通信/计算未重叠 | `mpi_halo` | INFO / LOW | candidate=false，confirmed=false | 文件 `fem/dfem/util.hpp`、`fem/gslib.cpp`；detail：阻塞 Send/Recv 紧邻计算且无重叠；count=2 |
+
+#### 基线对照结论
+
+| 对照项 | 基线 | 实际 | 结论 |
+|---|---:|---:|---|
+| `overall` | 86.5 | 86.5 | 一致 |
+| `is_hpc` | true | true | 一致 |
+| `mpi_halo` | 55 | 55 | 一致 |
+| HPC-006 | count 1 / WARNING / candidate | 同基线 | 一致 |
+| HPC-007 | count 2 / INFO | 同基线 | 一致 |
+| 回归测试 | 通过 | `1 passed, 4 deselected` | 通过 |
+
+### 5. 智能体使用过程
+
+```text
+请作为工业软件架构质量评估智能体，读取本次 MFEM HPC 报告：
+<REPORT_PATH>
+
+请完成：
+1) 汇报 is_hpc、overall、score_scope、gate_status、applicability_set；
+2) 汇报 4 个子维得分，并说明 mpi_halo 为 55 的原因；
+3) 逐条解释 HPC-006 与 HPC-007：引用规则、文件、级别、candidate/confirmed；
+4) 说明 HPC-006 为 candidate、需要人工复核，HPC-007 为 INFO；
+5) 说明 HPC-013/HPC-014 属于运行期 KNOWN_HOLES，不在本次静态报告结论内；
+6) 不修改报告、分数或 MFEM 源码。
+```
+
+智能体输出应可回溯到上表字段；示例判断要点：
+
+- 4 个子维全部适用，`score_scope=subset`；
+- `mpi_halo=55` 是主要失分项，原因集中在 HPC-006/HPC-007；
+- 当前无 confirmed 违规，`gate_status=PASS` 不等于“没有并行风险”；
+- HPC-006 是候选风险（`linalg/hypre.cpp`），需结合代码语义/性能测试确认；
+- HPC-007 是性能/重叠建议（INFO）；
+- 不得把静态分数/候选风险描述为认证或运行期扩展性结论。
+
+### 6. 人工复核
+
+复核要点：
+
+1. **HPC-006**：检查 `linalg/hypre.cpp` 中循环变量 `j` 附近的集合通信是否可局部化/合并；确认是否属于候选误报或真实热点；
+2. **HPC-007**：检查 `fem/dfem/util.hpp`、`fem/gslib.cpp` 中阻塞 Send/Recv 是否可改为非阻塞/重叠通信；
+3. `confirmed=0`：本次无 confirmed 规则，不应编造“已确认缺陷”；
+4. `gate_status=PASS`：表示当前报告门禁状态，不等于认证或运行期性能通过；
+5. **HPC-013/HPC-014**：强/弱扩展曲线、实际 rank 负载不均衡需运行期实验，不能从本静态报告直接得出；
+6. **范围声明**：只对固定 ref `951cf...` 与本次工具/环境负责，项目后续变更需重新评估。
+
+### 7. 行动建议
+
+| 优先级 | 行动 | 验证方式 |
+|---|---|---|
+| P1（复核后） | 复核 HPC-006（`linalg/hypre.cpp`）候选热点，确认通信局部化/合并可行性 | 代码走查 + 运行期通信 profiler + 回归测试 |
+| P2 | 评估 HPC-007 两处阻塞通信与计算重叠优化 | 运行期时间线/通信占比对比、性能回归 |
+| 运行期 | 补充 HPC-013/HPC-014 扩展性与 rank 负载测量 | 强/弱扩展实验、每 rank profiling |
+| 全量 | 保留本次报告 JSON/MD/SARIF 与版本/命令记录 | 重跑 `arch_metrics_hpc` + `pytest ... -k mfem` |
+
+### 8. 证据清单与复现记录
+
+- [ ] 固定 ref：`951cf8886b9c0c33fb36a2f0ede268c8d6a0d8b5`；
+- [ ] 命令：`python -m arch_quality.arch_metrics_hpc <MFEM_PATH> --scan --full --json --md --sarif`；
+- [ ] 报告：`hpc-architecture-metrics.json/md/sarif`；
+- [ ] 基线：`tests/regression/snapshots/hpc_mfem.json`、`hpc_cv/hpc_cv_healthy_mfem.json`、`reference_dataset.json`；
+- [ ] 回归：`python -m pytest tests/regression/test_hpc_regression.py -q -k mfem` → 通过；
+- [ ] 人工复核记录与 KNOWN_HOLES 说明；
+- [ ] 不修改 MFEM 源码/报告/分数。
+
+> 本案例展示的是**已验证基线的真实项目过程**；如未来工具版本或项目 ref 变化导致结果不同，应记录版本差异并按校准流程处理，不得手工修改基线或报告。
 
 ## 场景 HPC-S2：CPU/GPU 双实现与设备守卫审计
 
