@@ -41,6 +41,7 @@ ASSETS = [
     "assets/ui-home.png",
     "assets/ui-hpc.png",
     "assets/ui-run.png",
+    "架构智能体用户手册-v1.1.pdf",
 ]
 
 
@@ -113,6 +114,10 @@ class TestAgentUserManual(unittest.TestCase):
             elif rel.endswith(".png"):
                 with open(path, "rb") as f:
                     self.assertEqual(f.read(8), b"\x89PNG\r\n\x1a\n")
+            elif rel.endswith(".pdf"):
+                with open(path, "rb") as f:
+                    self.assertEqual(f.read(5), b"%PDF-")
+                self.assertGreater(os.path.getsize(path), 200000)
 
     def test_ui_command_contract_from_source(self):
         from arch_quality.ui.commands_meta import COMMANDS
