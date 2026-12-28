@@ -6,3 +6,5 @@
   - 智能体 `architecture-quality`
   - Web 操作面板 `arch-quality-ui`
   - CLI / CI 与安全合规
+
+场景实践：[第 14 章 场景索引](架构智能体用户手册/14-场景索引与角色路径.md)

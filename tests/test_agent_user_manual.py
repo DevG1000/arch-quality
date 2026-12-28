@@ -26,6 +26,17 @@ REQUIRED = [
     "11-最佳实践与FAQ.md",
     "12-命令与文件参考.md",
     "13-反馈与支持.md",
+    "14-场景索引与角色路径.md",
+    "15-综合评估场景.md",
+    "16-标准架构场景.md",
+    "17-多语言依赖场景.md",
+    "18-模板元编程场景.md",
+    "19-数值精度场景.md",
+    "20-求解器与物理场场景.md",
+    "21-几何与科学数据场景.md",
+    "22-外部内核防腐场景.md",
+    "23-HPC与异构计算场景.md",
+    "24-化石代码与技术债场景.md",
     "appendices/A-术语表.md",
     "appendices/B-提示词模板索引.md",
     "appendices/C-版本兼容与修订记录.md",
@@ -41,7 +52,7 @@ ASSETS = [
     "assets/ui-home.png",
     "assets/ui-hpc.png",
     "assets/ui-run.png",
-    "工业软件架构质量评估智能体用户手册-v1.1.pdf",
+    "工业软件架构质量评估智能体用户手册-v1.2.pdf",
 ]
 
 
@@ -74,7 +85,7 @@ class TestAgentUserManual(unittest.TestCase):
 
     def test_readme_and_scopes(self):
         readme = _read("README.md")
-        for needle in ("ARCHQ-2027.1.2", "工业软件架构质量评估智能体", "architecture-quality", "arch-quality-ui", "9 引擎", "108", "1.1", "2026-12-28"):
+        for needle in ("ARCHQ-2027.1.2", "工业软件架构质量评估智能体", "architecture-quality", "arch-quality-ui", "9 引擎", "108", "1.2", "2026-12-28"):
             self.assertIn(needle, readme)
         self.assertIn("07-Web操作面板（arch-quality-ui）.md", readme)
         self.assertIn("# 工业软件架构质量评估智能体用户手册", readme)
@@ -144,9 +155,27 @@ class TestAgentUserManual(unittest.TestCase):
         self.assertNotIn("arch_metrics_standard <PROJECT> --scan --full", text)
         self.assertIn("标准引擎仅支持 `--scan`", text)
 
+
+    def test_scenario_practice_chapters(self):
+        import re
+        files = [f for f in REQUIRED if f.startswith(("14-", "15-", "16-", "17-", "18-", "19-", "20-", "21-", "22-", "23-", "24-"))]
+        self.assertEqual(len(files), 11)
+        for rel in files:
+            text = _read(rel)
+            self.assertIn("## ", text, rel)
+            self.assertRegex(text, r"(--scan|--full|arch-quality|arch_metrics_)", rel)
+        hpc = _read("23-HPC与异构计算场景.md")
+        for needle in ("HPC-S1", "HPC-S2", "HPC-S3", "HPC-S4", "HPC-S5", "backend_consistency",
+                       "mpi_halo", "load_topology", "hybrid_parallel", "HPC-001", "HPC-012",
+                       "--hpc-only", "applicability_set", "candidate", "confirmed"):
+            self.assertIn(needle, hpc)
+        index = _read("14-场景索引与角色路径.md")
+        for needle in ("架构师", "架构评估师", "HPC/异构计算", "并行异构计算", "场景模板"):
+            self.assertIn(needle, index)
+
     def test_version_and_revision_metadata(self):
         c = _read("appendices/C-版本兼容与修订记录.md")
-        for needle in ("ARCHQ-2027.1.2", "| 1.1 | 2026-12-28 |", "手册 | 1.1"):
+        for needle in ("ARCHQ-2027.1.2", "| 1.2 | 2026-12-28 |", "手册 | 1.2"):
             self.assertIn(needle, c)
         self.assertIn("2026-12-28", _read("00-封面与阅读约定.md"))
 

@@ -10,7 +10,7 @@
 
 用法：
   python scripts/build_user_manual_pdf.py
-  python scripts/build_user_manual_pdf.py --out docs/zh/用户手册/架构智能体用户手册/工业软件架构质量评估智能体用户手册-v1.1.pdf
+  python scripts/build_user_manual_pdf.py --out docs/zh/用户手册/架构智能体用户手册/工业软件架构质量评估智能体用户手册-v1.2.pdf
 """
 import argparse
 import base64
@@ -46,8 +46,8 @@ def _find_edge():
 
 
 EDGE = _find_edge()
-DEFAULT_OUT = MANUAL / "工业软件架构质量评估智能体用户手册-v1.1.pdf"
-VERSION = "1.1"
+DEFAULT_OUT = MANUAL / "工业软件架构质量评估智能体用户手册-v1.2.pdf"
+VERSION = "1.2"
 RELEASE = "ARCHQ-2027.1.2"
 
 CHAPTERS = [
@@ -65,6 +65,17 @@ CHAPTERS = [
     ("11-最佳实践与FAQ.md", "ch11", "第 11 章 最佳实践与 FAQ"),
     ("12-命令与文件参考.md", "ch12", "第 12 章 命令与文件参考"),
     ("13-反馈与支持.md", "ch13", "第 13 章 反馈与支持"),
+    ("14-场景索引与角色路径.md", "ch14", "第 14 章 场景索引与角色路径"),
+    ("15-综合评估场景.md", "ch15", "第 15 章 综合评估场景"),
+    ("16-标准架构场景.md", "ch16", "第 16 章 标准架构场景"),
+    ("17-多语言依赖场景.md", "ch17", "第 17 章 多语言依赖场景"),
+    ("18-模板元编程场景.md", "ch18", "第 18 章 模板元编程场景"),
+    ("19-数值精度场景.md", "ch19", "第 19 章 数值精度场景"),
+    ("20-求解器与物理场场景.md", "ch20", "第 20 章 求解器与物理场场景"),
+    ("21-几何与科学数据场景.md", "ch21", "第 21 章 几何与科学数据场景"),
+    ("22-外部内核防腐场景.md", "ch22", "第 22 章 外部内核防腐场景"),
+    ("23-HPC与异构计算场景.md", "ch23", "第 23 章 HPC 与异构计算场景"),
+    ("24-化石代码与技术债场景.md", "ch24", "第 24 章 化石代码与技术债场景"),
     ("appendices/A-术语表.md", "app-a", "附录 A：术语表"),
     ("appendices/B-提示词模板索引.md", "app-b", "附录 B：提示词模板索引"),
     ("appendices/C-版本兼容与修订记录.md", "app-c", "附录 C：版本兼容与修订记录"),
@@ -82,14 +93,14 @@ body {
 }
 .toc-page { page-break-after: always; padding-top: 6mm; }
 .toc-heading {
-  font-size: 16pt; color: #0b3b66; margin: 0 0 8mm 0;
+  font-size: 16pt; color: #0b3b66; margin: 0 0 6mm 0;
   border-bottom: 2px solid #2563eb; padding-bottom: 6px; letter-spacing: 2px;
 }
 .toc-item {
   display: flex; align-items: baseline; gap: 6px;
-  font-size: 10.5pt; margin: 0; padding: 5px 0;
+  font-size: 9.6pt; margin: 0; padding: 2.4px 0;
 }
-.toc-item.appendix { margin-top: 6px; }
+.toc-item.appendix { margin-top: 4px; }
 .toc-label { flex: 0 0 auto; }
 .toc-dots { flex: 1 1 auto; border-bottom: 1px dotted #94a3b8; margin: 0 4px 0 6px; transform: translateY(-3px); }
 .toc-page-num { flex: 0 0 28px; text-align: right; color: #0f3b66; font-variant-numeric: tabular-nums; }
@@ -124,8 +135,9 @@ body {
 .chapter pre code { background: transparent; color: inherit; padding: 0; font-size: 8.2pt; }
 .chapter table {
   border-collapse: collapse; width: 100%; margin: 3mm 0 4mm 0;
-  font-size: 8.8pt; page-break-inside: avoid;
+  font-size: 8.8pt; page-break-inside: auto;
 }
+.chapter tr { page-break-inside: avoid; }
 .chapter th {
   background: #e8f1fb; color: #0b3b66; font-weight: 700;
   border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left;
