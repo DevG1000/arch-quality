@@ -130,7 +130,7 @@ def collect_metrics(root=ROOT):
             "本看板不做外部指标推断；0 表示尚未采集/未验证，不代表真实为 0 或为负。",
             "Git contributors 为本地仓库作者计数（当前是维护者），不能当作外部社区贡献者。",
             "GitHub star/fork 是可观测信号，不等于外部采用项目；采用项目/企业仍需季度问卷/登记。",
-            "RELEASE_MANIFEST 已转 released；已发布 GitHub Release tag h4-closeout-2026-12-24.1；外部三方评审/采用度采集待补。",
+            "RELEASE_MANIFEST 已转 released；已发布 GitHub Release tag h4-closeout-2026-12-28.1（ARCHQ-2027.1.2）；外部三方评审已签署；KPI6 外部采用度仍待调查。",
         ],
     }
     return out

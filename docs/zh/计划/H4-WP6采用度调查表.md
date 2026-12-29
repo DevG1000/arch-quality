@@ -54,7 +54,7 @@
 python scripts/wp6_adoption_metrics.py
 ```
 
-## 4. 当前公开可观测基线（2026-12-25）
+## 4. 当前公开可观测基线（2026-12-28）
 
 - GitHub Stars：0
 - Forks：0
@@ -63,3 +63,5 @@ python scripts/wp6_adoption_metrics.py
 - 外部采用项目/企业：尚未调查，保持 pending，不把 star/fork 当作采用。
 
 > 注意：没有可验证证据时，current 保持 0 且状态保持 pending，不能把 GitHub star 或 fork 当作“已采用项目”。
+
+> 2026Q4 调查记录：`H4-WP6采用度调查记录-2026Q4.md`（本轮可验证外部样本 0，保持 pending）。
