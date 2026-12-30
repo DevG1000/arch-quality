@@ -82,7 +82,7 @@
       ],
       "guide": {
         "path": "docs/zh/数值算法正确性与精度保障评估/数值算法正确性与精度保障评估指南.md",
-        "version": "1.8"
+        "version": "1.9"
       },
       "design": {
         "path": "docs/zh/数值算法正确性与精度保障评估/数值算法正确性与精度保障评估设计依据.md",
@@ -94,7 +94,7 @@
       },
       "skill": {
         "path": "src/arch_quality/skills/numerical-accuracy.md",
-        "version": "1.8"
+        "version": "1.7"
       }
     },
     "solver_physics": {

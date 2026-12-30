@@ -1,9 +1,9 @@
 {
   "project": "SU2",
-  "path": "D:\\opensource\\SU2",
-  "timestamp": "2026-11-25T15:12:42+0800",
-  "tool_version": "guide=1.8, skill=1.6",
-  "overall": 91.5,
+  "path": "D:\\OPENSOURCE\\SU2",
+  "timestamp": "2026-12-30T13:18:31+0800",
+  "tool_version": "guide=1.9, skill=1.7",
+  "overall": 81.5,
   "dimensions": {
     "numerical_stability": {
       "score": 100.0,
@@ -26,12 +26,17 @@
       }
     },
     "mms_verification": {
-      "score": 100.0,
+      "score": 50.0,
       "detail": {
-        "score": 100.0,
+        "score": 50.0,
         "mms_file_count": 59,
         "mms_directory_count": 4,
-        "has_accuracy_order": true
+        "has_mms_evidence": true,
+        "has_accuracy_order": true,
+        "accuracy_order_verified": false,
+        "p_obs": null,
+        "p_theory": null,
+        "score_mode": "static_evidence_only"
       }
     },
     "error_estimation": {
@@ -55,7 +60,10 @@
         "has_snapshot_baseline": false,
         "test_ratio": 0.238,
         "N_critical": 0,
-        "N_tested": 0
+        "N_tested": 0,
+        "critical_module_count": 0,
+        "tested_module_count": 0,
+        "critical_module_files": []
       }
     },
     "numerical_debt": {
@@ -72,6 +80,11 @@
       "rule": "NVR-003",
       "output_level": "WARNING",
       "count": 26
+    },
+    {
+      "rule": "NVR-006",
+      "output_level": "ERROR",
+      "count": 1
     },
     {
       "rule": "NVR-008",
@@ -95,7 +108,12 @@
     "mms_verification": {
       "mms_file_count": 59,
       "mms_directory_count": 4,
-      "has_accuracy_order": true
+      "has_mms_evidence": true,
+      "has_accuracy_order": true,
+      "accuracy_order_verified": false,
+      "p_obs": null,
+      "p_theory": null,
+      "score_mode": "static_evidence_only"
     },
     "error_estimation": {
       "mesh_convergence_count": 26,
@@ -111,7 +129,10 @@
       "has_snapshot_baseline": false,
       "test_ratio": 0.238,
       "N_critical": 0,
-      "N_tested": 0
+      "N_tested": 0,
+      "critical_module_count": 0,
+      "tested_module_count": 0,
+      "critical_module_files": []
     },
     "numerical_debt": {
       "debt_ratio": 0.0,

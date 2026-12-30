@@ -69,7 +69,7 @@ ENGINES = {
         "case": "docs/zh/数值算法正确性与精度保障评估/数值算法正确性与精度保障评估验证案例集.md",
         "rule_prefix": "NVR",
         "rule_count": 12,
-        "version_pairs": [("GUIDE_VERSION", "1.8"), ("SKILL_VERSION", "1.6")],
+        "version_pairs": [("GUIDE_VERSION", "1.9"), ("SKILL_VERSION", "1.7")],
         "dimensions": ["数值稳定性保障", "舍入误差与数值敏感度控制", "验证完备性"],
         "weights": [],
         "case_keywords": ["NVR", "MMS", "OpenFOAM"],

@@ -1,9 +1,9 @@
 {
   "project": "Code_Aster",
-  "path": "D:\\opensource\\code_aster",
-  "timestamp": "2026-11-25T15:27:42+0800",
-  "tool_version": "guide=1.8, skill=1.6",
-  "overall": 91.0,
+  "path": "D:\\OPENSOURCE\\code_aster",
+  "timestamp": "2026-12-30T13:23:33+0800",
+  "tool_version": "guide=1.9, skill=1.7",
+  "overall": 81.0,
   "dimensions": {
     "numerical_stability": {
       "score": 100.0,
@@ -26,12 +26,17 @@
       }
     },
     "mms_verification": {
-      "score": 100.0,
+      "score": 50.0,
       "detail": {
-        "score": 100.0,
+        "score": 50.0,
         "mms_file_count": 32,
         "mms_directory_count": 0,
-        "has_accuracy_order": true
+        "has_mms_evidence": true,
+        "has_accuracy_order": true,
+        "accuracy_order_verified": false,
+        "p_obs": null,
+        "p_theory": null,
+        "score_mode": "static_evidence_only"
       }
     },
     "error_estimation": {
@@ -55,7 +60,10 @@
         "has_snapshot_baseline": false,
         "test_ratio": 0.012,
         "N_critical": 0,
-        "N_tested": 0
+        "N_tested": 0,
+        "critical_module_count": 0,
+        "tested_module_count": 0,
+        "critical_module_files": []
       }
     },
     "numerical_debt": {
@@ -72,6 +80,11 @@
       "rule": "NVR-003",
       "output_level": "ERROR",
       "count": 49
+    },
+    {
+      "rule": "NVR-006",
+      "output_level": "ERROR",
+      "count": 1
     }
   ],
   "dimension_details": {
@@ -90,7 +103,12 @@
     "mms_verification": {
       "mms_file_count": 32,
       "mms_directory_count": 0,
-      "has_accuracy_order": true
+      "has_mms_evidence": true,
+      "has_accuracy_order": true,
+      "accuracy_order_verified": false,
+      "p_obs": null,
+      "p_theory": null,
+      "score_mode": "static_evidence_only"
     },
     "error_estimation": {
       "mesh_convergence_count": 1,
@@ -106,7 +124,10 @@
       "has_snapshot_baseline": false,
       "test_ratio": 0.012,
       "N_critical": 0,
-      "N_tested": 0
+      "N_tested": 0,
+      "critical_module_count": 0,
+      "tested_module_count": 0,
+      "critical_module_files": []
     },
     "numerical_debt": {
       "debt_ratio": 0.0,

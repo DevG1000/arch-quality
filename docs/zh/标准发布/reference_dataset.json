@@ -446,7 +446,7 @@
           "snapshot": "docs/zh/cross_validation_numerical.json",
           "cv_fold": "MOOSE",
           "expected": {
-            "overall": 96.0
+            "overall": 86.0
           }
         },
         {
@@ -460,7 +460,7 @@
           "snapshot": "docs/zh/cross_validation_numerical.json",
           "cv_fold": "deal.II",
           "expected": {
-            "overall": 96.0
+            "overall": 86.0
           }
         },
         {
@@ -474,7 +474,7 @@
           "snapshot": "docs/zh/cross_validation_numerical.json",
           "cv_fold": "FreeFEM",
           "expected": {
-            "overall": 96.0
+            "overall": 86.0
           }
         },
         {
@@ -488,7 +488,7 @@
           "snapshot": "docs/zh/cross_validation_numerical.json",
           "cv_fold": "MFEM",
           "expected": {
-            "overall": 96.0
+            "overall": 86.0
           }
         },
         {
@@ -502,7 +502,7 @@
           "snapshot": "docs/zh/cross_validation_numerical.json",
           "cv_fold": "FEniCSx",
           "expected": {
-            "overall": 46.33
+            "overall": 53.11
           }
         },
         {
@@ -516,7 +516,7 @@
           "snapshot": "docs/zh/cross_validation_numerical.json",
           "cv_fold": "Code_Aster",
           "expected": {
-            "overall": 91.0
+            "overall": 81.0
           }
         },
         {
@@ -530,7 +530,7 @@
           "snapshot": "docs/zh/cross_validation_numerical.json",
           "cv_fold": "ElmerFEM",
           "expected": {
-            "overall": 91.0
+            "overall": 81.0
           }
         },
         {
@@ -544,7 +544,7 @@
           "snapshot": "docs/zh/cross_validation_numerical.json",
           "cv_fold": "Kratos",
           "expected": {
-            "overall": 91.0
+            "overall": 81.0
           }
         },
         {
@@ -558,7 +558,7 @@
           "snapshot": "docs/zh/cross_validation_numerical.json",
           "cv_fold": "SU2",
           "expected": {
-            "overall": 91.5
+            "overall": 81.5
           }
         }
       ],

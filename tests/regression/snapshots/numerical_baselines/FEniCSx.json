@@ -1,9 +1,9 @@
 {
   "project": "FEniCSx",
-  "path": "D:\\opensource\\dolfinx",
-  "timestamp": "2026-07-24T13:32:27+0800",
-  "tool_version": "guide=1.8, skill=1.6",
-  "overall": 55.33,
+  "path": "D:\\OPENSOURCE\\dolfinx",
+  "timestamp": "2026-12-30T13:15:26+0800",
+  "tool_version": "guide=1.9, skill=1.7",
+  "overall": 53.11,
   "dimensions": {
     "numerical_stability": {
       "score": 70.0,
@@ -31,7 +31,12 @@
         "score": 0.0,
         "mms_file_count": 0,
         "mms_directory_count": 0,
-        "has_accuracy_order": true
+        "has_mms_evidence": false,
+        "has_accuracy_order": true,
+        "accuracy_order_verified": false,
+        "p_obs": null,
+        "p_theory": null,
+        "score_mode": "none"
       }
     },
     "error_estimation": {
@@ -46,16 +51,40 @@
       }
     },
     "regression_coverage": {
-      "score": 100.0,
+      "score": 77.77777777777779,
       "detail": {
-        "score": 100.0,
+        "score": 77.8,
         "has_ci_config": false,
         "test_file_count": 40,
         "has_assertions": true,
         "has_snapshot_baseline": false,
         "test_ratio": 0.205,
-        "N_critical": 3,
-        "N_tested": 7
+        "N_critical": 36,
+        "N_tested": 28,
+        "critical_module_count": 36,
+        "tested_module_count": 28,
+        "critical_module_files": [
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\demo\\biharmonic\\main.cpp",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\demo\\hyperelasticity\\main.cpp",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\demo\\interpolation-io\\main.cpp",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\demo\\mixed_poisson\\main.cpp",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\demo\\poisson\\main.cpp",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\demo\\poisson_matrix_free\\main.cpp",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\common\\IndexMap.h",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\common\\MPI.h",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\common\\Table.h",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\common\\dolfinx_doc.h",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\fem\\Constant.h",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\fem\\CoordinateElement.h",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\fem\\Function.h",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\fem\\discreteoperators.h",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\fem\\utils.h",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\graph\\AdjacencyList.h",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\io\\VTKFile.cpp",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\io\\VTKHDF.h",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\la\\MatrixCSR.h",
+          "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\la\\Vector.h"
+        ]
       }
     },
     "numerical_debt": {
@@ -92,6 +121,11 @@
       "rule": "NVR-012",
       "output_level": "INFO",
       "count": 1
+    },
+    {
+      "rule": "NVR-009",
+      "output_level": "INFO",
+      "count": 1
     }
   ],
   "dimension_details": {
@@ -110,7 +144,12 @@
     "mms_verification": {
       "mms_file_count": 0,
       "mms_directory_count": 0,
-      "has_accuracy_order": true
+      "has_mms_evidence": false,
+      "has_accuracy_order": true,
+      "accuracy_order_verified": false,
+      "p_obs": null,
+      "p_theory": null,
+      "score_mode": "none"
     },
     "error_estimation": {
       "mesh_convergence_count": 0,
@@ -125,8 +164,32 @@
       "has_assertions": true,
       "has_snapshot_baseline": false,
       "test_ratio": 0.205,
-      "N_critical": 3,
-      "N_tested": 7
+      "N_critical": 36,
+      "N_tested": 28,
+      "critical_module_count": 36,
+      "tested_module_count": 28,
+      "critical_module_files": [
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\demo\\biharmonic\\main.cpp",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\demo\\hyperelasticity\\main.cpp",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\demo\\interpolation-io\\main.cpp",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\demo\\mixed_poisson\\main.cpp",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\demo\\poisson\\main.cpp",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\demo\\poisson_matrix_free\\main.cpp",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\common\\IndexMap.h",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\common\\MPI.h",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\common\\Table.h",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\common\\dolfinx_doc.h",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\fem\\Constant.h",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\fem\\CoordinateElement.h",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\fem\\Function.h",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\fem\\discreteoperators.h",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\fem\\utils.h",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\graph\\AdjacencyList.h",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\io\\VTKFile.cpp",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\io\\VTKHDF.h",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\la\\MatrixCSR.h",
+        "D:\\OPENSOURCE\\dolfinx\\cpp\\dolfinx\\la\\Vector.h"
+      ]
     },
     "numerical_debt": {
       "debt_ratio": 0.333,

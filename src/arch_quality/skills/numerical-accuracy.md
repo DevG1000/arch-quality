@@ -3,9 +3,9 @@
 本技能提供数值算法正确性与精度保障评估的领域知识，包括 6 个评估维度定义、评分算法、12 条 NVR 规则、基线校准方法和豁免验证框架。
 
 > **版本绑定**
-> - 对应《数值算法正确性与精度保障评估指南》**1.8 版**
+> - 对应《数值算法正确性与精度保障评估指南》**1.9 版**
 > - 对应实现：`arch_metrics_numerical_accuracy.py`
-> - 技能版本：**1.6**（`SKILL_VERSION = "1.6"`，对齐指南 1.8）
+> - 技能版本：**1.7**（`SKILL_VERSION = "1.7"`，对齐指南 1.9）
 > - 如需升级指南版本，需同步更新本 skill 和实现代码
 > - **三方一致性**：指南 §2.6 ↔ Skill §2.6 ↔ Tool `calc_numerical_debt()` 的评分算法应保持一致。修改任一方时需同步其他两方。
 
@@ -13,7 +13,7 @@
 
 | 文档 | 版本 | 角色 |
 |:-----|:----:|:-----|
-| 《数值算法正确性与精度保障评估指南》 | 1.8 | 领域知识：维度定义、规则说明、评级标准 |
+| 《数值算法正确性与精度保障评估指南》 | 1.9 | 领域知识：维度定义、规则说明、评级标准 |
 | 《数值算法正确性与精度保障评估验证案例集》 | 1.1 | 验证数据：各 NVR 规则的阴性/阳性案例 |
 | 《MMS 测试技能定义》 | — | 验证执行：MMS Testing Skill 的输出反馈到 NVR-005/NVR-006 |
 
@@ -112,16 +112,20 @@ score = max(0, base)
 **评分算法：**
 
 ```
-p_obs = 从 MMS Testing Skill 获取（若无则为 None）
+has_mms_evidence = 检测到 MMS 文件/目录，或提供 p_obs
 
-if p_obs is None:
-  score = 0       # 无 MMS 验证
-elif |p_obs - p_theory| <= 0.1:
-  score = 100     # MMS 验证通过
-elif |p_obs - p_theory| <= 0.2:
-  score = 50      # 观察阶偏差可接受
+if p_obs is None and not has_mms_evidence:
+  score = 0       # 无 MMS 证据
+
+elif p_obs is None:
+  score = 50      # 仅有静态 MMS 证据（不代表验证通过）
+
 else:
-  score = 20      # 观察阶严重偏离
+  diff = abs(p_obs - p_theory)   # p_theory 默认 2.0
+  if diff <= 0.1: score = 100
+  elif diff <= 0.2: score = 80
+  elif diff <= 0.5: score = 50
+  else: score = max(0, 50 - (diff - 0.5) * 50)
 ```
 
 **参考：** 指南 §2.3，案例集 §5-§6，MMS Testing Skill。
@@ -168,16 +172,13 @@ if tolerance 值在 1e-4 ~ 1e-12 范围内:     score += 30
 **评分算法：**
 
 ```
-N_critical = 触发 NVR-001/002/005 的模块数
-N_tested   = 其中有关键回归测试的模块数
+N_critical = 触发 NVR-001/002/005 的关键数值模块数
+N_tested   = 其中检测到回归测试关联的关键模块数
 
-if N_critical == 0:           score = 100  （无关键模块）
-elif N_tested >= N_critical:  score = 100  （全部覆盖）
-else:                         score = N_tested / N_critical × 100
+if N_critical == 0: score = 100  （无关键模块）
+else:               score = min(100, N_tested / N_critical * 100)
 
-# 断言和快照作为加分项
-if has_assertion:             score = min(score + 15, 100)
-if has_snapshot_baseline:     score = min(score + 10, 100)
+# 断言/快照不进入 2.5 加分；由 NVR-011 独立报告
 ```
 
 **参考：** 指南 §2.5，案例集 §9-§10。
@@ -399,9 +400,10 @@ openfoam_simplefoam_mms.py: p_obs = 1.919, CLOSE    NVR-006: WARNING（偏差 0.
 | 1.0 | — | 初始版本，对齐评估指南 1.0 |
 | 1.5 | — | 对齐评估指南 1.5 版，新增豁免注解体系、跨规则协调、MMS Testing Skill 接口 |
 | **1.6** | **2026-07-14** | **对齐修正版**：§2.6 数值债务密度从"注释扫描法"改为"维度低分统计法"，与指南 1.8 和工具实现一致；版本声明同步更新 |
+| **1.7** | **2026-12-28** | **数值一致性修订**：§2.3 MMS 观测阶公式、§2.5 纯关键模块覆盖率（断言/快照归 NVR-011）；对齐指南 1.9 / 工具实现 |
 
 **参考：**
-- 《数值算法正确性与精度保障评估指南（1.8版）》— `docs/zh/数值算法正确性与精度保障评估/数值算法正确性与精度保障评估指南.md`
+- 《数值算法正确性与精度保障评估指南（1.9版）》— `docs/zh/数值算法正确性与精度保障评估/数值算法正确性与精度保障评估指南.md`
 - 《数值算法正确性与精度保障评估验证案例集（1.1版）》— `docs/zh/数值算法正确性与精度保障评估/数值算法正确性与精度保障评估验证案例集.md`
 - MMS Testing Skill — `.opencode/skills/mms-testing/SKILL.md`
 - 模板元编程与编译时依赖膨胀评估技能 — `src/arch_quality/skills/template-metaprogramming.md`

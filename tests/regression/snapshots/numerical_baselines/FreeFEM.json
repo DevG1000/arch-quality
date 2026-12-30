@@ -1,9 +1,9 @@
 {
   "project": "FreeFEM",
-  "path": "D:\\opensource\\FreeFEM-sources",
-  "timestamp": "2026-07-24T13:33:31+0800",
-  "tool_version": "guide=1.8, skill=1.6",
-  "overall": 96.0,
+  "path": "D:\\OPENSOURCE\\FreeFEM-sources",
+  "timestamp": "2026-12-30T13:27:14+0800",
+  "tool_version": "guide=1.9, skill=1.7",
+  "overall": 86.0,
   "dimensions": {
     "numerical_stability": {
       "score": 100.0,
@@ -26,12 +26,17 @@
       }
     },
     "mms_verification": {
-      "score": 100.0,
+      "score": 50.0,
       "detail": {
-        "score": 100.0,
+        "score": 50.0,
         "mms_file_count": 13,
         "mms_directory_count": 0,
-        "has_accuracy_order": true
+        "has_mms_evidence": true,
+        "has_accuracy_order": true,
+        "accuracy_order_verified": false,
+        "p_obs": null,
+        "p_theory": null,
+        "score_mode": "static_evidence_only"
       }
     },
     "error_estimation": {
@@ -50,12 +55,15 @@
       "detail": {
         "score": 100.0,
         "has_ci_config": false,
-        "test_file_count": 118,
+        "test_file_count": 117,
         "has_assertions": true,
         "has_snapshot_baseline": false,
-        "test_ratio": 0.211,
-        "N_critical": 1,
-        "N_tested": 50
+        "test_ratio": 0.212,
+        "N_critical": 0,
+        "N_tested": 0,
+        "critical_module_count": 0,
+        "tested_module_count": 0,
+        "critical_module_files": []
       }
     },
     "numerical_debt": {
@@ -72,6 +80,16 @@
       "rule": "NVR-003",
       "output_level": "WARNING",
       "count": 13
+    },
+    {
+      "rule": "NVR-006",
+      "output_level": "ERROR",
+      "count": 1
+    },
+    {
+      "rule": "NVR-009",
+      "output_level": "INFO",
+      "count": 1
     }
   ],
   "dimension_details": {
@@ -90,7 +108,12 @@
     "mms_verification": {
       "mms_file_count": 13,
       "mms_directory_count": 0,
-      "has_accuracy_order": true
+      "has_mms_evidence": true,
+      "has_accuracy_order": true,
+      "accuracy_order_verified": false,
+      "p_obs": null,
+      "p_theory": null,
+      "score_mode": "static_evidence_only"
     },
     "error_estimation": {
       "mesh_convergence_count": 3,
@@ -101,12 +124,15 @@
     },
     "regression_coverage": {
       "has_ci_config": false,
-      "test_file_count": 118,
+      "test_file_count": 117,
       "has_assertions": true,
       "has_snapshot_baseline": false,
-      "test_ratio": 0.211,
-      "N_critical": 1,
-      "N_tested": 50
+      "test_ratio": 0.212,
+      "N_critical": 0,
+      "N_tested": 0,
+      "critical_module_count": 0,
+      "tested_module_count": 0,
+      "critical_module_files": []
     },
     "numerical_debt": {
       "debt_ratio": 0.0,

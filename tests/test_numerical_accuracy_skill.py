@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
 test_numerical_accuracy_skill.py — 数值算法精度与稳定性评估 skill 单元测试
 
@@ -13,77 +13,71 @@ import math
 # ── 工具函数：从 skill 定义提取的评分算法 ──
 
 
-def score_stability(detect_implicit, detect_cfl):
-    """§2.1 数值稳定性保障评分"""
-    if detect_implicit:
+def score_stability(has_cfl_control, has_stability_measures, cfl_ratio=0.0, threshold=0.3):
+    """§2.1 数值稳定性保障评分（指南 1.9 / Skill 1.7 / 代码统一六档）"""
+    if has_cfl_control and has_stability_measures:
         return 100
-    elif detect_cfl:
-        return 70
-    else:
-        return 0
-
-
-def score_roundoff(detect_kahan, use_double, detect_cancellation):
-    """§2.2 舍入误差与数值敏感度控制评分"""
-    if detect_kahan:
-        return 100
-    elif use_double and not detect_cancellation:
+    if has_cfl_control:
         return 80
-    elif not use_double and not detect_cancellation:
+    if has_stability_measures and cfl_ratio < threshold:
+        return 70
+    if has_stability_measures:
+        return 50
+    if cfl_ratio < threshold:
         return 30
-    elif detect_cancellation:
-        return 0
-    return 60
+    return 10
 
 
-def score_mms(p_obs, p_theory=2.0):
-    """§2.3 验证完备性评分"""
+def score_roundoff(cancellation_sites, has_dynamic_tool=False, has_kahan=False):
+    """§2.2 舍入误差与数值敏感度控制评分（三项扣分）"""
+    base = 100
+    if cancellation_sites > 0:
+        base -= 20
+    if not has_dynamic_tool and cancellation_sites > 5:
+        base -= 25
+    if not has_kahan:
+        base -= 15
+    return max(0, base)
+
+
+def score_mms(p_obs, p_theory=2.0, has_mms_evidence=True):
+    """§2.3 MMS 验证评分：静态证据=50；有 p_obs 时按偏差分段"""
     if p_obs is None:
-        return 0
+        return 50 if has_mms_evidence else 0
     deviation = abs(p_obs - p_theory)
     eps = 1e-12
     if deviation <= 0.1 + eps:
         return 100
-    elif deviation <= 0.2 + eps:
+    if deviation <= 0.2 + eps:
+        return 80
+    if deviation <= 0.5 + eps:
         return 50
-    else:
-        return 20
+    return max(0.0, 50.0 - (deviation - 0.5) * 50.0)
 
 
-def score_error_control(has_grid_study, has_tolerance, has_error_calc):
-    """§2.4 误差估计与控制评分"""
+def score_error_control(has_grid_study, has_residual, has_reasonable_tolerance):
+    """§2.4 误差估计与控制：网格 40 + 残差 30 + 容差 30"""
+    score = 0
     if has_grid_study:
+        score += 40
+    if has_residual:
+        score += 30
+    if has_reasonable_tolerance:
+        score += 30
+    return score
+
+
+def score_regression(n_critical, n_tested):
+    """§2.5 纯关键模块回归覆盖率（无断言/快照加分）"""
+    if n_critical == 0:
         return 100
-    elif has_tolerance and has_error_calc:
-        return 75
-    elif has_tolerance:
-        return 50
-    else:
-        return 0
+    return min(100.0, n_tested / n_critical * 100.0)
 
 
-def score_regression(has_test, has_assertion, has_baseline):
-    """§2.5 数值回归测试覆盖评分"""
-    if has_test and has_assertion and has_baseline:
-        return 100
-    elif has_test and has_assertion:
-        return 70
-    elif has_test:
-        return 40
-    else:
-        return 0
-
-
-def score_debt_ratio(debt_ratio):
-    """§2.6 数值债务密度评分"""
-    if debt_ratio <= 0.05:
-        return 100
-    elif debt_ratio <= 0.15:
-        return 70
-    elif debt_ratio <= 0.30:
-        return 40
-    else:
-        return 0
+def score_debt_ratio(low_score_count, total_dims=6):
+    """§2.6 数值债务密度：低分维度占比 -> 100 - ratio*200"""
+    ratio = low_score_count / max(1, total_dims)
+    return max(0.0, 100.0 - ratio * 200.0)
 
 
 def compute_overall(dim_scores, weights):
@@ -183,96 +177,53 @@ def has_conflicting_exemptions(exemptions):
 
 
 class TestScoringAlgorithms(unittest.TestCase):
-    """§2 六维度评分算法测试"""
+    """§2 六维度评分算法测试（指南 1.9 / Skill 1.7 / 代码统一口径）"""
 
-    def test_stability_implicit_max(self):
-        self.assertEqual(score_stability(True, False), 100)
+    def test_stability_six_branches(self):
+        self.assertEqual(score_stability(True, True, 0.0), 100)
+        self.assertEqual(score_stability(True, False, 0.9), 80)
+        self.assertEqual(score_stability(False, True, 0.2), 70)
+        self.assertEqual(score_stability(False, True, 0.5), 50)
+        self.assertEqual(score_stability(False, False, 0.2), 30)
+        self.assertEqual(score_stability(False, False, 0.5), 10)
 
-    def test_stability_cfl_mid(self):
-        self.assertEqual(score_stability(False, True), 70)
+    def test_roundoff_three_deductions(self):
+        self.assertEqual(score_roundoff(0, False, True), 100)
+        self.assertEqual(score_roundoff(0, False, False), 85)
+        self.assertEqual(score_roundoff(1, False, True), 80)
+        self.assertEqual(score_roundoff(5, False, True), 80)
+        self.assertEqual(score_roundoff(6, False, True), 55)
+        self.assertEqual(score_roundoff(6, True, False), 65)
+        self.assertEqual(score_roundoff(1, False, False), 65)
 
-    def test_stability_none_zero(self):
-        self.assertEqual(score_stability(False, False), 0)
-
-    def test_roundoff_kahan_max(self):
-        self.assertEqual(score_roundoff(True, True, False), 100)
-        self.assertEqual(score_roundoff(True, False, False), 100)
-
-    def test_roundoff_double_good(self):
-        self.assertEqual(score_roundoff(False, True, False), 80)
-
-    def test_roundoff_float_warning(self):
-        self.assertEqual(score_roundoff(False, False, False), 30)
-
-    def test_roundoff_cancellation_zero(self):
-        self.assertEqual(score_roundoff(False, True, True), 0)
-        self.assertEqual(score_roundoff(False, False, True), 0)
-
-    def test_mms_pass(self):
+    def test_mms_formula(self):
+        self.assertEqual(score_mms(None, 2.0, False), 0)
+        self.assertEqual(score_mms(None, 2.0, True), 50)
         self.assertEqual(score_mms(2.001, 2.0), 100)
+        self.assertEqual(score_mms(2.15, 2.0), 80)
+        self.assertEqual(score_mms(2.4, 2.0), 50)
+        self.assertEqual(score_mms(1.9, 2.0), 100)
+        self.assertAlmostEqual(score_mms(1.4, 2.0), 45)
+        self.assertEqual(score_mms(1.0, 2.0), 25)
+        self.assertEqual(score_mms(0.0, 2.0), 0)
 
-    def test_mms_close(self):
-        self.assertEqual(score_mms(2.15, 2.0), 50)
-
-    def test_mms_fail(self):
-        self.assertEqual(score_mms(1.5, 2.0), 20)
-
-    def test_mms_missing(self):
-        self.assertEqual(score_mms(None, 2.0), 0)
-
-    def test_mms_boundary_plus_01(self):
-        # 边界值：0.1 偏差 → 100（用 0.05 避免浮点误差）
-        self.assertEqual(score_mms(2.05, 2.0), 100)
-        self.assertEqual(score_mms(1.95, 2.0), 100)
-        self.assertEqual(score_mms(2.099999, 2.0), 100)
-
-    def test_mms_boundary_plus_02(self):
-        # 边界值：0.2 偏差 → 50（用 0.15 避免浮点误差）
-        self.assertEqual(score_mms(2.15, 2.0), 50)
-        self.assertEqual(score_mms(1.85, 2.0), 50)
-
-    def test_mms_boundary_above_02(self):
-        # 边界值：>0.2 偏差 → 20
-        self.assertEqual(score_mms(2.21, 2.0), 20)
-        self.assertEqual(score_mms(1.79, 2.0), 20)
-
-    def test_error_control_full(self):
+    def test_error_control_40_30_30(self):
         self.assertEqual(score_error_control(True, True, True), 100)
-        self.assertEqual(score_error_control(True, False, False), 100)
-
-    def test_error_control_partial(self):
-        self.assertEqual(score_error_control(False, True, True), 75)
-        self.assertEqual(score_error_control(False, True, False), 50)
-
-    def test_error_control_none(self):
+        self.assertEqual(score_error_control(True, False, False), 40)
+        self.assertEqual(score_error_control(False, True, True), 60)
         self.assertEqual(score_error_control(False, False, False), 0)
 
-    def test_regression_full(self):
-        self.assertEqual(score_regression(True, True, True), 100)
+    def test_regression_pure_coverage(self):
+        self.assertEqual(score_regression(0, 0), 100)
+        self.assertEqual(score_regression(1, 0), 0)
+        self.assertAlmostEqual(score_regression(3, 1), 100 / 3)
+        self.assertEqual(score_regression(3, 3), 100)
 
-    def test_regression_partial(self):
-        self.assertEqual(score_regression(True, True, False), 70)
-        self.assertEqual(score_regression(True, False, False), 40)
-
-    def test_regression_none(self):
-        self.assertEqual(score_regression(False, False, False), 0)
-
-    def test_debt_ratio_low(self):
-        self.assertEqual(score_debt_ratio(0.0), 100)
-        self.assertEqual(score_debt_ratio(0.05), 100)
-        self.assertEqual(score_debt_ratio(0.04), 100)
-
-    def test_debt_ratio_medium(self):
-        self.assertEqual(score_debt_ratio(0.10), 70)
-        self.assertEqual(score_debt_ratio(0.15), 70)
-
-    def test_debt_ratio_high(self):
-        self.assertEqual(score_debt_ratio(0.20), 40)
-        self.assertEqual(score_debt_ratio(0.30), 40)
-
-    def test_debt_ratio_critical(self):
-        self.assertEqual(score_debt_ratio(0.50), 0)
-        self.assertEqual(score_debt_ratio(1.0), 0)
+    def test_debt_ratio_formula(self):
+        self.assertEqual(score_debt_ratio(0), 100)
+        self.assertAlmostEqual(score_debt_ratio(1), 66.6666667, places=5)
+        self.assertAlmostEqual(score_debt_ratio(2), 33.3333333, places=5)
+        self.assertEqual(score_debt_ratio(3), 0)
 
 
 class TestOverallScore(unittest.TestCase):
@@ -458,12 +409,12 @@ class TestSkillInternalConsistency(unittest.TestCase):
     def test_dimension_scores_bounds(self):
         # 所有维度得分应在 [0, 100] 区间
         for score_fn, inputs in [
-            (score_stability, [(True, False), (False, True), (False, False)]),
-            (score_roundoff, [(True, True, False), (False, True, False), (False, False, True)]),
-            (score_mms, [(2.0, 2.0), (None, 2.0), (1.5, 2.0)]),
+            (score_stability, [(True, True, 0.0), (False, True, 0.2), (True, False, 0.9)]),
+            (score_roundoff, [(0, False, True), (1, False, False), (6, False, False)]),
+            (score_mms, [(2.0, 2.0), (None, 2.0), (1.0, 2.0)]),
             (score_error_control, [(True, True, True), (False, False, False)]),
-            (score_regression, [(True, True, True), (False, False, False)]),
-            (score_debt_ratio, [(0.0,), (0.5,), (1.0,)]),
+            (score_regression, [(0, 0), (3, 1), (3, 3)]),
+            (score_debt_ratio, [(0,), (1,), (3,)]),
         ]:
             for inp in inputs:
                 s = score_fn(*inp)
@@ -472,31 +423,28 @@ class TestSkillInternalConsistency(unittest.TestCase):
 
 
 class TestBaselineCalibration(unittest.TestCase):
-    """§3 基线校准逻辑测试"""
+    """§3 基线校准逻辑测试（与指南 1.9 公式对齐）"""
 
     def test_openfoam_cfl_violation_score(self):
-        # OpenFOAM 案例集 §1.1: CFL 违规 → 数值稳定性得分为 0
-        self.assertEqual(score_stability(False, False), 0)
+        # OpenFOAM CFL 违规示例：无 CFL/无稳定性措施
+        self.assertEqual(score_stability(False, False, 0.5), 10)
 
     def test_calculix_condition_number(self):
-        # CalculiX 案例集 §2.1: 条件数超限
-        # 条件数检测关联到 NVR-002，不直接影响评分维度
+        # 条件数检测关联 NVR-002，不直接影响评分维度
         pass
 
     def test_su2_floating_point_cancellation(self):
-        # SU2 案例集 §3.1: 相消性损失 → 舍入误差得分为 0
-        self.assertEqual(score_roundoff(False, True, True), 0)
+        # SU2 相消性示例：相消扣分、无 Kahan 扣分
+        self.assertEqual(score_roundoff(1, True, False), 65)
 
     def test_code_aster_accumulation_error(self):
-        # code_aster 案例集 §4.1: 累积误差 → 可检测到
-        self.assertEqual(score_roundoff(False, True, True), 0)
+        # 累加误差：无 Kahan/无动态工具/多处相消
+        self.assertEqual(score_roundoff(6, False, False), max(0, 100 - 20 - 25 - 15))
 
     def test_fem_mms_missing_score(self):
-        # 某开源 FEM 案例集 §5.1: MMS 缺失 → 验证完备性 0
-        self.assertEqual(score_mms(None, 2.0), 0)
+        self.assertEqual(score_mms(None, 2.0, False), 0)
 
     def test_abaqus_mms_passed_score(self):
-        # ABAQUS 案例集 §6.2: MMS 通过 → p_obs ≈ 2.0
         self.assertEqual(score_mms(2.01, 2.0), 100)
 
 

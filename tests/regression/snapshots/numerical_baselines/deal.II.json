@@ -3,7 +3,7 @@
   "path": "D:\\opensource\\dealii",
   "timestamp": "2026-07-24T13:53:38+0800",
   "tool_version": "guide=1.8, skill=1.6",
-  "overall": 96.0,
+  "overall": 86.0,
   "dimensions": {
     "numerical_stability": {
       "score": 100.0,
@@ -26,12 +26,17 @@
       }
     },
     "mms_verification": {
-      "score": 100.0,
+      "score": 50.0,
       "detail": {
-        "score": 100.0,
+        "score": 50.0,
         "mms_file_count": 123,
         "mms_directory_count": 0,
-        "has_accuracy_order": true
+        "has_accuracy_order": true,
+        "has_mms_evidence": true,
+        "accuracy_order_verified": false,
+        "p_obs": null,
+        "p_theory": null,
+        "score_mode": "static_evidence_only"
       }
     },
     "error_estimation": {
@@ -55,7 +60,9 @@
         "has_snapshot_baseline": true,
         "test_ratio": 0.303,
         "N_critical": 1,
-        "N_tested": 1026
+        "N_tested": 1026,
+        "critical_module_count": 1,
+        "tested_module_count": 1026
       }
     },
     "numerical_debt": {
@@ -72,6 +79,11 @@
       "rule": "NVR-003",
       "output_level": "WARNING",
       "count": 36
+    },
+    {
+      "rule": "NVR-006",
+      "output_level": "ERROR",
+      "count": 1
     }
   ],
   "dimension_details": {
@@ -90,7 +102,12 @@
     "mms_verification": {
       "mms_file_count": 123,
       "mms_directory_count": 0,
-      "has_accuracy_order": true
+      "has_accuracy_order": true,
+      "has_mms_evidence": true,
+      "accuracy_order_verified": false,
+      "p_obs": null,
+      "p_theory": null,
+      "score_mode": "static_evidence_only"
     },
     "error_estimation": {
       "mesh_convergence_count": 61,
@@ -106,7 +123,9 @@
       "has_snapshot_baseline": true,
       "test_ratio": 0.303,
       "N_critical": 1,
-      "N_tested": 1026
+      "N_tested": 1026,
+      "critical_module_count": 1,
+      "tested_module_count": 1026
     },
     "numerical_debt": {
       "debt_ratio": 0.0,
